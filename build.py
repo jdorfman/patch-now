@@ -40,6 +40,9 @@ from data.logging_config import LogLevel, get_logger, setup_logging
 logger = get_logger(__name__)
 console = Console()
 
+# Link previews (og:url, og:image) need absolute URLs.
+SITE_URL = "https://patch-now.justindorfman.com"
+
 # Create Typer app
 app = typer.Typer(
     name="cve-icu",
@@ -358,7 +361,7 @@ class CVESiteBuilder:
                 self.static_dir.mkdir(parents=True, exist_ok=True)
 
         # Check for required files
-        required_files = ["css/style.css", "js/app.js", "images/logo.png"]
+        required_files = ["css/style.css", "js/app.js", "images/og-image.png"]
 
         for file_path in required_files:
             full_path = self.static_dir / file_path
@@ -1312,6 +1315,9 @@ class CVESiteBuilder:
                     "available_years": self.available_years,
                     "asset_version": asset_version,
                     "blog_posts": blog_links(),
+                    "site_url": SITE_URL,
+                    "page_url": f"{SITE_URL}/"
+                    + ("" if page["output"] == "index.html" else page["output"].removesuffix(".html")),
                 }
 
                 html_content = template.render(**context)
