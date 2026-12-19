@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% set nav = 'cpe' %}
+{% block title %}CVEs by product &mdash; Patch Now!{% endblock %}
+{% block description %}How many CVEs affect each vendor and product, counted from CPE records.{% endblock %}
+
+{% block content %}
+<div class="ph"><h1>CVEs by product</h1><span class="note">from CPE records</span></div>
+<p class="lede">A CVE can list many affected products, so these counts sum to more than the
+number of CVEs. A product's count is how many CVEs name it, not how many bugs it has.</p>
+
+<div class="grid" id="tiles"></div>
+
+<h2>Vendors</h2>
+<div class="cols c2">
+  <div class="panel"><div class="panel-h">Most-named vendors</div><div class="rows" id="vendors"></div></div>
+  <div class="panel"><div class="panel-h">Most-named products</div><div class="rows" id="products"></div></div>
+</div>
+
+<h2>Platform type</h2>
+<div class="panel"><div class="panel-b"><div id="types"></div></div></div>
+
+<h2>Most-referenced CPE entries <span class="side">one row per CPE string, not per product</span></h2>
+<div class="panel"><div id="cpe-table"></div></div>
+
+<h2>CVEs naming the most products</h2>
+<div class="panel"><div class="rows" id="widest"></div></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+CVE.page(async () => {
+  const { fmt, chart, el, table } = CVE;
+  const d = await CVE.json('cpe_analysis.json');
+
+  el('#tiles').innerHTML = [
+    { lead: 1, lbl: 'CVEs with product data', v: fmt.n(d.total_cves_with_cpes),
+      sub: `<b>${fmt.n(d.average_cpes_per_cve)}</b> product entries per CVE on average` },
+    { lbl: 'Distinct vendors', v: fmt.n(d.total_unique_vendors), sub: 'named across all CVEs' },
+    { lbl: 'Distinct products', v: fmt.n(d.total_unique_products), sub: 'named across all CVEs' },
+    { lbl: 'Total CPE entries', v: fmt.compact(d.total_cpe_entries),
+      sub: `<b>${fmt.compact(d.total_unique_cpes)}</b> unique strings` }
+  ].map(t => `<div class="c ${t.lead ? 'lead' : ''}"><div class="lbl">${t.lbl}</div>
+      <div class="v">${t.v}</div><div class="sub">${t.sub}</div></div>`).join('');
+
+  chart.rank('#vendors', (d.top_vendors || []).slice(0, 12)
+    .map(v => ({ label: v.vendor || v.name, value: v.count })), { compact: true , name: 'cve-icu-top-vendors' });
+  chart.rank('#products', (d.top_products || []).slice(0, 12)
+    .map(p => ({ label: p.product || p.name, sub: p.vendor, value: p.count })), { compact: true , name: 'cve-icu-top-products' });
+
+  chart.hbars('#types', (d.cpe_type_distribution || [])
+    .map(t => ({ label: t.type || t.name, value: t.count })), { name: 'cve-icu-platform-types' });
+
+  // A CPE string carries version, update, edition and architecture. Without them
+  // rows like windows_server_2012 r2 and windows_server_2012 - look identical.
+  const cpePart = (cpe, i) => {
+    const parts = String(cpe || '').split(':');
+    const v = parts[i];
+    return !v || v === '*' || v === '-' ? '' : v;
+  };
+  table('#cpe-table', (d.top_cpes || []).map(c => ({
+    vendor: c.vendor,
+    product: c.product,
+    version: cpePart(c.cpe, 5) || '—',
+    edition: [cpePart(c.cpe, 6), cpePart(c.cpe, 8), cpePart(c.cpe, 11)].filter(Boolean).join(' ') || '—',
+    type: c.type || '—',
+    cves: c.count
+  })), [
+    { key: 'vendor', label: 'Vendor' },
+    { key: 'product', label: 'Product' },
+    { key: 'version', label: 'Version' },
+    { key: 'edition', label: 'Edition / arch' },
+    { key: 'type', label: 'Type' },
+    { key: 'cves', label: 'References', num: true, bar: true }
+  ], { name: 'cve-icu-cpe-entries' });
+
+  chart.rank('#widest', (d.cves_with_most_cpes || []).slice(0, 10).map(c => ({
+    label: c.cve || c.cve_id, sub: 'product entries', value: c.cpe_count || c.count
+  })), { name: 'cve-icu-cves-naming-most-products' });
+});
+</script>
+{% endblock %}

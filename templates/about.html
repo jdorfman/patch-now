@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% set nav = 'about' %}
+{% block title %}About &mdash; Patch Now!{% endblock %}
+{% block description %}What Patch Now! counts, where the data comes from, and how often it updates.{% endblock %}
+
+{% block content %}
+<div class="ph"><h1>About</h1><span class="note">what this counts, and what it does not</span></div>
+<p class="lede">Patch Now! ranks this year's exploited and critical CVEs so you know what to patch
+first, using CISA's KEV catalog, FIRST's EPSS scores and CVSS.</p>
+
+<h2>Freshness</h2>
+<div class="note-box" id="fresh-box">
+  Each build pulls the newest records from an upstream mirror of the NVD and CVE Program data,
+  so the site is only as fresh as its last build, and never fresher than that feed. Both
+  timestamps are shown below and in the header.
+</div>
+<div class="grid g3" style="margin-top:12px" id="fresh-tiles"></div>
+
+<h2 id="contact">Who runs it</h2>
+<div class="panel"><div class="panel-b muted" style="font-size:13.5px;line-height:1.7">
+  Patch Now! is built and run by <a href="https://www.justindorfman.com/" style="color:var(--accent)" rel="noopener">Justin Dorfman</a>, who works on developer relations and open
+  source at Sourcegraph. Questions, ideas, or a CVE that looks wrong? Find him on X at
+  <a href="https://x.com/jdorfman" style="color:var(--accent)" rel="noopener">@jdorfman</a>
+  or <a href="https://www.linkedin.com/in/justindorfman/" style="color:var(--accent)" rel="noopener">LinkedIn</a>.
+</div></div>
+
+<h2 id="credits">Credits and notices</h2>
+<div class="panel"><div class="panel-b muted" style="font-size:13.5px;line-height:1.7">
+  <p>Patch Now! is a modified fork of
+  <a href="https://github.com/rogolabs/cve.icu" style="color:var(--accent)" rel="noopener">CVE.ICU</a>,
+  which <a href="https://jerrygamblin.com/about/" style="color:var(--accent)" rel="noopener">Jerry Gamblin</a>
+  runs. CVE.ICU is Copyright 2025 RogoLabs and used here under the
+  <a href="https://www.apache.org/licenses/LICENSE-2.0" style="color:var(--accent)" rel="noopener">Apache License 2.0</a>.
+  RogoLabs and CVE.ICU do not build or endorse this site.</p>
+  <p style="margin-top:9px">CVE records: Copyright &copy; 1999&ndash;{{ current_year }}, The MITRE Corporation.
+  CVE&reg; is a registered trademark of The MITRE Corporation. Used under the
+  <a href="https://www.cve.org/Legal/TermsOfUse" style="color:var(--accent)" rel="noopener">CVE Terms of Use</a>:
+  &ldquo;MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free,
+  irrevocable copyright license to reproduce, prepare derivative works of, publicly display,
+  publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE&trade;).
+  Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright
+  designation and this license in any such copy.&rdquo;</p>
+  <p style="margin-top:9px">This product uses the NVD API but is not endorsed or certified by the NVD.</p>
+  <p style="margin-top:9px">Known exploited vulnerabilities come from the
+  <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" style="color:var(--accent)" rel="noopener">CISA KEV catalog</a>,
+  published under <a href="https://www.cisa.gov/sites/default/files/licenses/kev/license.txt" style="color:var(--accent)" rel="noopener">CC0 1.0</a>.
+  Exploit probabilities come from <a href="https://www.first.org/epss/" style="color:var(--accent)" rel="noopener">FIRST's EPSS</a>.
+  Neither CISA nor FIRST endorses this site.</p>
+</div></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+CVE.page(async (S) => {
+  const { el } = CVE;
+  el('#fresh-tiles').innerHTML = [
+    { lbl: 'Data as of', v: `<span data-asof>&mdash;</span>`, sub: 'newest record in this build' },
+    { lbl: 'Rebuilt', v: '<span data-built>&mdash;</span>', sub: 'when this build last ran' },
+    { lbl: 'Upstream feed ran', v: '<span data-srcrun>&mdash;</span>',
+      sub: 'the ceiling on freshness' }
+  ].map(t => `<div class="c"><div class="lbl">${t.lbl}</div>
+      <div class="v" style="font-size:20px;font-family:var(--sans);font-weight:650">${t.v}</div>
+      <div class="sub">${t.sub}</div></div>`).join('');
+  CVE.freshness(S);
+});
+</script>
+{% endblock %}

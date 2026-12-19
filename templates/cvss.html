@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% set nav = 'scoring' %}
+{% block title %}CVSS scores &mdash; Patch Now!{% endblock %}
+{% block description %}How many CVEs carry each CVSS severity and score, by metric version.{% endblock %}
+
+{% block content %}
+<div class="ph">
+  <h1>CVSS scores</h1>
+  <span class="note">severity, by metric version</span>
+  <span style="margin-left:auto"><span class="seg" id="vsel"></span></span>
+</div>
+<p class="lede">A CVE can hold a score under more than one CVSS version, so these counts add up
+to more than the number of CVEs. Each version is counted separately below.</p>
+
+<div class="grid" id="tiles"></div>
+
+<h2>Scores per version</h2>
+<div class="panel"><div class="panel-b"><div id="versions"></div></div></div>
+
+<h2>Severity bands <span class="side" id="sev-ver"></span></h2>
+<div class="panel"><div class="panel-b"><div id="sev"></div></div></div>
+
+<h2>Score distribution <span class="side" id="dist-ver"></span></h2>
+<div class="panel"><div class="panel-b"><div id="dist"></div></div></div>
+
+<h2>Scored CVEs per year</h2>
+<div class="panel"><div class="panel-b"><div id="by-year"></div></div></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+CVE.page(async () => {
+  const { fmt, chart, el } = CVE;
+  const YR = {{ current_year }};
+  const d = await CVE.json('cvss_analysis.json');
+  const versions = Object.keys(d.total_by_version || {});
+  let ver = versions.includes('v3.1') ? 'v3.1' : versions[versions.length - 1];
+
+  el('#vsel').innerHTML = versions.map(v =>
+    `<button data-v="${v}" class="${v === ver ? 'on' : ''}">${v}</button>`).join('');
+
+  chart.hbars('#versions', versions.map(v => ({ label: v, value: d.total_by_version[v] })), { name: 'cve-icu-cvss-by-version' });
+
+  const temporal = d.temporal_data || {};
+  const tYears = Object.keys(temporal).sort();
+  if (tYears.length) {
+    chart.bars('#by-year', tYears.map(y => ({
+      label: y,
+      value: typeof temporal[y] === 'number' ? temporal[y]
+        : (temporal[y].total || temporal[y].count || 0),
+      current: +y === YR
+    })), { ticks: [tYears[0], tYears[tYears.length - 1]] , name: 'cve-icu-cvss-scored-per-year' });
+  } else {
+    el('#by-year').innerHTML = '<div class="empty">No per-year breakdown in this dataset.</div>';
+  }
+
+  function render() {
+    const sev = (d.severity_distribution || {})[ver] || {};
+    const bins = (d.binned_score_distribution || {})[ver] || {};
+    const totalV = d.total_by_version[ver] || 0;
+    const order = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'NONE', 'UNKNOWN'];
+    const sevRows = order.filter(k => sev[k]).map(k => ({ label: k, value: sev[k] }));
+
+    el('#tiles').innerHTML = [
+      { lead: 1, lbl: `Scores recorded under ${ver}`, v: fmt.n(totalV),
+        sub: `of <b>${fmt.n(d.total_cves_with_cvss)}</b> across all versions` },
+      { lbl: 'Highest band', v: fmt.n(sev.CRITICAL || sev.HIGH || 0),
+        sub: sev.CRITICAL ? `<b>${fmt.share(sev.CRITICAL, totalV)}</b> rated critical`
+          : 'this version has no critical band' },
+      { lbl: 'In the KEV catalog', v: fmt.n(d.kev_global_count),
+        sub: 'across all versions and years' },
+      { lbl: 'Metric versions in use', v: String(versions.length),
+        sub: versions.join(' &middot; ') }
+    ].map(t => `<div class="c ${t.lead ? 'lead' : ''}"><div class="lbl">${t.lbl}</div>
+        <div class="v">${t.v}</div><div class="sub">${t.sub}</div></div>`).join('');
+
+    el('#sev-ver').textContent = ver;
+    el('#dist-ver').textContent = ver;
+    if (sevRows.length) chart.hbars('#sev', sevRows, { name: 'cve-icu-cvss-severity' });
+    else el('#sev').innerHTML = '<div class="empty">No severity bands recorded for ' + ver + '.</div>';
+
+    const keys = Object.keys(bins).sort((a, b) => parseFloat(a) - parseFloat(b));
+    if (keys.length) {
+      chart.bars('#dist', keys.map(k => ({ label: k, value: bins[k] })),
+        { tall: true, ticks: [keys[0], keys[keys.length - 1]] , name: 'cve-icu-cvss-score-distribution' });
+    } else {
+      el('#dist').innerHTML = '<div class="empty">No score distribution for ' + ver + '.</div>';
+    }
+  }
+  render();
+
+  el('#vsel').addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]'); if (!b) return;
+    ver = b.dataset.v;
+    CVE.all('#vsel button').forEach(x => x.classList.toggle('on', x === b));
+    render();
+  });
+});
+</script>
+{% endblock %}

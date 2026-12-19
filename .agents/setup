@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Prepares a fresh Amp orb: a Python 3.13 venv (the deploy workflow's version)
+# with requirements.txt installed. It deliberately skips the CVE data download
+# (about 7 GB and 10 minutes); run `.venv/bin/python build.py` when you need fresh data.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+step() { echo "==> $1"; }
+
+step "Python venv"
+[ -x .venv/bin/python ] || time uv venv --quiet --python 3.13 .venv
+
+step "Python dependencies"
+time uv pip install --quiet --python .venv/bin/python -r requirements.txt
+
+echo "Setup complete: $(.venv/bin/python --version)"

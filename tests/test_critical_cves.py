@@ -1,0 +1,211 @@
+"""The Patch Now! critical list: which CVEs it lists, and what each row carries."""
+
+import json
+from datetime import datetime
+from pathlib import Path
+
+from data.calendar_analysis import CalendarAnalyzer, normalize_vendor, package_fix
+from data.vendor_aliases import VENDOR_ALIASES
+
+
+YEAR = datetime.now().year
+DAY = f"{YEAR}-03-04"
+
+
+def nvd_entry(cve_id: str, score: float, **extra) -> dict:
+    version = "cvssMetricV31"
+    vector = f"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:{'H' if score >= 9 else 'N'}"
+    return {
+        "cve": {
+            "id": cve_id,
+            "published": f"{DAY}T10:00:00.000",
+            "vulnStatus": "Analyzed",
+            "sourceIdentifier": "security@example.org",
+            "descriptions": [{"lang": "en", "value": f"Bug in {cve_id}"}],
+            "metrics": {version: [{"cvssData": {"version": "3.1", "vectorString": vector, "baseScore": score}}]},
+            **extra,
+        }
+    }
+
+
+def test_lists_kev_at_any_score_and_others_only_from_cvss_9(tmp_path: Path) -> None:
+    cache, out = tmp_path / "cache", tmp_path / "out"
+    cache.mkdir()
+    out.mkdir()
+    v4 = "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X"
+    records = [
+        nvd_entry("CVE-0000-0001", 7.5),  # on KEV, below 9: listed
+        nvd_entry("CVE-0000-0002", 7.5),  # neither: left out
+        nvd_entry(
+            "CVE-0000-0003",
+            9.0,
+            metrics={"cvssMetricV40": [{"cvssData": {"version": "4.0", "vectorString": v4, "baseScore": 9.0}}]},
+            weaknesses=[{"description": [{"value": "CWE-89"}]}],
+            references=[
+                {"url": "https://example.com/advisory", "tags": ["Vendor Advisory"]},
+                {"url": "https://example.com/patch", "tags": ["Patch"]},
+            ],
+            configurations=[
+                {"nodes": [{"cpeMatch": [{"vulnerable": True, "criteria": "cpe:2.3:a:acme:web_portal:*"}]}]}
+            ],
+            affected=[
+                {
+                    "affectedData": [
+                        {
+                            "collectionURL": "https://www.npmjs.com/package/@acme/portal",
+                            "versions": [
+                                {"version": "10.0.0", "lessThan": "10.0.2", "status": "affected"},
+                                {"version": "9.0.0", "lessThan": "9.4.1", "status": "affected"},
+                            ],
+                        }
+                    ]
+                }
+            ],
+        ),
+    ]
+    (cache / "nvd.json").write_text(json.dumps(records))
+    (cache / "known_exploited_vulnerabilities.json").write_text(
+        json.dumps(
+            {
+                "vulnerabilities": [
+                    {
+                        "cveID": "CVE-0000-0001",
+                        "dateAdded": f"{YEAR}-03-10",
+                        "dueDate": f"{YEAR}-03-31",
+                        "knownRansomwareCampaignUse": "Known",
+                    },
+                ]
+            }
+        )
+    )
+    (cache / "epss_scores-current.json").write_text(
+        json.dumps(
+            {
+                "CVE-0000-0003": {"epss_score": 0.25, "epss_percentile": 0.97},
+            }
+        )
+    )
+
+    CalendarAnalyzer(tmp_path, cache, out, quiet=True).generate_calendar_analysis()
+
+    index = json.loads((out / "critical_cves_current_year.json").read_text())
+    assert index["days"] == {DAY: 2}
+    assert index["kev_as_of"] == f"{YEAR}-03-10"
+
+    rows = {r["id"]: r for r in json.loads((out / "critical" / f"{DAY}.json").read_text())}
+    assert set(rows) == {"CVE-0000-0001", "CVE-0000-0003"}
+
+    kev = rows["CVE-0000-0001"]
+    assert (kev["kev_added"], kev["kev_due"], kev["ransomware"]) == (f"{YEAR}-03-10", f"{YEAR}-03-31", True)
+    assert kev["vendor"] == "Example" and kev["vendor_is_cna"] is True
+    assert "fix_url" not in kev
+
+    crit = rows["CVE-0000-0003"]
+    assert (crit["vendor"], crit["product"]) == ("acme", "web portal")
+    assert (crit["cwe"], crit["cwe_name"]) == ("CWE-89", "SQL Injection")
+    assert crit["cvss_version"] == "4.0"
+    assert crit["vector"] == "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+    assert (crit["epss"], crit["epss_pct"]) == (0.25, 0.97)
+    assert (crit["fix_url"], crit["fix_kind"]) == ("https://example.com/patch", "patch")
+    # The name comes from the registry URL when packageName is missing; versions sort numerically.
+    assert crit["pkg"] == {"eco": "npm", "name": "@acme/portal", "fixed": ["9.4.1", "10.0.2"]}
+    assert "pkg" not in kev
+
+    # The opening table lists only rows with a fix, each tagged with its day.
+    fixable = json.loads((out / "critical" / "fixable.json").read_text())
+    assert fixable == [{"date": DAY, **crit}]
+
+
+def test_vendor_names_merge_into_one_spelling(tmp_path: Path) -> None:
+    cache, out = tmp_path / "cache", tmp_path / "out"
+    cache.mkdir()
+    out.mkdir()
+
+    def cpe(criteria: str) -> dict:
+        return {"configurations": [{"nodes": [{"cpeMatch": [{"vulnerable": True, "criteria": criteria}]}]}]}
+
+    records = [
+        # CPE escapes colons inside a name; they must not split the vendor field.
+        nvd_entry("CVE-0000-0001", 9.8, **cpe("cpe:2.3:a:archive\\:\\:tar_project:archive\\:\\:tar:*:*")),
+        # Aliases, matched in any case.
+        nvd_entry("CVE-0000-0002", 9.8, **cpe("cpe:2.3:a:golang:go:*")),
+        nvd_entry("CVE-0000-0003", 9.8, **affected({"vendor": "Go Standard Library", "product": "net/http"})),
+        # Case-only duplicates take the capitalized spelling, even when it is the rarer one.
+        nvd_entry("CVE-0000-0004", 9.8, **cpe("cpe:2.3:a:acme:portal:*")),
+        nvd_entry("CVE-0000-0005", 9.8, **cpe("cpe:2.3:a:acme:portal:*")),
+        nvd_entry("CVE-0000-0006", 9.8, **affected({"vendor": "Acme", "product": "portal"})),
+        # NVD's lowercase CPE name takes the CNA's capitalization from the same record.
+        nvd_entry(
+            "CVE-0000-0007",
+            9.8,
+            **cpe("cpe:2.3:a:widgetco:gateway:*"),
+            **affected({"vendor": "WidgetCo", "product": "Gateway"}),
+        ),
+        # Zero-width spaces some CNAs paste into names are dropped.
+        nvd_entry("CVE-0000-0008", 9.8, **affected({"vendor": "Bolt \u200b\u200bLabs", "product": "panel"})),
+    ]
+    (cache / "nvd.json").write_text(json.dumps(records))
+    (cache / "known_exploited_vulnerabilities.json").write_text(json.dumps({"vulnerabilities": []}))
+    (cache / "epss_scores-current.json").write_text("{}")
+
+    CalendarAnalyzer(tmp_path, cache, out, quiet=True).generate_calendar_analysis()
+
+    rows = {r["id"]: r for r in json.loads((out / "critical" / f"{DAY}.json").read_text())}
+    assert (rows["CVE-0000-0001"]["vendor"], rows["CVE-0000-0001"]["product"]) == (
+        "archive::tar project",
+        "archive::tar",
+    )
+    assert rows["CVE-0000-0002"]["vendor"] == rows["CVE-0000-0003"]["vendor"] == "Go"
+    assert {rows[f"CVE-0000-000{i}"]["vendor"] for i in (4, 5, 6)} == {"Acme"}
+    assert (rows["CVE-0000-0007"]["vendor"], rows["CVE-0000-0007"]["product"]) == ("WidgetCo", "gateway")
+    assert rows["CVE-0000-0008"]["vendor"] == "Bolt Labs"
+
+
+def test_vendor_aliases_are_keyed_the_way_names_are_looked_up() -> None:
+    # A key with capitals or doubled spaces never matches, and an alias whose name is
+    # itself aliased gives one vendor two names, so either mistake fails silently.
+    for key, name in VENDOR_ALIASES.items():
+        assert key == " ".join(key.split()).lower(), key
+        assert normalize_vendor(name) == name, (key, name)
+
+
+def affected(*entries: dict) -> dict:
+    return {"affected": [{"affectedData": list(entries)}]}
+
+
+def test_package_fix_needs_a_registry_package_with_a_fixed_version() -> None:
+    maven = "https://repo.maven.apache.org/maven2"
+    # A plugin directory is not a dependency registry, so the Maven entry after it wins.
+    cve = affected(
+        {
+            "collectionURL": "https://wordpress.org/plugins",
+            "packageName": "give",
+            "versions": [{"version": "0", "lessThan": "4.1", "status": "affected"}],
+        },
+        {
+            "collectionURL": maven,
+            "packageName": "org.acme:core",
+            "versions": [
+                {
+                    "version": "0",
+                    "lessThanOrEqual": "2.2.5",
+                    "status": "affected",
+                    "changes": [{"at": "2.2.6", "status": "unaffected"}],
+                },
+                {"version": "3.0.0", "status": "unaffected"},
+            ],
+        },
+    )
+    assert package_fix(cve) == {"eco": "Maven", "name": "org.acme:core", "fixed": ["2.2.6", "3.0.0"]}
+
+    # No fixed version: only an upper bound, a wildcard, a commit, or free text.
+    for versions in (
+        [{"version": "0", "lessThanOrEqual": "1.0.0", "status": "affected"}],
+        [{"version": "0.1.0", "lessThan": "*", "status": "affected"}],
+        [{"version": "0", "lessThan": "4c4642cfd274", "status": "affected", "versionType": "git"}],
+        [{"version": "1.2.0", "lessThan": "patched v1.3.5", "status": "affected"}],
+    ):
+        assert (
+            package_fix(affected({"collectionURL": maven, "packageName": "org.acme:core", "versions": versions}))
+            is None
+        )

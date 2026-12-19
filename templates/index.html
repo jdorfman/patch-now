@@ -1,0 +1,430 @@
+{% extends "base.html" %}
+{% set nav = 'home' %}
+{% block title %}Patch Now! &mdash; what to patch first, by day{% endblock %}
+{% block description %}This year's exploited and critical CVEs by day, ranked by CISA KEV, EPSS, and CVSS.{% endblock %}
+
+{% block head %}
+<style>
+#heat .hc{cursor:pointer}
+#heat .hc.sel{stroke:var(--fg);stroke-width:2}
+.hm{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+#heat{flex:none;max-width:100%}
+#mdet{flex:1;min-width:260px;border-left:1px solid var(--line);padding-left:24px;display:flex;flex-direction:column;gap:10px}
+#mdet h3{font-size:15px;font-weight:650}
+.mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mstats div{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 12px}
+.mstats b{display:block;font:650 20px var(--num)}
+.mstats span{font-size:12px;color:var(--dim)}
+.mnote{font-size:12.5px;color:var(--dim)}
+.mpitch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+.mpitch b{color:var(--fg);font-family:var(--num)}
+.mpitch a{color:var(--accent);font-weight:600}
+@media(max-width:620px){ #mdet{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}
+.ph{align-items:center}
+.hdlg-body{margin-bottom:20px;font-size:14px;line-height:1.6}
+
+.pn-bar{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:11px 14px;
+  border-bottom:1px solid var(--line)}
+.pn-sum{font-size:13px;color:var(--dim);display:flex;gap:6px;flex-wrap:wrap}
+.pn-sum b{color:var(--fg);font-family:var(--num);font-weight:650}
+.pn-sum .sep{color:var(--faint)}
+.pn-ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.pn-ctl .fl select{min-width:150px}
+
+.pri{display:inline-block;font:650 10.5px var(--num);letter-spacing:.05em;text-transform:uppercase;
+  padding:2px 8px;border-radius:20px;white-space:nowrap}
+.pri.p0{background:color-mix(in srgb,var(--hot) 18%,transparent);color:var(--hot)}
+.pri.p1{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.pri.p2{background:var(--panel-3);color:var(--dim)}
+
+#day-table td{vertical-align:top;padding-top:8px;padding-bottom:8px}
+#day-table a.id{font-family:var(--num);font-weight:600}
+#day-table a.id:hover,#day-table a.fix:hover{color:var(--accent)}
+.desc{display:block;max-width:31ch;overflow:hidden;text-overflow:ellipsis;color:var(--faint);font-size:12px}
+.sub2{display:block;color:var(--faint);font:12px var(--sans)}
+.aff{display:block;max-width:19ch;overflow:hidden;text-overflow:ellipsis}
+.ver{color:var(--faint);font-size:11px}
+.vec{display:flex;gap:3px;margin-top:4px;justify-content:flex-end}
+.vec i{font:550 10.5px var(--sans);font-style:normal;padding:0 5px;border-radius:4px;
+  background:var(--panel-2);border:1px solid var(--line);color:var(--dim)}
+.vec.worm i{color:var(--hot);border-color:color-mix(in srgb,var(--hot) 40%,var(--line))}
+.ep{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.ep .g{width:36px;min-width:36px}
+.ep .n{min-width:5ch;text-align:right}
+.ep .g i{background:var(--warn)}
+.ransom{color:var(--hot);font-weight:600}
+#day-table a.fix{color:var(--dim);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+#day-table .pl{display:flex;align-items:center;gap:5px;margin-top:4px;padding:0;border:0;background:none;
+  font:inherit;color:var(--dim);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+#day-table .pl:first-child{margin-top:0}
+#day-table .pl:hover{color:var(--accent)}
+.sg{width:1.1em;height:1.1em;flex:none}
+
+.pdlg{width:min(720px,calc(100vw - 32px));margin:auto;padding:0;border:1px solid var(--line-2);border-radius:12px;
+  background:var(--panel);color:var(--fg)}
+.pdlg::backdrop{background:rgba(0,0,0,.55)}
+.pdlg-head{display:flex;align-items:center;gap:8px;padding:14px 16px 0}
+.pdlg-head h3{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}
+.pdlg-x{margin-left:auto;border:0;background:none;color:var(--dim);font-size:20px;line-height:1;cursor:pointer}
+.pdlg-x:hover{color:var(--fg)}
+.pdlg-sub{margin:6px 16px 12px;color:var(--dim);font-size:13px}
+.pdlg-sub a{color:var(--accent)}
+#pdlg-text{display:block;box-sizing:border-box;width:calc(100% - 32px);margin:0 16px;height:min(400px,60vh);padding:12px;
+  border:1px solid var(--line);border-radius:8px;background:var(--panel-2);color:var(--fg);
+  font:12.5px/1.55 var(--num);resize:vertical}
+.pdlg-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px 16px}
+.pager{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px 14px;
+  border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+.pager b{color:var(--fg);font-family:var(--num);font-weight:650}
+.pager .sep{color:var(--faint)}
+.pager .chip:disabled{opacity:.45;cursor:default}
+tr.grp td{background:var(--panel-2);cursor:pointer}
+tr.grp:hover td{background:var(--panel-3)}
+tr.grp .caret{display:inline-block;width:14px;color:var(--faint)}
+tr.kid td:first-child{border-left:2px solid var(--line-2)}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ph">
+  <h1>What to patch first</h1>
+  <button type="button" class="ico" id="help" title="How Patch Now! ranks CVEs" aria-label="How Patch Now! ranks CVEs">?</button>
+</div>
+
+<dialog id="hdlg" class="pdlg" aria-labelledby="hdlg-h">
+  <form method="dialog" class="pdlg-head">
+    <h3 id="hdlg-h">How Patch Now! works</h3>
+    <button class="pdlg-x" aria-label="Close">×</button>
+  </form>
+  <p class="pdlg-sub hdlg-body">Patch Now! ranks this year's CVEs by exploitation, not just severity.
+<b>Exploited</b>: on CISA's Known Exploited Vulnerabilities list. <b>Likely</b>: CVSS 9.0+ with at least a 10%
+EPSS chance of exploitation within 30 days. <b>Severe</b>: CVSS 9.0+.
+The table lists every CVE you can fix now; click <b>Prompt</b> to upgrade the package across your repositories
+with Sourcegraph's Agentic Batch Changes. Click a month to see everything published that month.</p>
+</dialog>
+
+<h2>Heatmap <span class="side" id="heat-year"></span></h2>
+<div class="panel"><div class="panel-b hm"><div id="heat"></div><div id="mdet" aria-live="polite"></div></div></div>
+
+<h2 id="day-h"><span id="day-title"></span> <span class="side" id="day-note"></span>
+  <button class="chip" id="show-all" hidden>Show all fixable</button></h2>
+<div class="panel">
+  <div class="pn-bar">
+    <div class="pn-sum" id="day-sum"></div>
+    <div class="pn-ctl">
+      <button class="chip" data-f="exploited" aria-pressed="false">Exploited only</button>
+      <button class="chip" data-f="network" aria-pressed="false">Network-reachable</button>
+      <button class="chip on" data-f="fix" aria-pressed="true" title="Has a patch link or a prompt">Has a fix</button>
+      <button class="chip" data-f="group" aria-pressed="false">Group by vendor</button>
+      <label class="fl">Vendor <select id="vendor"></select></label>
+    </div>
+  </div>
+  <div id="day-table"></div>
+</div>
+
+<dialog id="pdlg" class="pdlg" aria-labelledby="pdlg-h">
+  <form method="dialog" class="pdlg-head">
+    <h3 id="pdlg-h"></h3>
+    <button class="pdlg-x" aria-label="Close">×</button>
+  </form>
+  <p class="pdlg-sub">Paste this into <a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&utm_medium=prompt" target="_blank" rel="noopener">Agentic Batch Changes</a>
+    on your Sourcegraph instance. It plans the upgrade, tests it on one repository, then opens a changeset in each affected repository.</p>
+  <textarea id="pdlg-text" readonly spellcheck="false" aria-label="Prompt"></textarea>
+  <div class="pdlg-foot"><button type="button" class="chip on" id="pdlg-copy">Copy to clipboard</button></div>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script>
+CVE.page(async (S) => {
+  const { chart, el, all, esc, fmt } = CVE;
+  const year = String({{ current_year }});
+  const [cal, index] = await Promise.all([
+    CVE.json('calendar_analysis.json'), CVE.json('critical_cves_current_year.json')
+  ]);
+  const days = (cal.daily_data || []).filter(d => d.date.startsWith(year))
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  el('#help').onclick = () => el('#hdlg').showModal();
+  el('#heat-year').textContent = year;
+  const svg = chart.months('#heat', days);
+
+  const TIERS = ['Exploited', 'Likely', 'Severe'];
+  const tier = r => r.kev_added ? 0 : (r.epss ?? 0) >= 0.1 ? 1 : 2;
+  const badge = t => `<span class="pri p${t}">${TIERS[t]}</span>`;
+
+  // Chip labels for the CVSS base metrics that say who can reach the bug.
+  const VEC = {
+    AV: { N: 'Network', A: 'Adjacent', L: 'Local', P: 'Physical' },
+    PR: { N: 'No auth', L: 'Low priv', H: 'High priv' },
+    UI: { N: 'No click', R: 'Click', P: 'Click', A: 'Active click' }
+  };
+  const vector = r => Object.fromEntries((r.vector || '').split('/').map(p => p.split(':')));
+
+  // The default: exploited (on KEV) first, soonest CISA due date first, then likelihood of
+  // exploitation, then severity.
+  const SORTS = {
+    tier: (a, b) => a.tier - b.tier || (a.kev_due || '9').localeCompare(b.kev_due || '9') ||
+      (b.epss ?? -1) - (a.epss ?? -1) || (b.cvss ?? 0) - (a.cvss ?? 0),
+    cvss: (a, b) => (b.cvss ?? 0) - (a.cvss ?? 0),
+    epss: (a, b) => (b.epss ?? -1) - (a.epss ?? -1),
+    kev: (a, b) => (b.kev_added || '').localeCompare(a.kev_added || ''),
+    // Newest day first; within a day, rows with a prompt lead.
+    date: (a, b) => b.date.localeCompare(a.date) || !!b.pkg - !!a.pkg || SORTS.tier(a, b)
+  };
+  // Fix sits next to the CVE so the Prompt link shows without scrolling sideways.
+  const COLS = [
+    ['Priority', 'tier'], ['Published', 'date'], ['CVE'], ['Fix'], ['Affected'],
+    ['CVSS', 'cvss', 1], ['EPSS', 'epss', 1], ['KEV', 'kev', 1]
+  ];
+
+  // date is null while the table shows every fixable CVE, or the heatmap month (YYYY-MM) it shows.
+  const PAGE = 20;
+  const state = { date: null, rows: [], sort: 'tier', f: { fix: true }, vendor: '', open: new Set(), page: 0 };
+  const day = d => new Date(`${d}T00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+  const SG = '<svg class="sg" viewBox="0 0 38 38" aria-hidden="true"><g fill="var(--sg-comp-icon-color, #F34E3F)"><path d="m15.308 10.493 4.604 1.228L16.776 0l-5.31 1.43 1.89 7.107c.253.953 1 1.703 1.952 1.956M7.524 34.367l10.044-10.025L21.224 38l5.31-1.43-5.29-19.83-19.832-5.286L0 16.794l13.646 3.648-10.003 10.01zM26.252 18.066l1.233 4.624a2.76 2.76 0 0 0 1.951 1.954l7.15 1.9 1.412-5.34zM30.474 3.63l-4.57 4.566a2.76 2.76 0 0 0-.812 1.89l-.073 2.895 2.677.094c-.035 0 .034 0 0 0 .733 0 1.422-.287 1.94-.805l4.718-4.724z"/></g></svg>';
+
+  // Where each ecosystem declares a dependency, and how to force a transitive one.
+  const ECO = {
+    npm: ['package.json and its lockfile (package-lock.json, yarn.lock, or pnpm-lock.yaml)', 'npm overrides, Yarn resolutions, or pnpm.overrides'],
+    PyPI: ['requirements files, pyproject.toml, setup.cfg or setup.py, and lockfiles such as poetry.lock, uv.lock, or Pipfile.lock', 'a constraint or a direct pin'],
+    Maven: ['pom.xml files and Gradle builds (build.gradle, build.gradle.kts, and version catalogs)', 'a dependencyManagement entry or a Gradle constraint'],
+    Go: ['go.mod and go.sum, then run go mod tidy', 'a direct require in go.mod'],
+    Cargo: ['Cargo.toml and Cargo.lock', 'cargo update --precise'],
+    RubyGems: ['the Gemfile and Gemfile.lock', 'a direct entry in the Gemfile'],
+    Composer: ['composer.json and composer.lock', 'a direct requirement in composer.json'],
+    NuGet: ['project files (*.csproj, Directory.Packages.props, packages.config)', 'a direct PackageReference'],
+    Hex: ['mix.exs and mix.lock', 'a dependency with override: true in mix.exs']
+  };
+
+  // A prompt for Agentic Batch Changes: the outcome, where to look, and how to roll it out.
+  function prompt(r) {
+    const { eco, name, fixed } = r.pkg;
+    const target = fixed.length === 1 ? `${fixed[0]} or later`
+      : `the patched release for its version line (${fixed.join(', ')}) or later`;
+    const what = `${r.id} (${r.cwe_name || r.cwe || 'vulnerability'}, CVSS ${r.cvss != null ? r.cvss.toFixed(1) : 'unscored'})`;
+    const advisory = r.fix_url && /^https?:\/\//.test(r.fix_url) ? r.fix_url : `https://www.cve.org/CVERecord?id=${r.id}`;
+    const stdlib = eco === 'Go' && !name.split('/')[0].includes('.');
+    const lines = stdlib ? [
+      `Fix ${what} in the Go standard library (${name}).`, '', r.description || '', '',
+      `Across all our repositories, upgrade Go to ${target} in every Go project built with an affected release.`, '',
+      '- Update the go and toolchain directives in go.mod, Go versions in CI workflows, and golang base images in Dockerfiles.',
+      "- Run go mod tidy and the project's tests.",
+      '- Skip projects already on a fixed release.', '',
+      `Title each changeset "Fix ${r.id}: upgrade Go" and link ${advisory} in the description. Publish drafts so I can see CI.`
+    ] : [
+      `Fix ${what} in the ${eco} package ${name}.`, '', r.description || '', '',
+      `Across all our repositories, find every project that depends on ${name}, directly or transitively, at a version affected by ${r.id}, and upgrade it to ${target}.`, '',
+      `- Update ${ECO[eco][0]}.`,
+      `- For a transitive dependency, upgrade the package that pulls it in. If no release of that package has the fix, force the fixed version with ${ECO[eco][1]}.`,
+      '- If the upgrade crosses a major version, read the changelog and fix breaking API changes in the calling code.',
+      "- Skip projects already on a fixed version, and don't touch vendored or generated code.", '',
+      `Title each changeset "Fix ${r.id}: upgrade ${name}" and link ${advisory} in the description. Publish drafts so I can see CI.`
+    ];
+    return lines.join('\n');
+  }
+
+  const dlg = el('#pdlg');
+  function openPrompt(r) {
+    el('#pdlg-h').innerHTML = `${SG}Fix ${esc(r.id)} with a prompt`;
+    el('#pdlg-text').value = prompt(r);
+    el('#pdlg-copy').textContent = 'Copy to clipboard';
+    dlg.showModal();
+    el('#pdlg-text').scrollTop = 0;
+  }
+  el('#pdlg-copy').onclick = async () => {
+    const text = el('#pdlg-text');
+    try { await navigator.clipboard.writeText(text.value); }
+    catch (_) { text.select(); document.execCommand('copy'); }
+    el('#pdlg-copy').textContent = 'Copied';
+  };
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });  // backdrop click
+  el('#day-table').addEventListener('click', e => {
+    const b = e.target.closest('button.pl');
+    if (b) openPrompt(state.rows.find(r => r.id === b.dataset.id));
+  });
+
+  function cells(r) {
+    const v = vector(r);
+    const chips = Object.entries(VEC).filter(([k]) => v[k]).map(([k, names]) =>
+      `<i title="${k}:${v[k]}">${names[v[k]] || v[k]}</i>`).join('');
+    const worm = v.AV === 'N' && v.PR === 'N' && v.UI === 'N';
+    const link = r.fix_url && /^https?:\/\//.test(r.fix_url)
+      ? `<a class="fix" href="${esc(r.fix_url)}" target="_blank" rel="noopener">${r.fix_kind === 'patch' ? 'Patch' : 'Advisory'} ↗</a>`
+      : r.pkg ? '' : '<span class="faint">No patch link</span>';
+    const fix = link + (r.pkg
+      ? `<button type="button" class="pl" data-id="${esc(r.id)}" title="Upgrade ${esc(r.pkg.name)} across your repositories with Agentic Batch Changes">${SG}Prompt</button>`
+      : '');
+    return [
+      badge(r.tier),
+      `<span class="n" title="${esc(r.date)}">${day(r.date)}</span>`,
+      `<a class="id" href="https://www.cve.org/CVERecord?id=${esc(r.id)}" target="_blank" rel="noopener">${esc(r.id)}</a>
+       <span class="desc" title="${esc(r.description)}">${esc(r.description)}</span>`,
+      fix,
+      `<span class="aff" title="${esc(r.vendor)}">${esc(r.vendor)}${r.vendor_is_cna ? ' <span class="faint" title="No product data yet; this is the CVE publisher">(publisher)</span>' : ''}</span>
+       ${r.product ? `<span class="aff sub2" title="${esc(r.product)}">${esc(r.product)}</span>` : ''}`,
+      `<span class="n">${r.cvss != null ? r.cvss.toFixed(1) : '—'}</span>
+       <span class="ver">v${esc(r.cvss_version || '?')}</span>
+       <span class="vec ${worm ? 'worm' : ''}" ${worm ? 'title="Reachable over the network with no login and no user action"' : ''}>${chips}</span>`,
+      r.epss != null
+        ? `<span class="ep" title="Higher than ${(r.epss_pct * 100).toFixed(1)}% of all CVEs">
+             <span class="g"><i style="width:${(r.epss * 100).toFixed(1)}%"></i></span>
+             <span class="n">${(r.epss * 100).toFixed(r.epss < 0.1 ? 1 : 0)}%</span></span>`
+        : '<span class="faint">—</span>',
+      r.kev_added
+        ? `<span class="n">${esc(r.kev_added)}</span><span class="sub2">due ${esc(r.kev_due || '—')}${r.ransomware ? ' · <span class="ransom">ransomware</span>' : ''}</span>`
+        : '<span class="faint">—</span>'
+    ];
+  }
+  const tr = (r, cls = '') => {
+    const c = cells(r);
+    return `<tr class="${cls}">${COLS.map((col, i) => `<td class="${col[2] ? 'num' : ''}">${c[i]}</td>`).join('')}</tr>`;
+  };
+
+  function draw() {
+    const { rows, f } = state;
+    const counts = [0, 1, 2].map(t => rows.filter(r => r.tier === t).length);
+    el('#day-sum').innerHTML = [
+      `<b>${fmt.n(rows.length)}</b> ${state.date ? 'to review' : 'with a fix'}`,
+      `<b>${fmt.n(counts[0])}</b> exploited`, `<b>${fmt.n(counts[1])}</b> likely`,
+      `<b>${fmt.n(rows.filter(r => r.fix_url).length)}</b> with a patch link`,
+      `<b>${fmt.n(rows.filter(r => r.pkg).length)}</b> with a prompt`,
+      `<span class="faint">KEV through ${esc(index.kev_as_of || '—')}</span>`
+    ].join('<span class="sep">·</span>');
+
+    const shown = rows.filter(r =>
+      (!f.exploited || r.tier === 0) && (!f.network || vector(r).AV === 'N') && (!f.fix || r.fix_url || r.pkg) &&
+      (!state.vendor || r.vkey === state.vendor)).sort(SORTS[state.sort]);
+    el('#day-note').textContent = shown.length === rows.length ? '' : `showing ${fmt.n(shown.length)}`;
+
+    const head = `<thead><tr>${COLS.map(([label, key, num]) => `<th class="${num ? 'num' : ''} ${key ? 'sortable' : ''}" ${key ? `data-k="${key}"` : ''}>
+      ${label}${state.sort === key ? '<span class="ar">▼</span>' : ''}</th>`).join('')}</tr></thead>`;
+
+    let items;
+    if (f.group) {
+      const groups = new Map();
+      shown.forEach(r => groups.has(r.vkey) ? groups.get(r.vkey).push(r) : groups.set(r.vkey, [r]));
+      items = [...groups.entries()].map(([key, g]) => {
+        if (g.length === 1) return tr(g[0]);
+        const open = state.open.has(key), best = g[0];
+        const maxEpss = Math.max(...g.map(r => r.epss ?? 0));
+        return `<tr class="grp" data-g="${esc(key)}" aria-expanded="${open}">
+          <td>${badge(best.tier)}</td><td><span class="n" title="${esc(best.date)}">${day(best.date)}</span></td>
+          <td><span class="caret">${open ? '▾' : '▸'}</span><b>${esc(best.vendor)}</b>
+            <span class="faint">· ${g.length} CVEs${g[0].tier === 0 ? ` · ${g.filter(r => r.tier === 0).length} exploited` : ''}</span></td>
+          <td><span class="faint">${g.filter(r => r.pkg).length} with a prompt · ${g.filter(r => r.fix_url).length} linked</span></td>
+          <td></td>
+          <td class="num"><span class="n">${Math.max(...g.map(r => r.cvss ?? 0)).toFixed(1)}</span> <span class="ver">max</span></td>
+          <td class="num"><span class="n">${(maxEpss * 100).toFixed(maxEpss < 0.1 ? 1 : 0)}%</span> <span class="ver">max</span></td>
+          <td></td></tr>` +
+          (open ? g.map(r => tr(r, 'kid')).join('') : '');
+      });
+    } else {
+      items = shown.map(r => tr(r));
+    }
+    // 20 rows (or vendor groups) a page.
+    const pages = Math.max(1, Math.ceil(items.length / PAGE));
+    state.page = Math.min(state.page, pages - 1);
+    const from = state.page * PAGE, to = Math.min(from + PAGE, items.length);
+    const pager = pages > 1 ? `<div class="pager">
+      <button class="chip" data-pg="-1" ${state.page === 0 ? 'disabled' : ''}>‹ Previous</button>
+      <span>Page <b>${fmt.n(state.page + 1)}</b> of ${fmt.n(pages)} <span class="sep">·</span> ${fmt.n(from + 1)}–${fmt.n(to)} of ${fmt.n(items.length)}${f.group ? ' vendors' : ''}</span>
+      <button class="chip" data-pg="1" ${state.page === pages - 1 ? 'disabled' : ''}>Next ›</button></div>` : '';
+
+    const host = el('#day-table');
+    host.innerHTML = shown.length
+      ? `<div class="tw"><table>${head}<tbody>${items.slice(from, to).join('')}</tbody></table></div>${pager}`
+      : '<div class="empty">Nothing matches these filters.</div>';
+    host.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { state.sort = th.dataset.k; state.page = 0; draw(); });
+    host.querySelectorAll('.pager [data-pg]').forEach(b => b.onclick = () => {
+      state.page += Number(b.dataset.pg);
+      draw();
+      if (el('#day-h').getBoundingClientRect().top < 0) el('#day-h').scrollIntoView();
+    });
+    host.querySelectorAll('tr.grp').forEach(row => row.onclick = () => {
+      const k = row.dataset.g;
+      state.open.has(k) ? state.open.delete(k) : state.open.add(k);
+      draw();
+    });
+  }
+
+  all('.pn-ctl .chip').forEach(b => b.onclick = () => {
+    state.f[b.dataset.f] = !state.f[b.dataset.f];
+    b.classList.toggle('on', state.f[b.dataset.f]);
+    b.setAttribute('aria-pressed', state.f[b.dataset.f]);
+    state.page = 0;
+    draw();
+  });
+  el('#vendor').onchange = e => { state.vendor = e.target.value; state.page = 0; draw(); };
+
+  // Every critical CVE published in one month (YYYY-MM), from its day files.
+  const monthRows = async m => (await Promise.all(Object.keys(index.days).filter(d => d.startsWith(m)).map(d =>
+    CVE.json(`critical/${d}.json`).then(rs => rs.map(r => ({ ...r, date: d })))))).flat();
+
+  // The panel beside the heatmap: the month the table shows, else the latest month, and the Batch Changes pitch.
+  const fixable = CVE.json('critical/fixable.json');
+  let shownMonth = null;
+  async function month(m) {
+    shownMonth = m;
+    const [rows, fx] = await Promise.all([monthRows(m), fixable]);
+    if (shownMonth !== m) return;  // a later click won
+    const md = days.filter(d => d.date.startsWith(m));
+    const avg = md.reduce((s, d) => s + d.value, 0) / (md.length || 1);
+    const vendors = new Map();
+    rows.forEach(r => vendors.set(r.vendor, { name: r.vendor, n: (vendors.get(r.vendor)?.n || 0) + 1 }));
+    const top = [...vendors.values()].sort((a, b) => b.n - a.n)[0];
+    el('#mdet').innerHTML = `
+      <h3>${new Date(`${m}-01T00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</h3>
+      <div class="mstats">
+        <div><b>${fmt.n(rows.length)}</b><span>critical CVEs</span></div>
+        <div><b>${fmt.n(rows.filter(r => r.kev_added).length)}</b><span>exploited</span></div>
+        <div><b>${fmt.n(rows.filter(r => r.pkg).length)}</b><span>fixable with a prompt</span></div>
+      </div>
+      <div class="mnote">${fmt.n(Math.round(avg))} new CVEs a day across all severities${top ? ` · most critical ones from ${esc(top.name)} (${fmt.n(top.n)})` : ''}</div>
+      <div class="mpitch">${SG}<span><b>${fmt.n(fx.filter(r => r.pkg).length)}</b> critical CVEs this year are one dependency upgrade away.</span>
+        <a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&utm_medium=website" target="_blank" rel="noopener">Fix them across every repo with Agentic Batch Changes ↗</a></div>`;
+  }
+
+  // Show one heatmap month, or with no date, every fixable CVE this year.
+  async function showDay(date = null) {
+    all('#heat .hc').forEach(r => r.classList.toggle('sel', r.dataset.date === date));
+    el('#day-title').textContent = date
+      ? `Published in ${new Date(`${date}-01T00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`
+      : `Patch these now · ${year}`;
+    el('#show-all').hidden = !date;
+    el('.pn-ctl [data-f="fix"]').hidden = !date;  // every row already has a fix
+    state.date = date;
+    month(date || index.latest.slice(0, 7));
+    const rows = !date ? await CVE.json('critical/fixable.json') : await monthRows(date);
+    if (state.date !== date) return;  // a later click won
+    rows.forEach(r => { r.tier = tier(r); r.vkey = (r.vendor || '').toLowerCase(); });
+    state.rows = rows;
+    state.page = 0;
+    state.open.clear();
+
+    const vendors = new Map();
+    rows.forEach(r => vendors.set(r.vkey, { name: vendors.get(r.vkey)?.name || r.vendor, n: (vendors.get(r.vkey)?.n || 0) + 1 }));
+    if (!vendors.has(state.vendor)) state.vendor = '';
+    el('#vendor').innerHTML = `<option value="">All ${fmt.n(vendors.size)} vendors</option>` +
+      [...vendors.entries()].sort((a, b) => b[1].n - a[1].n || a[1].name.localeCompare(b[1].name))
+        .map(([k, v]) => `<option value="${esc(k)}" ${k === state.vendor ? 'selected' : ''}>${esc(v.name)} (${fmt.n(v.n)})</option>`).join('');
+
+    if (!rows.length) {
+      el('#day-sum').innerHTML = '';
+      el('#day-note').textContent = '';
+      el('#day-table').innerHTML = '<div class="empty">Nothing exploited or critical. Cool, you can take the month off. 🏖️</div>';
+      return;
+    }
+    draw();
+  }
+  showDay();
+  el('#show-all').onclick = () => showDay();
+
+  svg?.addEventListener('click', e => {
+    const r = e.target.closest('.hc');
+    if (r) showDay(r.dataset.date);
+  });
+});
+</script>
+{% endblock %}

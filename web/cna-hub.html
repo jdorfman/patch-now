@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Publishers &mdash; Patch Now!</title>
+
+<meta name="description" content="Overview of CVE Numbering Authority counts and name matching.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f1116">
+<meta name="apple-mobile-web-app-title" content="Patch Now!">
+<meta name="format-detection" content="telephone=no">
+
+<meta property="og:title" content="Patch Now!">
+<meta property="og:description" content="Counts and statistics for every CVE published from 1999 to 2026.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cve.icu">
+<meta property="og:image" content="https://cve.icu/static/images/logo.png">
+
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="static/images/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css?v=af991d97">
+
+<!-- Page-specific head content (styles, preloads) -->
+
+
+<script>
+  // Follow the OS theme, applied before first paint so it never flashes.
+  if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+    document.documentElement.dataset.theme = 'light';
+  }
+</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+
+<header class="bar">
+  <a href="index.html" class="brand"><img src="static/images/icon-64.png" alt="" width="32" height="32"><span>Patch Now<i>!</i></span></a>
+  <span class="live"><span class="pip"></span> updated <b data-fresh>&mdash;</b></span>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <ul>
+    <li><a href="index.html"    >Home</a></li>
+    <li><a href="about.html"    >About</a></li>
+  </ul>
+</nav>
+
+<main id="main" class="wrap">
+
+<div class="ph"><h1>Publishers</h1><span class="note">CVE Numbering Authorities</span></div>
+<p class="lede">Two views of the same set of organisations: how many CVEs each has published,
+and how well their names line up with the official registry.</p>
+
+<div class="grid" id="tiles"></div>
+
+<h2>Where to go</h2>
+<div class="cols c2">
+  <a class="panel" href="cna.html" style="display:block">
+    <div class="panel-h">Counts by publisher <span class="side">&rarr;</span></div>
+    <div class="panel-b muted" style="font-size:13.5px">
+      Every authority with its count for this year and all time, how long it has been
+      publishing, and how many of its CVEs are in the KEV catalog. Sortable.
+    </div>
+  </a>
+  <a class="panel" href="data-quality.html" style="display:block">
+    <div class="panel-h">Name matching <span class="side">&rarr;</span></div>
+    <div class="panel-b muted" style="font-size:13.5px">
+      How the publisher names in the CVE record line up with the official CNA registry:
+      exact matches, case differences, and the ones that do not match at all.
+    </div>
+  </a>
+</div>
+
+<h2>Largest publishers</h2>
+<div class="panel"><div class="rows" id="top"></div></div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    Data as of <b data-asof>&mdash;</b>, rebuilt <b data-built>&mdash;</b> &middot;
+    <a href="about.html#credits">Data sources and credits</a><br>
+    Patch Now! is a fork of CVE.ICU that shows only the critical few.
+    To explore every CVE since 1999, visit <a href="https://cve.icu">cve.icu</a>.
+  </div>
+</footer>
+
+<script src="static/js/app.js?v=af991d97"></script>
+
+<script>
+CVE.page(async () => {
+  const { fmt, chart, el } = CVE;
+  const YR = 2026;
+  const d = await CVE.json('cna_analysis.json');
+  const list = d.cna_list || [];
+  const total = list.reduce((s, c) => s + c.count, 0);
+
+  el('#tiles').innerHTML = [
+    { lead: 1, lbl: 'Publishers on record', v: fmt.n(d.total_cnas),
+      sub: `<b>${fmt.n(d.active_cnas)}</b> active &middot; <b>${fmt.n(d.inactive_cnas)}</b> inactive` },
+    { lbl: 'CVEs attributed', v: fmt.compact(total), sub: 'across all publishers' },
+    { lbl: 'High-volume publishers', v: fmt.n(d.high_volume_cnas), sub: 'more than 1,000 CVEs' },
+    { lbl: 'Median years active', v: String(d.median_years_active ?? '—'), sub: 'across all publishers' }
+  ].map(t => `<div class="c ${t.lead ? 'lead' : ''}"><div class="lbl">${t.lbl}</div>
+      <div class="v">${t.v}</div><div class="sub">${t.sub}</div></div>`).join('');
+
+  chart.rank('#top', list.slice().sort((a, b) => b.count - a.count).slice(0, 12)
+    .map(c => ({ label: c.name, sub: `since ${c.first_cve_year || '?'}`, value: c.count })),
+    { compact: true, name: 'cve-icu-largest-publishers' });
+});
+</script>
+
+</body>
+</html>

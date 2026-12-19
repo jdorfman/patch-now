@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% set nav = 'overview' %}
+{% block title %}Overview &mdash; Patch Now!{% endblock %}
+
+{% block content %}
+<div class="ph">
+  <h1>CVEs published in {{ current_year }}</h1>
+  <span class="note" id="asof"></span>
+</div>
+
+<div class="grid g3 kpi" id="tiles">
+  <div class="c"><div class="lbl">Loading</div><div class="v loading">&mdash;</div></div>
+</div>
+
+<h2>Per year <span class="side">1999&ndash;{{ current_year }}</span></h2>
+<div class="panel">
+  <div class="panel-h">CVEs published each year
+    <span class="side">{{ current_year }} is a partial year</span></div>
+  <div class="panel-b"><div id="chart-years"></div></div>
+</div>
+
+<h2>Recent days <span class="side">most recent 90 days with data</span></h2>
+<div class="panel">
+  <div class="panel-h">CVEs published per day <span class="side" id="days-side"></span></div>
+  <div class="panel-b"><div id="chart-days"></div></div>
+</div>
+
+<h2>Breakdowns</h2>
+<div class="cols">
+  <div class="panel">
+    <div class="panel-h">Publishers <span class="side">in {{ current_year }}</span></div>
+    <div class="rows" id="top-cna"></div>
+    <div class="panel-h" style="border-top:1px solid var(--line);border-bottom:0">
+      <a href="cna.html" style="color:var(--accent)">All publishers &rarr;</a></div>
+  </div>
+  <div class="panel">
+    <div class="panel-h">Weakness types <span class="side">all time</span></div>
+    <div class="rows" id="top-cwe"></div>
+    <div class="panel-h" style="border-top:1px solid var(--line);border-bottom:0">
+      <a href="cwe.html" style="color:var(--accent)">All weakness types &rarr;</a></div>
+  </div>
+  <div class="panel">
+    <div class="panel-h">Products <span class="side">CPE references</span></div>
+    <div class="rows" id="top-cpe"></div>
+    <div class="panel-h" style="border-top:1px solid var(--line);border-bottom:0">
+      <a href="cpe.html" style="color:var(--accent)">All products &rarr;</a></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+CVE.page(async (S) => {
+  const { fmt, chart, el } = CVE;
+  const YR = {{ current_year }};
+
+  const years = Object.values(S.yearly_summary.years)
+    .map(y => ({ year: y.year, count: y.total_cves }))
+    .sort((a, b) => a.year - b.year);
+  const ytd = (years.find(y => y.year === YR) || {}).count || 0;
+
+  const daily = (S.calendar_analysis_current_year.daily_data || [])
+    .slice().sort((a, b) => a.date.localeCompare(b.date));
+  const last = daily[daily.length - 1] || {};
+  const dayNo = Math.max(1, Math.round((Date.now() - new Date(YR, 0, 1)) / 864e5));
+
+  const ytdRow = ((S.growth_analysis || {}).growth_data || []).find(r => r.is_ytd) || {};
+  const pace = ytdRow.projected_full_year;
+
+  // Three numbers, one line of context each: how many, how fast, how that is
+  // changing. Everything else lives in the charts below or on its own page.
+  const TILES = [
+    { lbl: 'Published to date', v: fmt.n(ytd),
+      sub: pace ? `on pace for <b>~${fmt.n(Math.round(pace / 1000) * 1000)}</b> this year`
+                : `day <b>${dayNo}</b> of ${YR}` },
+    { lbl: 'Average per day', v: fmt.n(Math.round(ytd / dayNo)),
+      sub: `across <b>${fmt.n(dayNo)}</b> days of ${YR}` },
+    { lbl: 'Year-over-year growth', v: fmt.pct(ytdRow.ytd_vs_prev_ytd),
+      sub: ytdRow.prev_year_ytd_actual
+        ? `vs <b>${fmt.n(ytdRow.prev_year_ytd_actual)}</b> by this date in ${YR - 1}`
+        : `no ${YR - 1} comparison available` }
+  ];
+
+  el('#tiles').innerHTML = TILES.map(t => `
+    <div class="c">
+      <div class="lbl">${t.lbl}</div>
+      <div class="v">${t.v}</div>
+      <div class="sub">${t.sub}</div>
+    </div>`).join('');
+  el('#asof').textContent = last.date ? `through ${fmt.day(last.date)}` : `${YR} to date`;
+
+  const cnas = (S.cna_analysis.cna_list || []).map(c => ({
+    label: c.name, value: (c.cves_by_year || {})[YR] || 0
+  })).sort((a, b) => b.value - a.value).slice(0, 8);
+  chart.rank('#top-cna', cnas, { compact: true, name: 'cve-icu-top-publishers' });
+
+  chart.rank('#top-cwe', (S.cwe_analysis.top_cwes || []).slice(0, 8)
+    .map(c => ({ label: c.description || c.name, sub: 'CWE-' + c.id, value: c.count })),
+    { compact: true, name: 'cve-icu-top-weaknesses' });
+
+  // top_cpes holds one row per CPE string, so the same product appears several
+  // times (windows_server_2012 r2 vs -, debian_linux 8/9/10/11). Rank the
+  // aggregated product list instead.
+  chart.rank('#top-cpe', (S.cpe_analysis.top_products || []).slice(0, 8)
+    .map(c => ({ label: c.product, value: c.count })), { compact: true, name: 'cve-icu-top-products' });
+
+  chart.bars('#chart-years', years.map(y => ({
+    label: String(y.year), value: y.count, current: y.year === YR
+  })), { tall: true, ticks: [1999, 2005, 2010, 2015, 2020, YR].map(String),
+       name: 'cve-icu-cves-by-year', label: 'CVEs published each year' });
+
+  const recent = daily.slice(-90);
+  chart.bars('#chart-days', recent.map(d => ({
+    label: d.date, value: d.value || 0, current: d === recent[recent.length - 1]
+  })), { ticks: [fmt.day(recent[0] && recent[0].date), fmt.day(last.date)],
+       name: 'cve-icu-recent-days', label: 'CVEs published per day' });
+  el('#days-side').textContent = recent.length
+    ? `${fmt.day(recent[0].date)} – ${fmt.day(last.date)}` : '';
+
+});
+</script>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% set nav = 'scoring' %}
+{% block title %}Scoring &mdash; Patch Now!{% endblock %}
+{% block description %}Counts for the three CVE scoring systems: CVSS, EPSS and CISA KEV.{% endblock %}
+
+{% block content %}
+<div class="ph"><h1>Scoring</h1><span class="note">three systems, three different questions</span></div>
+<p class="lede">Three separate records attach to CVEs. They are not ranks of each other and we do
+not combine them &mdash; below is how many CVEs each one covers.</p>
+
+<div class="grid g3" id="systems"></div>
+
+<h2>Coverage</h2>
+<div class="panel"><div class="panel-b"><div id="coverage"></div></div></div>
+
+<h2>How many carry each record</h2>
+<div class="cols">
+  <a class="panel" href="cvss.html" style="display:block">
+    <div class="panel-h">CVSS <span class="side">&rarr;</span></div>
+    <div class="panel-b"><div class="v" id="v-cvss" style="font:700 30px var(--num);letter-spacing:-.02em"></div>
+      <div class="muted" style="font-size:12.5px;margin-top:5px">scores recorded, across four metric versions</div></div>
+  </a>
+  <a class="panel" href="epss.html" style="display:block">
+    <div class="panel-h">EPSS <span class="side">&rarr;</span></div>
+    <div class="panel-b"><div class="v" id="v-epss" style="font:700 30px var(--num);letter-spacing:-.02em"></div>
+      <div class="muted" style="font-size:12.5px;margin-top:5px">CVEs with an exploit-probability score</div></div>
+  </a>
+  <a class="panel" href="kev.html" style="display:block">
+    <div class="panel-h">KEV <span class="side">&rarr;</span></div>
+    <div class="panel-b"><div class="v" id="v-kev" style="font:700 30px var(--num);letter-spacing:-.02em"></div>
+      <div class="muted" style="font-size:12.5px;margin-top:5px">CVEs in the CISA catalog</div></div>
+  </a>
+</div>
+
+<h2>Severity bands <span class="side">CVSS v3.1, the most-used version</span></h2>
+<div class="panel"><div class="panel-b"><div id="sev"></div></div></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+CVE.page(async (S) => {
+  const { fmt, chart, el } = CVE;
+  const [cmp, cvss, epss] = await Promise.all([
+    CVE.json('scoring_comparison.json'),
+    CVE.json('cvss_analysis.json'),
+    CVE.json('epss_analysis.json')
+  ]);
+  const total = Object.values(S.yearly_summary.years).reduce((s, y) => s + y.total_cves, 0);
+  const sys = cmp.systems || {};
+
+  el('#systems').innerHTML = ['cvss', 'epss', 'kev'].map(k => {
+    const s = sys[k] || {};
+    return `<div class="c">
+      <div class="lbl">${CVE.esc(s.name || k.toUpperCase())}</div>
+      <div class="v" style="font-size:19px;letter-spacing:-.01em;font-family:var(--sans);font-weight:650">
+        ${CVE.esc(s.question || '')}</div>
+      <div class="sub">${CVE.esc(s.description || '')}<br>
+        <span class="faint">${CVE.esc(s.source || '')} &middot; updated ${CVE.esc(s.update_frequency || '')}</span></div>
+    </div>`;
+  }).join('');
+
+  const kevN = cvss.kev_global_count || 0;
+  el('#v-cvss').textContent = fmt.n(cvss.total_cves_with_cvss);
+  el('#v-epss').textContent =
+    fmt.n(epss.total_cves_with_epss_matched ?? epss.total_cves_with_epss);
+  el('#v-kev').textContent = fmt.n(kevN);
+
+  // EPSS coverage is bucketed by publication date, so it is directly comparable
+  // with the site's own counts. A few EPSS rows describe CVEs this site does not
+  // count at all (rejected, or not yet published here) - shown separately.
+  const epssMatched = epss.total_cves_with_epss_matched ?? epss.total_cves_with_epss ?? 0;
+  const epssUnmatched = epss.epss_without_published_record ?? 0;
+
+  chart.hbars('#coverage', [
+    { label: 'CVEs counted here', value: total },
+    { label: 'With an EPSS score', value: epssMatched },
+    { label: 'CVSS scores', value: cvss.total_cves_with_cvss || 0 },
+    { label: 'In KEV', value: kevN }
+  ], { name: 'cve-icu-scoring-coverage' });
+  el('#coverage').insertAdjacentHTML('beforeend',
+    `<p class="faint" style="font-size:12px;margin-top:11px;line-height:1.6">
+     <b>With an EPSS score</b> is a genuine subset: EPSS rows are matched to CVEs by
+     publication date, the same basis every other count here uses.${epssUnmatched ? `
+     A further <b>${fmt.n(epssUnmatched)}</b> EPSS rows describe CVEs this site does not
+     count &mdash; rejected records, or ones not published here yet &mdash; and are left out
+     rather than attributed to a year.` : ''}<br>
+     <b>CVSS scores</b> is not a subset: it counts scores, not CVEs, because one CVE can
+     hold a score under several metric versions. It is the only bar that can exceed the total.</p>`);
+
+  const v31 = (cvss.severity_distribution || {})['v3.1'] || {};
+  chart.hbars('#sev', ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'NONE']
+    .filter(k => v31[k]).map(k => ({ label: k, value: v31[k] })), { name: 'cve-icu-cvss-severity-bands' });
+});
+</script>
+{% endblock %}

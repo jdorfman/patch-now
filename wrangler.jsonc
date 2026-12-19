@@ -1,0 +1,13 @@
+{
+  // Serves the built site in web/ as static assets; no Worker code runs per request.
+  "name": "patch-now",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./web"
+  },
+  "routes": [
+    { "pattern": "patch-now.justindorfman.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}

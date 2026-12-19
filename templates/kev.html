@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% set nav = 'scoring' %}
+{% block title %}KEV catalog &mdash; Patch Now!{% endblock %}
+{% block description %}How many CVEs are in the CISA Known Exploited Vulnerabilities catalog.{% endblock %}
+
+{% block content %}
+<div class="ph">
+  <h1>KEV catalog</h1>
+  <span class="note">CISA Known Exploited Vulnerabilities &middot; catalog <b id="catver"></b></span>
+</div>
+<p class="lede">CVEs that CISA records as having been exploited. Counted two ways below: the year
+the CVE was published, and the year it was added to the catalog &mdash; those differ a lot.</p>
+
+<div class="grid" id="tiles"></div>
+
+<h2>Added to the catalog</h2>
+<div class="cols c2">
+  <div class="panel"><div class="panel-h">By year added <span class="side">when CISA listed it</span></div>
+    <div class="panel-b"><div id="by-added"></div></div></div>
+  <div class="panel"><div class="panel-h">By year published <span class="side">when the CVE was issued</span></div>
+    <div class="panel-b"><div id="by-pub"></div></div></div>
+</div>
+
+<h2>Additions per month</h2>
+<div class="panel"><div class="panel-b"><div id="timeline"></div></div></div>
+
+<h2>Breakdowns</h2>
+<div class="cols">
+  <div class="panel"><div class="panel-h">Vendors</div><div class="rows" id="vendors"></div></div>
+  <div class="panel"><div class="panel-h">Products</div><div class="rows" id="products"></div></div>
+  <div class="panel"><div class="panel-h">Weakness types</div><div class="rows" id="cwes"></div></div>
+</div>
+
+<h2>Most recent additions</h2>
+<div class="panel"><div id="recent-table"></div></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+CVE.page(async () => {
+  const { fmt, chart, el, table } = CVE;
+  const YR = {{ current_year }};
+  const d = await CVE.json('kev_analysis.json');
+  const st = d.statistics || {};
+  const total = d.total_kev_cves || 0;
+  el('#catver').textContent = d.catalog_version || '—';
+
+  el('#tiles').innerHTML = [
+    { lead: 1, lbl: 'CVEs in the catalog', v: fmt.n(total),
+      sub: `catalog version <b>${CVE.esc(d.catalog_version || '—')}</b>` },
+    { lbl: 'Added in 30 days', v: fmt.n(st.added_last_30_days), sub: 'most recent month' },
+    { lbl: 'Added in 90 days', v: fmt.n(st.added_last_90_days), sub: 'most recent quarter' },
+    { lbl: 'Linked to ransomware', v: fmt.n(st.ransomware_associated),
+      sub: `<b>${fmt.share(st.ransomware_associated, total, 0)}</b> of the catalog` }
+  ].map(t => `<div class="c ${t.lead ? 'lead' : ''}"><div class="lbl">${t.lbl}</div>
+      <div class="v">${t.v}</div><div class="sub">${t.sub}</div></div>`).join('');
+
+  const added = d.by_year_added || {}, addedY = Object.keys(added).sort();
+  chart.bars('#by-added', addedY.map(y => ({
+    label: y, value: added[y], current: +y === YR
+  })), { ticks: [addedY[0], addedY[addedY.length - 1]] , name: 'cve-icu-kev-by-year-added' });
+
+  const pub = d.by_year_published || {}, pubY = Object.keys(pub).sort();
+  chart.bars('#by-pub', pubY.map(y => ({
+    label: y, value: pub[y], current: +y === YR
+  })), { ticks: [pubY[0], pubY[pubY.length - 1]] , name: 'cve-icu-kev-by-year-published' });
+
+  const tl = d.timeline || {}, months = Object.keys(tl).sort();
+  chart.bars('#timeline', months.map(m => ({ label: m, value: tl[m] })),
+    { tall: true, ticks: [months[0], months[months.length - 1]] , name: 'cve-icu-kev-additions-per-month' });
+
+  // these arrive as [name, count] pairs
+  const pairs = a => (a || []).map(x => Array.isArray(x)
+    ? { label: x[0], value: x[1] } : { label: x.name || x.vendor || x.product, value: x.count });
+  chart.rank('#vendors', pairs(d.top_vendors).slice(0, 10), { name: 'cve-icu-kev-vendors' });
+  chart.rank('#products', pairs(d.top_products).slice(0, 10), { name: 'cve-icu-kev-products' });
+  chart.rank('#cwes', pairs(d.top_cwes).slice(0, 10), { name: 'cve-icu-kev-weaknesses' });
+
+  table('#recent-table', (d.recent_additions || []).map(r => ({
+    cve: r.cve_id, vendor: r.vendor, product: r.product,
+    added: r.date_added, due: r.due_date, ransomware: r.ransomware
+  })), [
+    { key: 'cve', label: 'CVE' },
+    { key: 'vendor', label: 'Vendor' },
+    { key: 'product', label: 'Product' },
+    { key: 'added', label: 'Added' },
+    { key: 'due', label: 'Remediation due' },
+    { key: 'ransomware', label: 'Ransomware',
+      fmt: v => v && v !== 'Unknown' ? `<span class="pill warn">${CVE.esc(v)}</span>`
+        : `<span class="faint">${CVE.esc(v || '—')}</span>` }
+  ], { sort: { key: 'added', dir: -1 } }, { name: 'cve-icu-kev-recent-additions' });
+});
+</script>
+{% endblock %}

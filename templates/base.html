@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}Patch Now!{% endblock %}</title>
+
+<meta name="description" content="{% block description %}Counts and statistics for every CVE published from 1999 to {{ current_year }}. Updated hourly.{% endblock %}">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f1116">
+<meta name="apple-mobile-web-app-title" content="Patch Now!">
+<meta name="format-detection" content="telephone=no">
+
+<meta property="og:title" content="{% block og_title %}Patch Now!{% endblock %}">
+<meta property="og:description" content="{% block og_description %}Counts and statistics for every CVE published from 1999 to {{ current_year }}.{% endblock %}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cve.icu">
+<meta property="og:image" content="https://cve.icu/static/images/logo.png">
+
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="static/images/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css?v={{ asset_version }}">
+
+<!-- Page-specific head content (styles, preloads) -->
+{% block head %}{% endblock %}
+
+<script>
+  // Follow the OS theme, applied before first paint so it never flashes.
+  if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+    document.documentElement.dataset.theme = 'light';
+  }
+</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+
+<header class="bar">
+  <a href="index.html" class="brand"><img src="static/images/icon-64.png" alt="" width="32" height="32"><span>Patch Now<i>!</i></span></a>
+  <span class="live"><span class="pip"></span> updated <b data-fresh>&mdash;</b></span>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <ul>
+    <li><a href="index.html"    {% if nav == 'home'    %}class="on" aria-current="page"{% endif %}>Home</a></li>
+    <li><a href="about.html"    {% if nav == 'about'   %}class="on" aria-current="page"{% endif %}>About</a></li>
+  </ul>
+</nav>
+
+<main id="main" class="wrap">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    Data as of <b data-asof>&mdash;</b>, rebuilt <b data-built>&mdash;</b> &middot;
+    <a href="about.html#credits">Data sources and credits</a><br>
+    Patch Now! is a fork of CVE.ICU that shows only the critical few.
+    To explore every CVE since 1999, visit <a href="https://cve.icu">cve.icu</a>.
+  </div>
+</footer>
+
+<script src="static/js/app.js?v={{ asset_version }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
