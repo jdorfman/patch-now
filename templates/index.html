@@ -284,7 +284,7 @@ CVE.page(async (S) => {
              <span class="n">${(r.epss * 100).toFixed(r.epss < 0.1 ? 1 : 0)}%</span></span>`
         : '<span class="faint">—</span>',
       r.kev_added
-        ? `<span class="n">${esc(r.kev_added)}</span><span class="sub2">due ${esc(r.kev_due || '—')}${r.ransomware ? ' · <span class="ransom">ransomware</span>' : ''}</span>`
+        ? `<span class="n">${esc(r.kev_added)}</span><span class="sub2">due ${esc(r.kev_due || '—')}</span>${r.ransomware ? '<span class="sub2 ransom">ransomware</span>' : ''}`
         : '<span class="faint">—</span>'
     ];
   }
