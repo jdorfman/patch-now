@@ -8,4 +8,5 @@ CISA KEV, in the last 12 months, with CVSS 9.0 or higher).
 
 BLOG_POSTS = {
     "CVE-2025-29927": "https://sourcegraph.com/blog/nextjs-cve-2025-29927-find-middleware-bypass",
+    "CVE-2026-142748": "https://sourcegraph.com/blog/dotnet-framework-aspnet-cve-2026-142748-find-affected-apps",
 }
