@@ -510,6 +510,9 @@ class CalendarAnalyzer:
                 separators=(",", ":"),
                 ensure_ascii=False,
             )
+        # Each CVE's day, so a search for an ID the table hides can say where it is.
+        with open(day_dir / "ids.json", "w", encoding="utf-8") as f:
+            json.dump({row["id"]: day for day in sorted(days) for row in days[day]}, f, separators=(",", ":"))
         with open(self.data_dir / "critical_cves_current_year.json", "w") as f:
             json.dump(
                 {

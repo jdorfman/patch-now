@@ -75,6 +75,7 @@
 .q input::-webkit-search-cancel-button{display:none}
 .q .qx{position:absolute;right:4px;border:0;background:none;color:var(--dim);font-size:16px;line-height:1;padding:2px 6px;cursor:pointer}
 .q .qx:hover{color:var(--fg)}
+.empty .why{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px}
 
 .pri{display:inline-block;font:650 10.5px var(--num);letter-spacing:.05em;text-transform:uppercase;
   padding:2px 8px;border-radius:20px;white-space:nowrap}
@@ -280,6 +281,26 @@ CVE.page(async (S) => {
   // date is null while the table shows every fixable CVE, or the heatmap month (YYYY-MM) it shows.
   const PAGE = 20;
   const state = { date: null, rows: [], sort: 'tier', f: { fix: true }, q: '', open: new Set(), page: 0 };
+  // What each filter chip hides; hiddenBy lists the chips that are on and hide a row.
+  const HIDES = {
+    prompt: r => !r.pkg, exploited: r => r.tier !== 0, network: r => vector(r).AV !== 'N', fix: r => !r.fix_url && !r.pkg
+  };
+  const hiddenBy = r => Object.keys(HIDES).filter(k => state.f[k] && HIDES[k](r));
+  const CVE_ID = /^CVE-\d{4}-\d{4,}$/i;
+
+  // The address bar follows the view, so a search, month, filter, or sort is a link to share,
+  // such as ?q=CVE-2026-142748 or ?q=nginx&month=2026-11&exploited=1. Defaults stay out of it.
+  const FLAGS = { prompts: 'prompt', exploited: 'exploited', network: 'network', group: 'group' };
+  function syncURL() {
+    const p = new URLSearchParams(location.search);  // keeps others, such as utm_source
+    ['q', 'month', 'sort', 'fix', ...Object.keys(FLAGS)].forEach(k => p.delete(k));
+    if (state.q.trim()) p.set('q', state.q.trim());
+    if (state.date) p.set('month', state.date);
+    if (state.sort !== 'tier') p.set('sort', state.sort);
+    for (const [name, k] of Object.entries(FLAGS)) if (state.f[k]) p.set(name, '1');
+    if (state.date && !state.f.fix) p.set('fix', '0');
+    history.replaceState(null, '', p.size ? `?${p}` : location.pathname);
+  }
   // The text a search looks through; every word typed must appear in it.
   const hay = r => [r.id, r.vendor, r.product, r.pkg?.name, r.pkg?.eco, r.cwe, r.cwe_name, r.description]
     .filter(Boolean).join(' ').toLowerCase();
@@ -402,10 +423,9 @@ CVE.page(async (S) => {
       `<span class="faint">KEV through ${esc(index.kev_as_of || '—')}</span>`
     ].join('<span class="sep">·</span>');
 
+    syncURL();
     const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-    const shown = rows.filter(r =>
-      terms.every(t => r.hay.includes(t)) &&
-      (!f.prompt || r.pkg) && (!f.exploited || r.tier === 0) && (!f.network || vector(r).AV === 'N') && (!f.fix || r.fix_url || r.pkg))
+    const shown = rows.filter(r => terms.every(t => r.hay.includes(t)) && !hiddenBy(r).length)
       .sort(SORTS[state.sort]);
     el('#day-note').textContent = shown.length === rows.length ? '' : `showing ${fmt.n(shown.length)}`;
 
@@ -448,6 +468,7 @@ CVE.page(async (S) => {
     host.innerHTML = shown.length
       ? `<div class="tw"><table>${head}<tbody>${items.slice(from, to).map(item => item()).join('')}</tbody></table></div>${pager}`
       : `<div class="empty">Nothing matches ${terms.length ? `“${esc(state.q.trim())}” with ` : ''}these filters.</div>`;
+    if (!shown.length && CVE_ID.test(state.q.trim())) whyHidden(state.q.trim().toUpperCase());
     host.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { state.sort = th.dataset.k; state.page = 0; draw(); });
     host.querySelectorAll('.pager [data-pg]').forEach(b => b.onclick = () => {
       state.page += Number(b.dataset.pg);
@@ -462,10 +483,14 @@ CVE.page(async (S) => {
   }
 
   el('.pchip').insertAdjacentHTML('afterbegin', SG);
+  const chip = k => el(`.pn-ctl [data-f="${k}"]`);
+  const setChip = (k, on) => {
+    state.f[k] = on;
+    chip(k).classList.toggle('on', on);
+    chip(k).setAttribute('aria-pressed', on);
+  };
   all('.pn-ctl .chip').forEach(b => b.onclick = () => {
-    state.f[b.dataset.f] = !state.f[b.dataset.f];
-    b.classList.toggle('on', state.f[b.dataset.f]);
-    b.setAttribute('aria-pressed', state.f[b.dataset.f]);
+    setChip(b.dataset.f, !state.f[b.dataset.f]);
     state.page = 0;
     draw();
   });
@@ -526,6 +551,7 @@ CVE.page(async (S) => {
     state.open.clear();
 
     if (!rows.length) {
+      syncURL();
       el('#day-sum').innerHTML = '';
       el('#day-note').textContent = '';
       el('#day-table').innerHTML = '<div class="empty">Nothing exploited or critical. Cool, you can take the month off. 🏖️</div>';
@@ -533,7 +559,51 @@ CVE.page(async (S) => {
     }
     draw();
   }
-  showDay();
+
+  // A search for one CVE ID that finds nothing says why and offers the view that shows it.
+  const ids = () => (ids.p ||= CVE.json('critical/ids.json'));
+  const reveal = async (date, id) => {
+    await showDay(date);
+    const r = state.rows.find(r => r.id === id);
+    if (r) { hiddenBy(r).forEach(k => setChip(k, false)); draw(); }
+  };
+  async function whyHidden(id) {
+    const [d, fx] = await Promise.all([ids().then(m => m[id]), fixable]);
+    const box = el('#day-table .empty');
+    if (!box || state.q.trim().toUpperCase() !== id) return;  // they kept typing
+    const name = k => `“${chip(k).textContent.trim()}”`;
+    const row = state.rows.find(r => r.id === id), hasFix = fx.some(r => r.id === id);
+    const m = d?.slice(0, 7), inWindow = m && days.some(x => x.date.startsWith(m));
+    let msg, go;
+    if (row) {
+      const ks = hiddenBy(row);
+      msg = `${ks.map(name).join(' and ')} ${ks.length > 1 ? 'hide' : 'hides'} ${id}.`;
+      go = [`Turn off ${ks.map(name).join(' and ')}`, () => { ks.forEach(k => setChip(k, false)); draw(); }];
+    } else if (inWindow && m !== state.date && (!hasFix || state.date)) {
+      msg = `${id} was published in ${monthName(m, { month: 'long', year: 'numeric' })}` +
+        (hasFix ? '.' : ' and has no patch link or prompt yet, so “Has a fix” hides it.');
+      go = [`Show ${monthName(m, { month: 'long', year: 'numeric' })}${hasFix ? '' : ' with “Has a fix” off'}`, () => reveal(m, id)];
+    } else if (hasFix) {
+      msg = `${id} is an older CVE added to CISA KEV this year, so only the full list shows it.`;
+      go = ['Show all fixable', () => reveal(null, id)];
+    } else {
+      msg = d
+        ? `${id} is an older CVE added to CISA KEV this year with no patch link or prompt, so no view lists it.`
+        : `Patch Now! doesn’t list ${id}. It’s older than 12 months, scored below CVSS 9.0, or not scored by NVD yet.`;
+    }
+    box.innerHTML = `${esc(msg)}<div class="why">${go ? '<button class="chip on" id="reveal"></button>' : ''}
+      <a href="https://nvd.nist.gov/vuln/detail/${esc(id)}" target="_blank" rel="noopener">${esc(id)} on NVD ↗</a></div>`;
+    if (go) { el('#reveal').textContent = go[0]; el('#reveal').onclick = go[1]; }
+  }
+
+  // Open the view the address bar names.
+  const P = new URLSearchParams(location.search);
+  for (const [name, k] of Object.entries(FLAGS)) if (P.get(name) === '1') setChip(k, true);
+  if (P.get('fix') === '0') setChip('fix', false);
+  if (Object.hasOwn(SORTS, P.get('sort'))) state.sort = P.get('sort');
+  search(P.get('q') || '');
+  const m0 = P.get('month');
+  showDay(/^\d{4}-\d{2}$/.test(m0) && days.some(d => d.date.startsWith(m0)) ? m0 : null);
   el('#show-all').onclick = () => showDay();
 
   svg?.addEventListener('click', e => {

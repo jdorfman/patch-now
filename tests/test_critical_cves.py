@@ -117,6 +117,9 @@ def test_lists_kev_at_any_score_and_others_only_from_cvss_9(tmp_path: Path) -> N
     # The opening table lists only rows with a fix, each tagged with its day.
     fixable = json.loads((out / "critical" / "fixable.json").read_text())
     assert fixable == [{"date": DAY, **crit}]
+    # The ID index also lists rows the opening table hides, so a search can find them.
+    ids = json.loads((out / "critical" / "ids.json").read_text())
+    assert ids == {"CVE-0000-0001": DAY, "CVE-0000-0003": DAY}
 
 
 def test_window_is_the_last_12_calendar_months() -> None:
