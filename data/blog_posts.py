@@ -15,4 +15,8 @@ BLOG_POSTS = {
     "CVE-2026-109618": "https://sourcegraph.com/blog/php2shell-patching-php-is-easy-finding-it-is-the-hard-part",
     "CVE-2026-109619": "https://sourcegraph.com/blog/php2shell-patching-php-is-easy-finding-it-is-the-hard-part",
     "CVE-2026-45321": "https://sourcegraph.com/blog/detecting-supply-chain-attacks-at-scale-with-deep-search",
+    "CVE-2026-123007": "https://sourcegraph.com/blog/14-cves-an-hour",
+    "CVE-2026-123633": "https://sourcegraph.com/blog/14-cves-an-hour",
+    "CVE-2026-151070": "https://sourcegraph.com/blog/escape2shell-cve-2026-128988-find-php-shell-escaping",
+    "CVE-2026-151113": "https://sourcegraph.com/blog/escape2shell-cve-2026-128988-find-php-shell-escaping",
 }
