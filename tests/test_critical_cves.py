@@ -1,9 +1,12 @@
 """The Patch Now! critical list: which CVEs it lists, and what each row carries."""
 
 import json
+import re
 from datetime import date, datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
+from data.blog_posts import BLOG_POSTS
 from data.calendar_analysis import CalendarAnalyzer, normalize_vendor, package_fix, window_start
 from data.vendor_aliases import VENDOR_ALIASES
 
@@ -200,6 +203,16 @@ def test_vendor_aliases_are_keyed_the_way_names_are_looked_up() -> None:
     for key, name in VENDOR_ALIASES.items():
         assert key == " ".join(key.split()).lower(), key
         assert normalize_vendor(name) == name, (key, name)
+
+
+def test_blog_posts_are_well_formed() -> None:
+    # The table looks posts up by exact CVE ID, so a lowercase or mistyped ID never shows,
+    # and the build adds UTM tags itself, so a pasted tracking link would get them twice.
+    for cve, url in BLOG_POSTS.items():
+        assert re.fullmatch(r"CVE-\d{4}-\d{4,}", cve), cve
+        parts = urlsplit(url)
+        assert parts.scheme == "https" and "." in parts.netloc, (cve, url)
+        assert not any(c.isspace() for c in url) and "utm_" not in parts.query, (cve, url)
 
 
 def affected(*entries: dict) -> dict:

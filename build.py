@@ -33,6 +33,7 @@ from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
 from data.async_downloader import AsyncCVEDownloader
+from data.blog_posts import BLOG_POSTS
 from data.logging_config import LogLevel, get_logger, setup_logging
 
 
@@ -59,6 +60,16 @@ def _validated_log_level(value: str) -> LogLevel:
     if level not in ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"):
         raise typer.BadParameter(f"Invalid log level {value!r}. Choose from DEBUG, INFO, WARNING, ERROR, CRITICAL.")
     return cast("LogLevel", level)
+
+
+def blog_links() -> dict[str, str]:
+    """BLOG_POSTS with UTM tags on Sourcegraph links, like the site's other Sourcegraph links."""
+    return {
+        cve: f"{url}{'&' if '?' in url else '?'}utm_source=patch-now&utm_medium=table"
+        if url.startswith("https://sourcegraph.com/")
+        else url
+        for cve, url in BLOG_POSTS.items()
+    }
 
 
 @app.callback(invoke_without_command=True)
@@ -1300,6 +1311,7 @@ class CVESiteBuilder:
                     "current_year": self.current_year,
                     "available_years": self.available_years,
                     "asset_version": asset_version,
+                    "blog_posts": blog_links(),
                 }
 
                 html_content = template.render(**context)

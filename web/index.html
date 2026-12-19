@@ -275,6 +275,8 @@ CVE.page(async (S) => {
   const day = d => new Date(`${d}T00:00`).toLocaleDateString('en-US',
     { month: 'short', day: 'numeric', ...(d.slice(0, 4) !== index.latest.slice(0, 4) && { year: 'numeric' }) });
 
+  // Blog posts about a CVE, from data/blog_posts.py.
+  const BLOG = {"CVE-2025-29927": "https://sourcegraph.com/blog/nextjs-cve-2025-29927-find-middleware-bypass?utm_source=patch-now\u0026utm_medium=table"};
   const SG = '<svg class="sg" viewBox="0 0 38 38" aria-hidden="true"><g fill="var(--sg-comp-icon-color, #F34E3F)"><path d="m15.308 10.493 4.604 1.228L16.776 0l-5.31 1.43 1.89 7.107c.253.953 1 1.703 1.952 1.956M7.524 34.367l10.044-10.025L21.224 38l5.31-1.43-5.29-19.83-19.832-5.286L0 16.794l13.646 3.648-10.003 10.01zM26.252 18.066l1.233 4.624a2.76 2.76 0 0 0 1.951 1.954l7.15 1.9 1.412-5.34zM30.474 3.63l-4.57 4.566a2.76 2.76 0 0 0-.812 1.89l-.073 2.895 2.677.094c-.035 0 .034 0 0 0 .733 0 1.422-.287 1.94-.805l4.718-4.724z"/></g></svg>';
 
   // Where each ecosystem declares a dependency, and how to force a transitive one.
@@ -345,7 +347,10 @@ CVE.page(async (S) => {
     const link = r.fix_url && /^https?:\/\//.test(r.fix_url)
       ? `<a class="fix" href="${esc(r.fix_url)}" target="_blank" rel="noopener">${r.fix_kind === 'patch' ? 'Patch' : 'Advisory'} ↗</a>`
       : r.pkg ? '' : '<span class="faint">No patch link</span>';
-    const fix = link + (r.pkg
+    const post = BLOG[r.id]
+      ? `<a class="pl" href="${esc(BLOG[r.id])}" target="_blank" rel="noopener" title="Read the Sourcegraph blog post about ${esc(r.id)}">${SG}Blog post ↗</a>`
+      : '';
+    const fix = link + post + (r.pkg
       ? `<button type="button" class="pl" data-id="${esc(r.id)}" title="Upgrade ${esc(r.pkg.name)} across your repositories with Agentic Batch Changes">${SG}Prompt</button>`
       : '');
     return [
