@@ -176,12 +176,14 @@ CVE.page(async (S) => {
     cvss: (a, b) => (b.cvss ?? 0) - (a.cvss ?? 0),
     epss: (a, b) => (b.epss ?? -1) - (a.epss ?? -1),
     kev: (a, b) => (b.kev_added || '').localeCompare(a.kev_added || ''),
+    // A to Z, unlike the number columns; priority within a vendor keeps its group row's badge right.
+    vendor: (a, b) => a.vkey.localeCompare(b.vkey) || SORTS.tier(a, b),
     // Newest day first; within a day, rows with a prompt lead.
     date: (a, b) => b.date.localeCompare(a.date) || !!b.pkg - !!a.pkg || SORTS.tier(a, b)
   };
   // Fix sits next to the CVE so the Prompt link shows without scrolling sideways.
   const COLS = [
-    ['Priority', 'tier'], ['Published', 'date'], ['CVE'], ['Fix'], ['Affected'],
+    ['Priority', 'tier'], ['Published', 'date'], ['CVE'], ['Fix'], ['Vendor', 'vendor'],
     ['CVSS', 'cvss', 1], ['EPSS', 'epss', 1], ['KEV', 'kev', 1]
   ];
 
