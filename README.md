@@ -1,8 +1,10 @@
-# Fork of CVE.ICU 🛡️
+# Patch Now!
+
+Patch Now! shows which critical CVEs came out today and which ones an upgrade can fix. It runs at https://patch-now.justindorfman.com and is built from [CVE.ICU](https://github.com/RogoLabs/cve.icu) by RogoLabs.
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the Apache License 2.0, Copyright 2025 RogoLabs - see the [LICENSE](LICENSE) file for details.
 
 ## 🙏 Acknowledgments
 

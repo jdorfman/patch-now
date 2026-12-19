@@ -1,6 +1,6 @@
 # Patch Now!
 
-Patch Now! is Justin Dorfman's private test fork of CVE.ICU. Never open pull requests or post links that open one. Push only to `main` on `github.com/jdorfman/cve.icu`; `rogolabs/cve.icu` is read-only.
+Patch Now! is Justin Dorfman's test project built from CVE.ICU. Never open pull requests or post links that open one. Push only to `main` on `github.com/jdorfman/patch-now`. `rogolabs/cve.icu` and the old fork `jdorfman/cve.icu` (archived) are read-only.
 
 ## Keep a fresh clone current
 
@@ -22,4 +22,4 @@ Run the tests and lint yourself before pushing.
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds hourly and on every push to `main`, then runs `wrangler deploy`, which serves `web/` from the `patch-now` Cloudflare Worker at https://patch-now.justindorfman.com (see `wrangler.jsonc`). The first build of each UTC day also commits "Refresh data through YYYY-MM-DD". The deploy needs the `CLOUDFLARE_API_TOKEN` repository secret. A push reaches the live site when its run finishes, about 10 minutes later; follow it with `gh run list -R jdorfman/cve.icu`.
+`.github/workflows/deploy.yml` builds hourly and on every push to `main`, then runs `wrangler deploy`, which serves `web/` from the `patch-now` Cloudflare Worker at https://patch-now.justindorfman.com (see `wrangler.jsonc`). The first build of each UTC day also commits "Refresh data through YYYY-MM-DD". The deploy needs the `CLOUDFLARE_API_TOKEN` repository secret. A push reaches the live site when its run finishes, about 10 minutes later; follow it with `gh run list -R jdorfman/patch-now`.
