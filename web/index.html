@@ -62,6 +62,13 @@
 .pri.p2{background:var(--panel-3);color:var(--dim)}
 
 #day-table td{vertical-align:top;padding-top:8px;padding-bottom:8px}
+/* Below this the full table is wider than its panel; tighten it so it fits down to a 1024px window. */
+@media(max-width:1240px){
+  #day-table th,#day-table td{padding-left:8px;padding-right:8px}
+  #day-table .desc{max-width:24ch}
+  #day-table .aff{max-width:14ch}
+  #day-table .vec{flex-wrap:wrap;max-width:130px}
+}
 #day-table a.id{font-family:var(--num);font-weight:600}
 #day-table a.id:hover,#day-table a.fix:hover{color:var(--accent)}
 .desc{display:block;max-width:31ch;overflow:hidden;text-overflow:ellipsis;color:var(--faint);font-size:12px}
@@ -104,7 +111,7 @@
 .pager b{color:var(--fg);font-family:var(--num);font-weight:650}
 .pager .sep{color:var(--faint)}
 .pager .chip:disabled{opacity:.45;cursor:default}
-tr.grp td{background:var(--panel-2);cursor:pointer}
+tr.grp td{background:var(--panel-2);cursor:pointer;white-space:normal}
 tr.grp:hover td{background:var(--panel-3)}
 tr.grp .caret{display:inline-block;width:14px;color:var(--faint)}
 tr.kid td:first-child{border-left:2px solid var(--line-2)}
