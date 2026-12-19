@@ -59,6 +59,8 @@
 #day-table .pl:first-child{margin-top:0}
 #day-table .pl:hover{color:var(--accent)}
 .sg{width:1.1em;height:1.1em;flex:none}
+.pchip{display:inline-flex;align-items:center;gap:6px}
+.pchip.on .sg g{fill:#fff}
 
 .pdlg{width:min(720px,calc(100vw - 32px));margin:auto;padding:0;border:1px solid var(--line-2);border-radius:12px;
   background:var(--panel);color:var(--fg)}
@@ -112,6 +114,7 @@ with Sourcegraph's Agentic Batch Changes. Click a month to see everything publis
   <div class="pn-bar">
     <div class="pn-sum" id="day-sum"></div>
     <div class="pn-ctl">
+      <button class="chip pchip" data-f="prompt" aria-pressed="false" title="CVEs with an Agentic Batch Changes prompt ready to go">Prompts</button>
       <button class="chip" data-f="exploited" aria-pressed="false">Exploited only</button>
       <button class="chip" data-f="network" aria-pressed="false">Network-reachable</button>
       <button class="chip on" data-f="fix" aria-pressed="true" title="Has a patch link or a prompt">Has a fix</button>
@@ -294,7 +297,7 @@ CVE.page(async (S) => {
     ].join('<span class="sep">·</span>');
 
     const shown = rows.filter(r =>
-      (!f.exploited || r.tier === 0) && (!f.network || vector(r).AV === 'N') && (!f.fix || r.fix_url || r.pkg) &&
+      (!f.prompt || r.pkg) && (!f.exploited || r.tier === 0) && (!f.network || vector(r).AV === 'N') && (!f.fix || r.fix_url || r.pkg) &&
       (!state.vendor || r.vkey === state.vendor)).sort(SORTS[state.sort]);
     el('#day-note').textContent = shown.length === rows.length ? '' : `showing ${fmt.n(shown.length)}`;
 
@@ -349,6 +352,7 @@ CVE.page(async (S) => {
     });
   }
 
+  el('.pchip').insertAdjacentHTML('afterbegin', SG);
   all('.pn-ctl .chip').forEach(b => b.onclick = () => {
     state.f[b.dataset.f] = !state.f[b.dataset.f];
     b.classList.toggle('on', state.f[b.dataset.f]);
