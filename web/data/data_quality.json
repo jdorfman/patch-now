@@ -814,7 +814,7 @@
       "confidence": null
     },
     {
-      "cna_name": "TML",
+      "cna_name": "TV",
       "cve_count": 64,
       "kev_count": 0,
       "epss_high_count": 0,
@@ -822,7 +822,7 @@
       "confidence": null
     },
     {
-      "cna_name": "TV",
+      "cna_name": "TML",
       "cve_count": 64,
       "kev_count": 0,
       "epss_high_count": 0,

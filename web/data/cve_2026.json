@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "total_cves": 121770,
+  "total_cves": 121771,
   "date_data": {
     "monthly_distribution": {
       "1": 4302,
@@ -14,18 +14,18 @@
       "9": 14923,
       "10": 17042,
       "11": 17228,
-      "12": 14716
+      "12": 14717
     },
     "daily_analysis": {
-      "total_days": 350,
-      "avg_per_day": 347.91,
+      "total_days": 351,
+      "avg_per_day": 346.93,
       "highest_day": {
         "date": "2026-12-08",
         "count": 2436
       },
       "lowest_day": {
-        "date": "2026-01-03",
-        "count": 3
+        "date": "2026-12-19",
+        "count": 1
       },
       "daily_counts": {
         "2026-01-01": 35,
@@ -380,7 +380,7 @@
         "2026-12-16": 1272,
         "2026-12-17": 825,
         "2026-12-18": 593,
-        "2026-12-19": 0
+        "2026-12-19": 1
       }
     }
   },
@@ -516,17 +516,17 @@
       }
     },
     "v3.1": {
-      "total": 106359,
+      "total": 106361,
       "severity_distribution": {
-        "HIGH": 45179,
-        "CRITICAL": 11396,
+        "HIGH": 45180,
+        "CRITICAL": 11397,
         "MEDIUM": 44995,
         "LOW": 4758,
         "NONE": 31
       },
       "score_distribution": {
         "7.5": 9404,
-        "9.8": 5402,
+        "9.8": 5403,
         "9.1": 1945,
         "6.1": 2379,
         "8.8": 8222,
@@ -544,7 +544,7 @@
         "4.3": 5474,
         "6.2": 608,
         "5.5": 4557,
-        "7.8": 6362,
+        "7.8": 6363,
         "8.4": 838,
         "8.1": 3732,
         "5.4": 3574,
@@ -707,12 +707,12 @@
       }
     },
     "unknown": {
-      "total": 5495,
+      "total": 5494,
       "severity_distribution": {
-        "UNKNOWN": 5495
+        "UNKNOWN": 5494
       },
       "score_distribution": {
-        "0.0": 5495
+        "0.0": 5494
       }
     },
     "epss_summary": {
@@ -829,7 +829,7 @@
       },
       {
         "cwe": "CWE-416",
-        "count": 4971
+        "count": 4972
       },
       {
         "cwe": "CWE-22",
@@ -909,7 +909,7 @@
       },
       {
         "status": "Received",
-        "count": 7856
+        "count": 7857
       },
       {
         "status": "Modified",
@@ -993,7 +993,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-12-19T05:20:58.811046",
+    "processed_at": "2026-12-19T06:38:25.332393",
     "data_source": "data/cache/nvd.json"
   }
 }

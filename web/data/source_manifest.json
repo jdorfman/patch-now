@@ -1,11 +1,11 @@
 {
-  "last_run_iso": "2026-12-19T05:11:46.294404+00:00",
-  "cve_count": 450195,
-  "duration_seconds": 169.949887,
+  "last_run_iso": "2026-12-19T06:11:20.740181+00:00",
+  "cve_count": 450196,
+  "duration_seconds": 144.914139,
   "commit_sha": "96528f59c1c2f633859195364a16da3fa743e325",
   "degraded": false,
   "years_via_api": [],
-  "expected_total": 450196,
+  "expected_total": 450197,
   "completeness_ratio": 1.0,
   "year_counts": {
     "1999": 1579,
@@ -35,7 +35,7 @@
     "2023": 31522,
     "2024": 39393,
     "2025": 45775,
-    "2026": 115427,
+    "2026": 115428,
     "2027": 9
   },
   "feed_timestamps": {
@@ -66,16 +66,16 @@
     "2026": "2026-12-18T08:00:06.360874+00:00",
     "modified": "2026-12-19T01:00:05.461206+00:00"
   },
-  "data_current_through": "2026-12-19T05:08:57.362112+00:00",
+  "data_current_through": "2026-12-19T06:08:56.903962+00:00",
   "api_delta": {
     "since": "2026-12-18T23:09:43.130000+00:00",
-    "until": "2026-12-19T05:08:57.362112+00:00",
+    "until": "2026-12-19T06:08:56.903962+00:00",
     "status": "ok",
-    "records": 256,
-    "applied": 55
+    "records": 258,
+    "applied": 57
   },
   "schema_version": 2,
   "data_object_key": "nvd.json",
-  "bytes": 2077482505,
-  "sha256": "a9945c5f39c1655985d0e4259e8293c4b6cf09cd571fd280f85efb381e870a6e"
+  "bytes": 2077485221,
+  "sha256": "599860de4410d6919732b32f5d7e541865e8478e3717d0d911a69ab1932a87b3"
 }

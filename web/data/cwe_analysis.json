@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-19T05:24:46.561386",
-  "total_cves_with_cwe": 301359,
+  "generated_at": "2026-12-19T06:41:34.282645",
+  "total_cves_with_cwe": 301360,
   "total_unique_cwes": 70,
   "top_cwes": [
     {
@@ -54,7 +54,7 @@
     {
       "id": "416",
       "name": "CWE-416: Use After Free",
-      "count": 12931,
+      "count": 12932,
       "description": "Use After Free"
     },
     {
@@ -476,7 +476,7 @@
     {
       "id": "416",
       "name": "CWE-416: Use After Free",
-      "count": 12931,
+      "count": 12932,
       "description": "Use After Free"
     },
     {

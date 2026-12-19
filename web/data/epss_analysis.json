@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T05:26:46.281275Z",
+  "generated_at": "2026-12-19T06:43:14.042113Z",
   "total_cves_with_epss": 430243,
   "statistics": {
     "average_score": 0.025209,
@@ -139,7 +139,7 @@
       "with_epss": 48149
     },
     "2026": {
-      "total": 121770,
+      "total": 121771,
       "with_epss": 121366
     }
   },
