@@ -53,7 +53,16 @@
 .pn-sum b{color:var(--fg);font-family:var(--num);font-weight:650}
 .pn-sum .sep{color:var(--faint)}
 .pn-ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
-.pn-ctl .fl select{min-width:150px}
+.q{position:relative;display:flex;align-items:center;width:250px}
+.q svg{position:absolute;left:9px;width:14px;height:14px;color:var(--faint);pointer-events:none}
+.q input{width:100%;box-sizing:border-box;padding:6px 28px 6px 29px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:var(--panel-2);color:var(--fg);font:13px var(--sans)}
+.q input::placeholder{color:var(--faint)}
+.q input:hover{border-color:var(--line-2)}
+.q input:focus{outline:none;border-color:var(--accent)}
+.q input::-webkit-search-cancel-button{display:none}
+.q .qx{position:absolute;right:4px;border:0;background:none;color:var(--dim);font-size:16px;line-height:1;padding:2px 6px;cursor:pointer}
+.q .qx:hover{color:var(--fg)}
 
 .pri{display:inline-block;font:650 10.5px var(--num);letter-spacing:.05em;text-transform:uppercase;
   padding:2px 8px;border-radius:20px;white-space:nowrap}
@@ -168,12 +177,16 @@ with Sourcegraph's Agentic Batch Changes. Click a month to see everything publis
   <div class="pn-bar">
     <div class="pn-sum" id="day-sum"></div>
     <div class="pn-ctl">
+      <div class="q" role="search">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+        <input type="search" id="q" placeholder="Search CVE, vendor, product" aria-label="Search the table" autocomplete="off" spellcheck="false">
+        <button type="button" class="qx" id="q-x" aria-label="Clear search" hidden>×</button>
+      </div>
       <button class="chip pchip" data-f="prompt" aria-pressed="false" title="CVEs with an Agentic Batch Changes prompt ready to go">Prompts</button>
       <button class="chip" data-f="exploited" aria-pressed="false">Exploited only</button>
       <button class="chip" data-f="network" aria-pressed="false">Network-reachable</button>
       <button class="chip on" data-f="fix" aria-pressed="true" title="Has a patch link or a prompt">Has a fix</button>
       <button class="chip" data-f="group" aria-pressed="false">Group by vendor</button>
-      <label class="fl">Vendor <select id="vendor"></select></label>
     </div>
   </div>
   <div id="day-table"></div>
@@ -254,7 +267,10 @@ CVE.page(async (S) => {
 
   // date is null while the table shows every fixable CVE, or the heatmap month (YYYY-MM) it shows.
   const PAGE = 20;
-  const state = { date: null, rows: [], sort: 'tier', f: { fix: true }, vendor: '', open: new Set(), page: 0 };
+  const state = { date: null, rows: [], sort: 'tier', f: { fix: true }, q: '', open: new Set(), page: 0 };
+  // The text a search looks through; every word typed must appear in it.
+  const hay = r => [r.id, r.vendor, r.product, r.pkg?.name, r.pkg?.eco, r.cwe, r.cwe_name, r.description]
+    .filter(Boolean).join(' ').toLowerCase();
   // Dates outside the latest year, such as old CVEs newly on KEV, show their year.
   const day = d => new Date(`${d}T00:00`).toLocaleDateString('en-US',
     { month: 'short', day: 'numeric', ...(d.slice(0, 4) !== index.latest.slice(0, 4) && { year: 'numeric' }) });
@@ -369,19 +385,22 @@ CVE.page(async (S) => {
       `<span class="faint">KEV through ${esc(index.kev_as_of || '—')}</span>`
     ].join('<span class="sep">·</span>');
 
+    const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     const shown = rows.filter(r =>
-      (!f.prompt || r.pkg) && (!f.exploited || r.tier === 0) && (!f.network || vector(r).AV === 'N') && (!f.fix || r.fix_url || r.pkg) &&
-      (!state.vendor || r.vkey === state.vendor)).sort(SORTS[state.sort]);
+      terms.every(t => r.hay.includes(t)) &&
+      (!f.prompt || r.pkg) && (!f.exploited || r.tier === 0) && (!f.network || vector(r).AV === 'N') && (!f.fix || r.fix_url || r.pkg))
+      .sort(SORTS[state.sort]);
     el('#day-note').textContent = shown.length === rows.length ? '' : `showing ${fmt.n(shown.length)}`;
 
     const head = `<thead><tr>${COLS.map(([label, key, num]) => `<th class="${num ? 'num' : ''} ${key ? 'sortable' : ''}" ${key ? `data-k="${key}"` : ''}>
       ${label}${state.sort === key ? '<span class="ar">▼</span>' : ''}</th>`).join('')}</tr></thead>`;
 
+    // Each item renders on demand, so a keystroke builds only the page it shows.
     let items;
     if (f.group) {
       const groups = new Map();
       shown.forEach(r => groups.has(r.vkey) ? groups.get(r.vkey).push(r) : groups.set(r.vkey, [r]));
-      items = [...groups.entries()].map(([key, g]) => {
+      items = [...groups.entries()].map(([key, g]) => () => {
         if (g.length === 1) return tr(g[0]);
         const open = state.open.has(key), best = g[0];
         const maxEpss = Math.max(...g.map(r => r.epss ?? 0));
@@ -397,7 +416,7 @@ CVE.page(async (S) => {
           (open ? g.map(r => tr(r, 'kid')).join('') : '');
       });
     } else {
-      items = shown.map(r => tr(r));
+      items = shown.map(r => () => tr(r));
     }
     // 20 rows (or vendor groups) a page.
     const pages = Math.max(1, Math.ceil(items.length / PAGE));
@@ -410,8 +429,8 @@ CVE.page(async (S) => {
 
     const host = el('#day-table');
     host.innerHTML = shown.length
-      ? `<div class="tw"><table>${head}<tbody>${items.slice(from, to).join('')}</tbody></table></div>${pager}`
-      : '<div class="empty">Nothing matches these filters.</div>';
+      ? `<div class="tw"><table>${head}<tbody>${items.slice(from, to).map(item => item()).join('')}</tbody></table></div>${pager}`
+      : `<div class="empty">Nothing matches ${terms.length ? `“${esc(state.q.trim())}” with ` : ''}these filters.</div>`;
     host.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { state.sort = th.dataset.k; state.page = 0; draw(); });
     host.querySelectorAll('.pager [data-pg]').forEach(b => b.onclick = () => {
       state.page += Number(b.dataset.pg);
@@ -433,7 +452,16 @@ CVE.page(async (S) => {
     state.page = 0;
     draw();
   });
-  el('#vendor').onchange = e => { state.vendor = e.target.value; state.page = 0; draw(); };
+  const q = el('#q');
+  const search = v => {
+    q.value = state.q = v;
+    el('#q-x').hidden = !v;
+    state.page = 0;
+    if (state.rows.length) draw();
+  };
+  q.addEventListener('input', () => search(q.value));
+  q.addEventListener('keydown', e => { if (e.key === 'Escape' && q.value) { e.preventDefault(); search(''); } });
+  el('#q-x').onclick = () => { search(''); q.focus(); };
 
   // Every critical CVE published in one month (YYYY-MM), from its day files.
   const monthRows = async m => (await Promise.all(Object.keys(index.days).filter(d => d.startsWith(m)).map(d =>
@@ -475,17 +503,10 @@ CVE.page(async (S) => {
     month(date || index.latest.slice(0, 7));
     const rows = !date ? await CVE.json('critical/fixable.json') : await monthRows(date);
     if (state.date !== date) return;  // a later click won
-    rows.forEach(r => { r.tier = tier(r); r.vkey = (r.vendor || '').toLowerCase(); });
+    rows.forEach(r => { r.tier = tier(r); r.vkey = (r.vendor || '').toLowerCase(); r.hay = hay(r); });
     state.rows = rows;
     state.page = 0;
     state.open.clear();
-
-    const vendors = new Map();
-    rows.forEach(r => vendors.set(r.vkey, { name: vendors.get(r.vkey)?.name || r.vendor, n: (vendors.get(r.vkey)?.n || 0) + 1 }));
-    if (!vendors.has(state.vendor)) state.vendor = '';
-    el('#vendor').innerHTML = `<option value="">All ${fmt.n(vendors.size)} vendors</option>` +
-      [...vendors.entries()].sort((a, b) => b[1].n - a[1].n || a[1].name.localeCompare(b[1].name))
-        .map(([k, v]) => `<option value="${esc(k)}" ${k === state.vendor ? 'selected' : ''}>${esc(v.name)} (${fmt.n(v.n)})</option>`).join('');
 
     if (!rows.length) {
       el('#day-sum').innerHTML = '';
