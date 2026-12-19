@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% set nav = 'home' %}
 {% block title %}Patch Now! &mdash; what to patch first, by day{% endblock %}
-{% block description %}This year's exploited and critical CVEs by day, ranked by CISA KEV, EPSS, and CVSS.{% endblock %}
+{% block description %}The last 12 months' exploited and critical CVEs by day, ranked by CISA KEV, EPSS, and CVSS.{% endblock %}
 
 {% block head %}
 <style>
@@ -98,8 +98,8 @@ tr.kid td:first-child{border-left:2px solid var(--line-2)}
     <h3 id="hdlg-h">How Patch Now! works</h3>
     <button class="pdlg-x" aria-label="Close">×</button>
   </form>
-  <p class="pdlg-sub hdlg-body">Patch Now! ranks this year's CVEs by exploitation, not just severity.
-<b>Exploited</b>: on CISA's Known Exploited Vulnerabilities list. <b>Likely</b>: CVSS 9.0+ with at least a 10%
+  <p class="pdlg-sub hdlg-body">Patch Now! ranks the last 12 months' CVEs by exploitation, not just severity.
+<b>Exploited</b>: added to CISA's Known Exploited Vulnerabilities list in the last 12 months, however old the CVE. <b>Likely</b>: CVSS 9.0+ with at least a 10%
 EPSS chance of exploitation within 30 days. <b>Severe</b>: CVSS 9.0+.
 The table lists every CVE you can fix now; click <b>Prompt</b> to upgrade the package across your repositories
 with Sourcegraph's Agentic Batch Changes. Click a month to see everything published that month.</p>
@@ -141,15 +141,19 @@ with Sourcegraph's Agentic Batch Changes. Click a month to see everything publis
 <script>
 CVE.page(async (S) => {
   const { chart, el, all, esc, fmt } = CVE;
-  const year = String({{ current_year }});
   const [cal, index] = await Promise.all([
     CVE.json('calendar_analysis.json'), CVE.json('critical_cves_current_year.json')
   ]);
-  const days = (cal.daily_data || []).filter(d => d.date.startsWith(year))
+  // The last 12 calendar months, this one included.
+  const days = (cal.daily_data || []).filter(d => d.date >= index.since)
     .sort((a, b) => a.date.localeCompare(b.date));
+  const monthName = (m, opt) => new Date(`${m}-01T00:00`).toLocaleDateString('en-US', opt);
+  const [first, last] = [index.since.slice(0, 7), index.latest.slice(0, 7)];
 
   el('#help').onclick = () => el('#hdlg').showModal();
-  el('#heat-year').textContent = year;
+  el('#heat-year').textContent = first.slice(0, 4) === last.slice(0, 4)
+    ? `${monthName(first, { month: 'short' })}–${monthName(last, { month: 'short', year: 'numeric' })}`
+    : `${monthName(first, { month: 'short', year: 'numeric' })} – ${monthName(last, { month: 'short', year: 'numeric' })}`;
   const svg = chart.months('#heat', days);
 
   const TIERS = ['Exploited', 'Likely', 'Severe'];
@@ -184,7 +188,9 @@ CVE.page(async (S) => {
   // date is null while the table shows every fixable CVE, or the heatmap month (YYYY-MM) it shows.
   const PAGE = 20;
   const state = { date: null, rows: [], sort: 'tier', f: { fix: true }, vendor: '', open: new Set(), page: 0 };
-  const day = d => new Date(`${d}T00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  // Dates outside the latest year, such as old CVEs newly on KEV, show their year.
+  const day = d => new Date(`${d}T00:00`).toLocaleDateString('en-US',
+    { month: 'short', day: 'numeric', ...(d.slice(0, 4) !== index.latest.slice(0, 4) && { year: 'numeric' }) });
 
   const SG = '<svg class="sg" viewBox="0 0 38 38" aria-hidden="true"><g fill="var(--sg-comp-icon-color, #F34E3F)"><path d="m15.308 10.493 4.604 1.228L16.776 0l-5.31 1.43 1.89 7.107c.253.953 1 1.703 1.952 1.956M7.524 34.367l10.044-10.025L21.224 38l5.31-1.43-5.29-19.83-19.832-5.286L0 16.794l13.646 3.648-10.003 10.01zM26.252 18.066l1.233 4.624a2.76 2.76 0 0 0 1.951 1.954l7.15 1.9 1.412-5.34zM30.474 3.63l-4.57 4.566a2.76 2.76 0 0 0-.812 1.89l-.073 2.895 2.677.094c-.035 0 .034 0 0 0 .733 0 1.422-.287 1.94-.805l4.718-4.724z"/></g></svg>';
 
@@ -386,16 +392,16 @@ CVE.page(async (S) => {
         <div><b>${fmt.n(rows.filter(r => r.pkg).length)}</b><span>fixable with a prompt</span></div>
       </div>
       <div class="mnote">${fmt.n(Math.round(avg))} new CVEs a day across all severities${top ? ` · most critical ones from ${esc(top.name)} (${fmt.n(top.n)})` : ''}</div>
-      <div class="mpitch">${SG}<span><b>${fmt.n(fx.filter(r => r.pkg).length)}</b> critical CVEs this year are one dependency upgrade away.</span>
+      <div class="mpitch">${SG}<span><b>${fmt.n(fx.filter(r => r.pkg).length)}</b> critical CVEs from the last 12 months are one dependency upgrade away.</span>
         <a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&utm_medium=website" target="_blank" rel="noopener">Fix them across every repo with Agentic Batch Changes ↗</a></div>`;
   }
 
-  // Show one heatmap month, or with no date, every fixable CVE this year.
+  // Show one heatmap month, or with no date, every fixable CVE in the window.
   async function showDay(date = null) {
     all('#heat .hc').forEach(r => r.classList.toggle('sel', r.dataset.date === date));
     el('#day-title').textContent = date
       ? `Published in ${new Date(`${date}-01T00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`
-      : `Patch these now · ${year}`;
+      : 'Patch these now · last 12 months';
     el('#show-all').hidden = !date;
     el('.pn-ctl [data-f="fix"]').hidden = !date;  // every row already has a fix
     state.date = date;

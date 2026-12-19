@@ -1,10 +1,10 @@
 """The Patch Now! critical list: which CVEs it lists, and what each row carries."""
 
 import json
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
-from data.calendar_analysis import CalendarAnalyzer, normalize_vendor, package_fix
+from data.calendar_analysis import CalendarAnalyzer, normalize_vendor, package_fix, window_start
 from data.vendor_aliases import VENDOR_ALIASES
 
 
@@ -114,6 +114,39 @@ def test_lists_kev_at_any_score_and_others_only_from_cvss_9(tmp_path: Path) -> N
     # The opening table lists only rows with a fix, each tagged with its day.
     fixable = json.loads((out / "critical" / "fixable.json").read_text())
     assert fixable == [{"date": DAY, **crit}]
+
+
+def test_window_is_the_last_12_calendar_months() -> None:
+    assert window_start(date(2026, 12, 19)) == "2026-01-01"
+    assert window_start(date(2027, 1, 1)) == "2026-02-01"
+    assert window_start(date(2027, 11, 30)) == "2026-12-01"
+
+
+def test_lists_the_window_and_cves_added_to_kev_in_it_however_old(tmp_path: Path) -> None:
+    cache, out = tmp_path / "cache", tmp_path / "out"
+    cache.mkdir()
+    out.mkdir()
+    records = [
+        nvd_entry("CVE-2025-0001", 9.8, published="2025-12-31T23:00:00.000"),  # before the window: left out
+        nvd_entry("CVE-2026-0002", 9.8, published="2026-01-01T00:30:00.000"),  # first day of the window
+        nvd_entry("CVE-2024-0003", 7.5, published="2024-05-06T10:00:00.000"),  # added to KEV in the window
+        nvd_entry("CVE-2024-0004", 9.8, published="2024-05-06T10:00:00.000"),  # added to KEV before it
+    ]
+    (cache / "nvd.json").write_text(json.dumps(records))
+    kev = [("CVE-2024-0003", "2026-03-10"), ("CVE-2024-0004", "2025-12-31")]
+    (cache / "known_exploited_vulnerabilities.json").write_text(
+        json.dumps({"vulnerabilities": [{"cveID": c, "dateAdded": d, "dueDate": d} for c, d in kev]})
+    )
+
+    analyzer = CalendarAnalyzer(tmp_path, cache, out, quiet=True)
+    analyzer.since = window_start(date(2026, 12, 19))
+    analyzer.generate_calendar_analysis()
+
+    index = json.loads((out / "critical_cves_current_year.json").read_text())
+    assert index["since"] == "2026-01-01"
+    assert index["days"] == {"2026-01-01": 1, "2024-05-06": 1}
+    old = json.loads((out / "critical" / "2024-05-06.json").read_text())
+    assert [(r["id"], r["kev_added"]) for r in old] == [("CVE-2024-0003", "2026-03-10")]
 
 
 def test_vendor_names_merge_into_one_spelling(tmp_path: Path) -> None:

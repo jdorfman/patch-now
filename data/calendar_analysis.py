@@ -10,7 +10,7 @@ import json
 import re
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -99,6 +99,13 @@ def package_fix(cve: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
+def window_start(today: date | None = None) -> str:
+    """First day of the 12 calendar months the Patch Now! table covers, the current UTC month included."""
+    today = today or datetime.now(UTC).date()
+    months = today.year * 12 + today.month - 1 - 11
+    return f"{months // 12:04d}-{months % 12 + 1:02d}-01"
+
+
 @dataclass
 class CalendarAnalyzer:
     """Analyzer for generating calendar-based CVE publication data"""
@@ -114,6 +121,7 @@ class CalendarAnalyzer:
         self.cache_dir = Path(self.cache_dir)
         self.data_dir = Path(self.data_dir)
         self.nvd_file: Path = self.cache_dir / "nvd.json"
+        self.since: str = window_start()
 
     def load_nvd_data(self) -> list[dict[str, Any]]:
         """Load and parse NVD data from JSONL file"""
@@ -125,7 +133,12 @@ class CalendarAnalyzer:
             return []
 
         cve_records = []
-        current_year = str(datetime.now().year)
+        # CVEs CISA added to KEV in the window are listed whenever they were published.
+        kev_ids = {
+            v["cveID"]
+            for v in self._read_cache_json("known_exploited_vulnerabilities.json").get("vulnerabilities", [])
+            if v.get("dateAdded", "") >= self.since
+        }
         try:
             with open(self.nvd_file, encoding="utf-8") as f:
                 data = json.load(f)
@@ -172,8 +185,8 @@ class CalendarAnalyzer:
                                 "published": published,
                                 "cvss_score": cvss_score,
                                 "display_score": display_score,
-                                # The full record, kept only for this year's CVEs, feeds the critical list.
-                                "cve": entry["cve"] if published.startswith(current_year) else None,
+                                # The full record, kept only for the window's CVEs, feeds the critical list.
+                                "cve": entry["cve"] if published >= self.since or cve_id in kev_ids else None,
                             }
                         )
 
@@ -356,10 +369,10 @@ class CalendarAnalyzer:
             return {}
 
     def write_critical_cves(self, cve_records: list[dict[str, Any]], latest: str) -> None:
-        """Write this year's CVEs worth patching, by publication day, for the Patch Now! table.
+        """Write the last 12 months' CVEs worth patching, by publication day, for the Patch Now! table.
 
         A CVE is listed when it is on CISA KEV, whatever its score, or scores CVSS 9.0
-        or higher. Each row carries what the table needs to rank it: KEV dates, EPSS,
+        or higher. CVEs added to KEV in the window are listed even if published before it. Each row carries what the table needs to rank it: KEV dates, EPSS,
         the CVSS vector, what it affects, its weakness, and a patch link. Fields with
         no value are left out to keep the file small.
         """
@@ -501,6 +514,7 @@ class CalendarAnalyzer:
             json.dump(
                 {
                     "latest": latest,
+                    "since": self.since,
                     "kev_as_of": max((v.get("dateAdded", "") for v in kev.values()), default=None),
                     "days": {day: len(rows) for day, rows in days.items()},
                 },
