@@ -9,6 +9,8 @@
 #heat .hc.sel{stroke:var(--fg);stroke-width:2}
 .hm{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
 #heat{flex:none;max-width:100%}
+.mkeys{margin-left:auto;display:flex;align-items:center;gap:5px}
+@media(pointer:coarse){ .mkeys{display:none}}  /* touch screens have no keys to press */
 #mdet{flex:1;min-width:260px;border-left:1px solid var(--line);padding-left:24px;display:flex;flex-direction:column;gap:10px}
 #mdet h3{font-size:15px;font-weight:650}
 .mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -18,19 +20,16 @@
 .mnote{font-size:12.5px;color:var(--dim)}
 .mpitch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
 .mpitch b{color:var(--fg);font-family:var(--num)}
+.mpn{display:inline-flex;align-items:center;gap:5px;vertical-align:-2px;margin-right:2px;padding:0;border:0;background:none;
+  font:inherit;color:inherit;cursor:pointer}
+.mpn b{text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.mpn:hover b{color:var(--accent)}
 .mpitch a{color:var(--accent);font-weight:600}
 @media(max-width:620px){ #mdet{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}
 .ph{align-items:center}
 .hdlg-body{margin-bottom:20px;font-size:14px;line-height:1.6}
 .hk-h{margin:0 16px 8px;font-size:13px;font-weight:650}
-.hk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;margin:0 16px 18px;font-size:13px;color:var(--dim)}
-.hk div{display:flex;align-items:center;gap:10px}
-.hk dt{display:flex;gap:4px;min-width:64px}
-.hk .wide{grid-column:1/-1}
-.hk dd{margin:0}
-.hk kbd{font:11.5px/18px var(--num);min-width:18px;padding:0 5px;text-align:center;color:var(--fg);
-  border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;background:var(--panel-2)}
-@media(max-width:560px){ .hk{grid-template-columns:1fr}}
+.pdlg .hk{margin:0 16px 18px}
 
 .pn-bar{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:11px 14px;
   border-bottom:1px solid var(--line)}
@@ -89,6 +88,10 @@
 #day-table .pl:hover{color:var(--accent)}
 .sg{width:1.1em;height:1.1em;flex:none}
 .pchip{display:inline-flex;align-items:center;gap:6px}
+.kbtn{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--panel-2);color:var(--dim);
+  cursor:pointer;padding:3px 7px;border-radius:6px}
+.kbtn:hover{color:var(--fg);border-color:var(--line-2)}
+@media(pointer:coarse){ .kbtn{display:none}}
 .pchip.on .sg g{fill:#fff}
 
 .pdlg{width:min(720px,calc(100vw - 32px));margin:auto;padding:0;border:1px solid var(--line-2);border-radius:12px;
@@ -133,20 +136,7 @@ EPSS chance of exploitation within 30 days. <b>Severe</b>: CVSS 9.0+.
 The table lists every CVE you can fix now; click <b>Prompt</b> to upgrade the package across your repositories
 with Sourcegraph's Agentic Batch Changes. Click a month to see everything published that month.</p>
   <h4 class="hk-h">Keyboard shortcuts</h4>
-  <dl class="hk">
-    <div class="wide"><dt><kbd>/</kbd><kbd><span class="modk">⌘</span>K</kbd><kbd><span class="modk">⌘</span>/</kbd></dt><dd>Search</dd></div>
-    <div><dt><kbd>J</kbd></dt><dd>Next page</dd></div>
-    <div><dt><kbd>K</kbd></dt><dd>Previous page</dd></div>
-    <div><dt><kbd>M</kbd></dt><dd>Next month</dd></div>
-    <div><dt><kbd>Shift+M</kbd></dt><dd>Previous month</dd></div>
-    <div><dt><kbd>P</kbd></dt><dd>Prompts</dd></div>
-    <div><dt><kbd>E</kbd></dt><dd>Exploited only</dd></div>
-    <div><dt><kbd>N</kbd></dt><dd>Network-reachable</dd></div>
-    <div><dt><kbd>H</kbd></dt><dd>Has a fix (month view)</dd></div>
-    <div><dt><kbd>G</kbd></dt><dd>Group by vendor</dd></div>
-    <div><dt><kbd>Esc</kbd></dt><dd>Clear the search, then leave it</dd></div>
-    <div><dt><kbd>?</kbd></dt><dd>Show these shortcuts</dd></div>
-  </dl>
+  {% include "_shortcuts.html" %}
 </dialog>
 
 <h2>Heatmap <span class="side" id="heat-year"></span></h2>
@@ -158,6 +148,7 @@ with Sourcegraph's Agentic Batch Changes. Click a month to see everything publis
   <div class="pn-bar">
     <div class="pn-sum" id="day-sum"></div>
     <div class="pn-ctl">
+      <button type="button" class="kbtn" id="keys" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.33 10h.01M12.67 10h.01M16 10h.01M6 14h.01M18 10h.01M18 14h.01M8.5 14h7"/></svg></button>
       <button class="chip pchip" data-f="prompt" aria-pressed="false" aria-keyshortcuts="P" title="CVEs with an Agentic Batch Changes prompt ready to go (P)">Prompts</button>
       <button class="chip" data-f="exploited" aria-pressed="false" aria-keyshortcuts="E" title="Exploited only (E)">Exploited only</button>
       <button class="chip" data-f="network" aria-pressed="false" aria-keyshortcuts="N" title="Network-reachable (N)">Network-reachable</button>
@@ -199,11 +190,17 @@ CVE.page(async (S) => {
   const monthName = (m, opt) => new Date(`${m}-01T00:00`).toLocaleDateString('en-US', opt);
   const [first, last] = [index.since.slice(0, 7), index.latest.slice(0, 7)];
 
-  el('#help').onclick = () => el('#hdlg').showModal();
+  el('#help').onclick = el('#keys').onclick = () => el('#hdlg').showModal();
+  // The footer's Help link opens the dialog here, and on other pages comes here with #help.
+  el('#foot-help').onclick = e => { e.preventDefault(); el('#hdlg').showModal(); };
+  if (location.hash === '#help') el('#hdlg').showModal();
   el('#heat-year').textContent = first.slice(0, 4) === last.slice(0, 4)
     ? `${monthName(first, { month: 'short' })}–${monthName(last, { month: 'short', year: 'numeric' })}`
     : `${monthName(first, { month: 'short', year: 'numeric' })} – ${monthName(last, { month: 'short', year: 'numeric' })}`;
   const svg = chart.months('#heat', days);
+  // M and Shift+M step through the months; say so where the months are.
+  el('#heat .heat-legend')?.insertAdjacentHTML('beforeend',
+    '<span class="mkeys" title="Next month (M), previous month (Shift+M)"><kbd>‹ Shift+M</kbd><kbd>M ›</kbd> step months</span>');
 
   const TIERS = ['Exploited', 'Likely', 'Severe'];
   const tier = r => r.kev_added ? 0 : (r.epss ?? 0) >= 0.1 ? 1 : 2;
@@ -468,9 +465,8 @@ CVE.page(async (S) => {
   // the months. ? opens this help. "/" and letters type normally in a text field; nothing acts behind a dialog.
   const KEYS = { p: '[data-f="prompt"]', e: '[data-f="exploited"]', n: '[data-f="network"]',
     h: '[data-f="fix"]', g: '[data-f="group"]', j: '.pager [data-pg="1"]', k: '.pager [data-pg="-1"]' };
-  const MAC = /Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platform);
+  const MAC = CVE.mac;
   q.title = `Press / or ${MAC ? '⌘' : 'Ctrl+'}K to search`;
-  if (!MAC) all('.modk').forEach(m => m.textContent = 'Ctrl+');
   document.addEventListener('keydown', e => {
     if (e.defaultPrevented || e.isComposing || e.altKey || document.querySelector('dialog[open]')) return;
     const mod = MAC ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey;
@@ -525,13 +521,22 @@ CVE.page(async (S) => {
         <div><b>${fmt.n(rows.filter(r => r.pkg).length)}</b><span>fixable with a prompt</span></div>
       </div>
       <div class="mnote">${fmt.n(Math.round(avg))} new CVEs a day across all severities${top ? ` · most critical ones from ${esc(top.name)} (${fmt.n(top.n)})` : ''}</div>
-      <div class="mpitch">${SG}<span><b>${fmt.n(fx.filter(r => r.pkg).length)}</b> critical CVEs from the last 12 months are one dependency upgrade away.</span>
+      <div class="mpitch"><span><button type="button" class="mpn" title="Show them in the table (Prompts, P)">${SG}<b>${fmt.n(fx.filter(r => r.pkg).length)}</b></button> critical CVEs from the last 12 months are one dependency upgrade away.</span>
         <a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&utm_medium=website" target="_blank" rel="noopener">Fix them across every repo with Agentic Batch Changes ↗</a></div>`;
+    // The count lists those CVEs: every fixable one with a prompt, as the Prompts chip (P) shows them.
+    el('#mdet .mpn').onclick = async () => {
+      if (state.date) await showDay();
+      setChip('prompt', true);
+      state.page = 0;
+      draw();
+    };
   }
 
   // Show one heatmap month, or with no date, every fixable CVE in the window.
   async function showDay(date = null) {
-    all('#heat .hc').forEach(r => r.classList.toggle('sel', r.dataset.date === date));
+    // The outline marks the month the panel beside the heatmap describes: the one the table shows,
+    // else the latest month.
+    all('#heat .hc').forEach(r => r.classList.toggle('sel', r.dataset.date === (date || index.latest.slice(0, 7))));
     el('#day-title').textContent = date
       ? `Published in ${new Date(`${date}-01T00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`
       : 'Patch these now · last 12 months';

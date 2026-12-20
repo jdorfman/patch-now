@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=af991d97">
+<link rel="stylesheet" href="static/css/style.css?v=5e50b764">
 
 <!-- Page-specific head content (styles, preloads) -->
 
@@ -77,6 +77,26 @@ first, using CISA's KEV catalog, FIRST's EPSS scores and CVSS.</p>
 </div>
 <div class="grid g3" style="margin-top:12px" id="fresh-tiles"></div>
 
+<h2 id="shortcuts">Keyboard shortcuts</h2>
+<div class="panel"><div class="panel-b">
+  <p class="muted" style="font-size:13.5px;margin-bottom:12px">On the Home page, these keys search, filter, and page through the table.</p>
+  
+<dl class="hk">
+  <div class="wide"><dt><kbd>/</kbd><kbd><span class="modk">⌘</span>K</kbd><kbd><span class="modk">⌘</span>/</kbd></dt><dd>Search</dd></div>
+  <div><dt><kbd>J</kbd></dt><dd>Next page</dd></div>
+  <div><dt><kbd>K</kbd></dt><dd>Previous page</dd></div>
+  <div><dt><kbd>M</kbd></dt><dd>Next month</dd></div>
+  <div><dt><kbd>Shift+M</kbd></dt><dd>Previous month</dd></div>
+  <div><dt><kbd>P</kbd></dt><dd>Prompts</dd></div>
+  <div><dt><kbd>E</kbd></dt><dd>Exploited only</dd></div>
+  <div><dt><kbd>N</kbd></dt><dd>Network-reachable</dd></div>
+  <div><dt><kbd>H</kbd></dt><dd>Has a fix (month view)</dd></div>
+  <div><dt><kbd>G</kbd></dt><dd>Group by vendor</dd></div>
+  <div><dt><kbd>Esc</kbd></dt><dd>Clear the search, then leave it</dd></div>
+  <div><dt><kbd>?</kbd></dt><dd>Show these shortcuts</dd></div>
+</dl>
+</div></div>
+
 <h2 id="contact">Who runs it</h2>
 <div class="panel"><div class="panel-b muted" style="font-size:13.5px;line-height:1.7">
   Patch Now! is built and run by <a href="https://www.justindorfman.com/" style="color:var(--accent)" rel="noopener">Justin Dorfman</a>, who works on developer relations and open
@@ -114,13 +134,14 @@ first, using CISA's KEV catalog, FIRST's EPSS scores and CVSS.</p>
 <footer class="foot">
   <div class="wrap">
     Data as of <b data-asof>&mdash;</b>, rebuilt <b data-built>&mdash;</b> &middot;
-    <a href="about.html#credits">Data sources and credits</a><br>
+    <a href="about.html#credits">Data sources and credits</a> &middot;
+    <a href="index.html#help" id="foot-help">Help</a><br>
     Patch Now! is a fork of CVE.ICU that shows only the critical few.
     To explore every CVE since 1999, visit <a href="https://cve.icu">cve.icu</a>.
   </div>
 </footer>
 
-<script src="static/js/app.js?v=af991d97"></script>
+<script src="static/js/app.js?v=5e50b764"></script>
 
 <script>
 CVE.page(async (S) => {

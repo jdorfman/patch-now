@@ -552,6 +552,10 @@
     console.error(err);
   }
 
+  // Shortcut labels say ⌘ on a Mac and Ctrl+ elsewhere.
+  const mac = /Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platform);
+  if (!mac) all('.modk').forEach(m => { m.textContent = 'Ctrl+'; });
+
   async function page(fn) {
     try {
       const summary = await json('homepage_summary.json');
@@ -562,6 +566,6 @@
     }
   }
 
-  window.CVE = { json, fmt, chart, table, el, all, esc, freshness, fail, page,
+  window.CVE = { json, fmt, chart, table, el, all, esc, freshness, fail, page, mac,
                  exportData, attachExports, download, toCSV, url };
 })();

@@ -226,6 +226,15 @@ td .g i{display:block;height:100%;background:var(--accent);opacity:.7}
 
 /* ------------------------------------------------------------- utilities */
 .muted{color:var(--dim)} .faint{color:var(--faint)}
+/* Keyboard shortcut lists (templates/_shortcuts.html). */
+.hk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;font-size:13px;color:var(--dim)}
+.hk div{display:flex;align-items:center;gap:10px}
+.hk dt{display:flex;gap:4px;min-width:64px}
+.hk .wide{grid-column:1/-1}
+.hk dd{margin:0}
+.hk kbd,.mkeys kbd{font:11.5px/18px var(--num);min-width:18px;padding:0 5px;text-align:center;color:var(--fg);
+  border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;background:var(--panel-2)}
+@media(max-width:560px){ .hk{grid-template-columns:1fr}}
 .pill{display:inline-block;font:650 10px var(--num);letter-spacing:.06em;text-transform:uppercase;
   padding:2px 7px;border-radius:20px;background:var(--accent-soft);color:var(--accent);vertical-align:1px}
 .pill.live{background:color-mix(in srgb,var(--live) 16%,transparent);color:var(--live)}
