@@ -510,6 +510,15 @@ class CalendarAnalyzer:
                 separators=(",", ":"),
                 ensure_ascii=False,
             )
+        # CVEs published before the window but added to KEV in it, each tagged with its day.
+        # Month views list them in the month CISA added them.
+        with open(day_dir / "old_kev.json", "w", encoding="utf-8") as f:
+            json.dump(
+                [{"date": day, **row} for day in sorted(days) if day < self.since for row in days[day]],
+                f,
+                separators=(",", ":"),
+                ensure_ascii=False,
+            )
         # Each CVE's day, so a search for an ID the table hides can say where it is.
         with open(day_dir / "ids.json", "w", encoding="utf-8") as f:
             json.dump({row["id"]: day for day in sorted(days) for row in days[day]}, f, separators=(",", ":"))

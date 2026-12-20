@@ -153,6 +153,9 @@ def test_lists_the_window_and_cves_added_to_kev_in_it_however_old(tmp_path: Path
     assert index["days"] == {"2026-01-01": 1, "2024-05-06": 1}
     old = json.loads((out / "critical" / "2024-05-06.json").read_text())
     assert [(r["id"], r["kev_added"]) for r in old] == [("CVE-2024-0003", "2026-03-10")]
+    # Month views find older KEV additions in one file instead of every old day.
+    old_kev = json.loads((out / "critical" / "old_kev.json").read_text())
+    assert old_kev == [{"date": "2024-05-06", **old[0]}]
 
 
 def test_vendor_names_merge_into_one_spelling(tmp_path: Path) -> None:

@@ -46,15 +46,15 @@
 .hm{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
 #heat{flex:none;max-width:100%}
 .mkeys{margin-left:auto;display:flex;align-items:center;gap:5px}
-@media(pointer:coarse){ .mkeys{display:none}}  /* touch screens have no keys to press */
+.pager .mkeys{margin-left:0;margin-right:auto}
+@media(pointer:coarse){ .mkeys,.pager.keys-only{display:none}}  /* touch screens have no keys to press */
 #mdet{flex:1;min-width:260px;border-left:1px solid var(--line);padding-left:24px;display:flex;flex-direction:column;gap:10px}
 #mdet h3{font-size:15px;font-weight:650}
 .mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .mstats div{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 12px}
 .mstats b{display:block;font:650 20px var(--num)}
 .mstats span{font-size:12px;color:var(--dim)}
-.mnote{font-size:12.5px;color:var(--dim)}
-.mpitch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+.mpitch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
 .mpitch b{color:var(--fg);font-family:var(--num)}
 .mpn{display:inline-flex;align-items:center;gap:5px;vertical-align:-2px;margin-right:2px;padding:0;border:0;background:none;
   font:inherit;color:inherit;cursor:pointer}
@@ -152,6 +152,8 @@ tr.grp td{background:var(--panel-2);cursor:pointer;white-space:normal}
 tr.grp:hover td{background:var(--panel-3)}
 tr.grp .caret{display:inline-block;width:14px;color:var(--faint)}
 tr.kid td:first-child{border-left:2px solid var(--line-2)}
+#day-table tr.cook td{background:var(--panel-2);color:var(--dim);font-size:13px;padding:10px 14px}
+tr.cook b{color:var(--fg)}
 </style>
 
 
@@ -192,8 +194,10 @@ tr.kid td:first-child{border-left:2px solid var(--line-2)}
   <p class="pdlg-sub hdlg-body">Patch Now! ranks the last 12 months' CVEs by exploitation, not just severity.
 <b>Exploited</b>: added to CISA's Known Exploited Vulnerabilities list in the last 12 months, however old the CVE. <b>Likely</b>: CVSS 9.0+ with at least a 10%
 EPSS chance of exploitation within 30 days. <b>Severe</b>: CVSS 9.0+.
-The table lists every CVE you can fix now; click <b>Prompt</b> to upgrade the package across your repositories
-with Sourcegraph's Agentic Batch Changes. Click a month to see everything published that month.</p>
+The table opens on this month's CVEs that have a fix, with last month's below while this month has fewer than three.
+Click a month to see that month, or <b>Show all fixable</b> for the whole 12 months. Older CVEs that CISA adds to KEV
+are listed in the month it added them. Click <b>Prompt</b> to upgrade the package across your repositories
+with Sourcegraph's Agentic Batch Changes.</p>
   <h4 class="hk-h">Keyboard shortcuts</h4>
   
 <dl class="hk">
@@ -274,6 +278,14 @@ CVE.page(async (S) => {
     .sort((a, b) => a.date.localeCompare(b.date));
   const monthName = (m, opt) => new Date(`${m}-01T00:00`).toLocaleDateString('en-US', opt);
   const [first, last] = [index.since.slice(0, 7), index.latest.slice(0, 7)];
+  const longMonth = m => monthName(m, { month: 'long', year: 'numeric' });
+  const addMonths = (m, n) => {
+    const t = Number(m.slice(0, 4)) * 12 + Number(m.slice(5)) - 1 + n;
+    return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, '0')}`;
+  };
+  // The current UTC month as of the last hourly build, the window's 12th, which may have no CVEs yet.
+  const NOW = addMonths(first, 11), PREV = addMonths(NOW, -1);
+  const ENOUGH = 3;  // with fewer fixable CVEs than this, the current month shows the previous one below
 
   el('#help').onclick = el('#keys').onclick = () => el('#hdlg').showModal();
   // The footer's Help link opens the dialog here, and on other pages comes here with #help.
@@ -283,9 +295,9 @@ CVE.page(async (S) => {
     ? `${monthName(first, { month: 'short' })}–${monthName(last, { month: 'short', year: 'numeric' })}`
     : `${monthName(first, { month: 'short', year: 'numeric' })} – ${monthName(last, { month: 'short', year: 'numeric' })}`;
   const svg = chart.months('#heat', days);
-  // M and Shift+M step through the months; say so where the months are.
-  el('#heat .heat-legend')?.insertAdjacentHTML('beforeend',
-    '<span class="mkeys" title="Next month (M), previous month (Shift+M)"><kbd>‹ Shift+M</kbd><kbd>M ›</kbd> step months</span>');
+  // M and Shift+M step through the months; say so where the months are and under the table.
+  const MKEYS = '<span class="mkeys" title="Next month (M), previous month (Shift+M)"><kbd>‹ Shift+M</kbd><kbd>M ›</kbd> step months</span>';
+  el('#heat .heat-legend')?.insertAdjacentHTML('beforeend', MKEYS);
 
   const TIERS = ['Exploited', 'Likely', 'Severe'];
   const tier = r => r.kev_added ? 0 : (r.epss ?? 0) >= 0.1 ? 1 : 2;
@@ -318,9 +330,10 @@ CVE.page(async (S) => {
     ['CVSS', 'cvss', 1], ['EPSS', 'epss', 1], ['KEV', 'kev', 1]
   ];
 
-  // date is null while the table shows every fixable CVE, or the heatmap month (YYYY-MM) it shows.
+  // date is 'all' while the table shows every fixable CVE, else the month (YYYY-MM) it shows. Each row's
+  // sec is 0, or 1 for the previous month's rows below a short current month.
   const PAGE = 20;
-  const state = { date: null, rows: [], sort: 'tier', f: { fix: true }, q: '', open: new Set(), page: 0 };
+  const state = { date: NOW, rows: [], sort: 'tier', f: { fix: true }, q: '', open: new Set(), page: 0 };
   // What each filter chip hides; hiddenBy lists the chips that are on and hide a row.
   const HIDES = {
     prompt: r => !r.pkg, exploited: r => r.tier !== 0, network: r => vector(r).AV !== 'N', fix: r => !r.fix_url && !r.pkg
@@ -329,16 +342,18 @@ CVE.page(async (S) => {
   const CVE_ID = /^CVE-\d{4}-\d{4,}$/i;
 
   // The address bar follows the view, so a search, month, filter, or sort is a link to share,
-  // such as ?q=CVE-2026-142748 or ?q=nginx&month=2026-11&exploited=1. Defaults stay out of it.
+  // such as ?q=CVE-2026-142748, ?q=nginx&month=2026-11&exploited=1, or ?all=1 for every fixable CVE.
+  // Defaults, such as the current month, stay out of it.
   const FLAGS = { prompts: 'prompt', exploited: 'exploited', network: 'network', group: 'group' };
   function syncURL() {
     const p = new URLSearchParams(location.search);  // keeps others, such as utm_source
-    ['q', 'month', 'sort', 'fix', ...Object.keys(FLAGS)].forEach(k => p.delete(k));
+    ['q', 'month', 'all', 'sort', 'fix', ...Object.keys(FLAGS)].forEach(k => p.delete(k));
     if (state.q.trim()) p.set('q', state.q.trim());
-    if (state.date) p.set('month', state.date);
+    if (state.date === 'all') p.set('all', '1');
+    else if (state.date !== NOW) p.set('month', state.date);
     if (state.sort !== 'tier') p.set('sort', state.sort);
     for (const [name, k] of Object.entries(FLAGS)) if (state.f[k]) p.set(name, '1');
-    if (state.date && !state.f.fix) p.set('fix', '0');
+    if (state.date !== 'all' && !state.f.fix) p.set('fix', '0');
     history.replaceState(null, '', p.size ? `?${p}` : location.pathname);
   }
   // The text a search looks through; every word typed must appear in it.
@@ -456,7 +471,7 @@ CVE.page(async (S) => {
     const { rows, f } = state;
     const counts = [0, 1, 2].map(t => rows.filter(r => r.tier === t).length);
     el('#day-sum').innerHTML = [
-      `<b>${fmt.n(rows.length)}</b> ${state.date ? 'to review' : 'with a fix'}`,
+      `<b>${fmt.n(rows.length)}</b> ${state.date === 'all' ? 'with a fix' : 'to review'}`,
       `<b>${fmt.n(counts[0])}</b> exploited`, `<b>${fmt.n(counts[1])}</b> likely`,
       `<b>${fmt.n(rows.filter(r => r.fix_url).length)}</b> with a patch link`,
       `<b>${fmt.n(rows.filter(r => r.pkg).length)}</b> with a prompt`,
@@ -465,8 +480,9 @@ CVE.page(async (S) => {
 
     syncURL();
     const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    // The current month's rows come first, then the previous month's when it spills over.
     const shown = rows.filter(r => terms.every(t => r.hay.includes(t)) && !hiddenBy(r).length)
-      .sort(SORTS[state.sort]);
+      .sort((a, b) => a.sec - b.sec || SORTS[state.sort](a, b));
     el('#day-note').textContent = shown.length === rows.length ? '' : `showing ${fmt.n(shown.length)}`;
 
     const head = `<thead><tr>${COLS.map(([label, key, num]) => `<th class="${num ? 'num' : ''} ${key ? 'sortable' : ''}" ${key ? `data-k="${key}"` : ''}>
@@ -474,10 +490,14 @@ CVE.page(async (S) => {
 
     // Each item renders on demand, so a keystroke builds only the page it shows.
     let items;
+    const secs = [];  // each item's month section
     if (f.group) {
       const groups = new Map();
-      shown.forEach(r => groups.has(r.vkey) ? groups.get(r.vkey).push(r) : groups.set(r.vkey, [r]));
-      items = [...groups.entries()].map(([key, g]) => () => {
+      shown.forEach(r => {
+        const key = `${r.sec} ${r.vkey}`;
+        groups.has(key) ? groups.get(key).push(r) : groups.set(key, [r]);
+      });
+      items = [...groups.entries()].map(([key, g]) => (secs.push(g[0].sec), () => {
         if (g.length === 1) return tr(g[0]);
         const open = state.open.has(key), best = g[0];
         const maxEpss = Math.max(...g.map(r => r.epss ?? 0));
@@ -491,24 +511,33 @@ CVE.page(async (S) => {
           <td class="num"><span class="n">${(maxEpss * 100).toFixed(maxEpss < 0.1 ? 1 : 0)}%</span> <span class="ver">max</span></td>
           <td></td></tr>` +
           (open ? g.map(r => tr(r, 'kid')).join('') : '');
-      });
+      }));
     } else {
-      items = shown.map(r => () => tr(r));
+      items = shown.map(r => (secs.push(r.sec), () => tr(r)));
     }
+    // The callout sits before the previous month's first item, on whichever page that falls.
+    const split = secs.indexOf(1);
     // 20 rows (or vendor groups) a page.
     const pages = Math.max(1, Math.ceil(items.length / PAGE));
     state.page = Math.min(state.page, pages - 1);
     const from = state.page * PAGE, to = Math.min(from + PAGE, items.length);
-    const pager = pages > 1 ? `<div class="pager">
+    const pager = pages > 1 ? `<div class="pager">${MKEYS}
       <button class="chip" data-pg="-1" aria-keyshortcuts="K" title="Previous page (K)" ${state.page === 0 ? 'disabled' : ''}>‹ Previous</button>
       <span>Page <b>${fmt.n(state.page + 1)}</b> of ${fmt.n(pages)} <span class="sep">·</span> ${fmt.n(from + 1)}–${fmt.n(to)} of ${fmt.n(items.length)}${f.group ? ' vendors' : ''}</span>
-      <button class="chip" data-pg="1" aria-keyshortcuts="J" title="Next page (J)" ${state.page === pages - 1 ? 'disabled' : ''}>Next ›</button></div>` : '';
+      <button class="chip" data-pg="1" aria-keyshortcuts="J" title="Next page (J)" ${state.page === pages - 1 ? 'disabled' : ''}>Next ›</button></div>` : `<div class="pager keys-only">${MKEYS}</div>`;
+
+    const body = items.slice(from, to).map(item => item());
+    if (split >= from && split < to) body.splice(split - from, 0, `<tr class="cook"><td colspan="${COLS.length}">
+      <b>${monthName(NOW, { month: 'long' })} is still cooking</b>, take a look at ${monthName(PREV, { month: 'long' })} below.</td></tr>`);
 
     const host = el('#day-table');
+    const id = CVE_ID.test(state.q.trim());
     host.innerHTML = shown.length
-      ? `<div class="tw"><table>${head}<tbody>${items.slice(from, to).map(item => item()).join('')}</tbody></table></div>${pager}`
-      : `<div class="empty">Nothing matches ${terms.length ? `“${esc(state.q.trim())}” with ` : ''}these filters.</div>`;
-    if (!shown.length && CVE_ID.test(state.q.trim())) whyHidden(state.q.trim().toUpperCase());
+      ? `<div class="tw"><table>${head}<tbody>${body.join('')}</tbody></table></div>${pager}`
+      : `<div class="empty">Nothing matches ${terms.length ? `“${esc(state.q.trim())}” with ` : ''}these filters.${
+        terms.length && !id && state.date !== 'all' ? '<div class="why"><button class="chip on" id="q-all">Search all fixable</button></div>' : ''}</div>`;
+    el('#q-all')?.addEventListener('click', () => showDay('all'));
+    if (!shown.length && id) whyHidden(state.q.trim().toUpperCase());
     host.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { state.sort = th.dataset.k; state.page = 0; draw(); });
     host.querySelectorAll('.pager [data-pg]').forEach(b => b.onclick = () => {
       state.page += Number(b.dataset.pg);
@@ -563,7 +592,7 @@ CVE.page(async (S) => {
     }
     if (!e.metaKey && !e.ctrlKey && !typing && e.key.toLowerCase() === 'm') {
       // The months left to right, then back to all fixable, so either end wraps around.
-      const views = [null, ...all('#heat .hc').map(r => r.dataset.date)];
+      const views = ['all', ...all('#heat .hc').map(r => r.dataset.date)];
       const i = views.indexOf(state.date) + (e.shiftKey ? -1 : 1);
       e.preventDefault();
       showDay(views[(i + views.length) % views.length]);
@@ -582,55 +611,59 @@ CVE.page(async (S) => {
     q.select();
   });
 
-  // Every critical CVE published in one month (YYYY-MM), from its day files.
-  const monthRows = async m => (await Promise.all(Object.keys(index.days).filter(d => d.startsWith(m)).map(d =>
-    CVE.json(`critical/${d}.json`).then(rs => rs.map(r => ({ ...r, date: d })))))).flat();
+  // Every critical CVE published in one month (YYYY-MM), from its day files, and the older CVEs
+  // CISA added to KEV that month.
+  const older = CVE.json('critical/old_kev.json');
+  const monthRows = async m => [
+    ...(await Promise.all(Object.keys(index.days).filter(d => d.startsWith(m)).map(d =>
+      CVE.json(`critical/${d}.json`).then(rs => rs.map(r => ({ ...r, date: d })))))).flat(),
+    ...(await older).filter(r => r.kev_added?.startsWith(m)).map(r => ({ ...r }))
+  ];
 
-  // The panel beside the heatmap: the month the table shows, else the latest month, and the Batch Changes pitch.
+  // The panel beside the heatmap: the month the table shows, else the current month, and the Batch Changes pitch.
   const fixable = CVE.json('critical/fixable.json');
   let shownMonth = null;
   async function month(m) {
     shownMonth = m;
     const [rows, fx] = await Promise.all([monthRows(m), fixable]);
     if (shownMonth !== m) return;  // a later click won
-    const md = days.filter(d => d.date.startsWith(m));
-    const avg = md.reduce((s, d) => s + d.value, 0) / (md.length || 1);
-    const vendors = new Map();
-    rows.forEach(r => vendors.set(r.vendor, { name: r.vendor, n: (vendors.get(r.vendor)?.n || 0) + 1 }));
-    const top = [...vendors.values()].sort((a, b) => b.n - a.n)[0];
     el('#mdet').innerHTML = `
-      <h3>${new Date(`${m}-01T00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</h3>
+      <h3>${longMonth(m)}</h3>
       <div class="mstats">
         <div><b>${fmt.n(rows.length)}</b><span>critical CVEs</span></div>
         <div><b>${fmt.n(rows.filter(r => r.kev_added).length)}</b><span>exploited</span></div>
         <div><b>${fmt.n(rows.filter(r => r.pkg).length)}</b><span>fixable with a prompt</span></div>
       </div>
-      <div class="mnote">${fmt.n(Math.round(avg))} new CVEs a day across all severities${top ? ` · most critical ones from ${esc(top.name)} (${fmt.n(top.n)})` : ''}</div>
       <div class="mpitch"><span><button type="button" class="mpn" title="Show them in the table (Prompts, P)">${SG}<b>${fmt.n(fx.filter(r => r.pkg).length)}</b></button> critical CVEs from the last 12 months are one dependency upgrade away.</span>
         <a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&utm_medium=website" target="_blank" rel="noopener">Fix them across every repo with Agentic Batch Changes ↗</a></div>`;
     // The count lists those CVEs: every fixable one with a prompt, as the Prompts chip (P) shows them.
     el('#mdet .mpn').onclick = async () => {
-      if (state.date) await showDay();
+      if (state.date !== 'all') await showDay('all');
       setChip('prompt', true);
       state.page = 0;
       draw();
     };
   }
 
-  // Show one heatmap month, or with no date, every fixable CVE in the window.
-  async function showDay(date = null) {
+  // Show one month (YYYY-MM), or with 'all', every fixable CVE in the window. The current month
+  // shows the previous one below it while it has fewer than ENOUGH CVEs with a fix.
+  async function showDay(date) {
     // The outline marks the month the panel beside the heatmap describes: the one the table shows,
-    // else the latest month.
-    all('#heat .hc').forEach(r => r.classList.toggle('sel', r.dataset.date === (date || index.latest.slice(0, 7))));
-    el('#day-title').textContent = date
-      ? `Published in ${new Date(`${date}-01T00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`
-      : 'Patch these now · last 12 months';
-    el('#show-all').hidden = !date;
-    el('.pn-ctl [data-f="fix"]').hidden = !date;  // every row already has a fix
+    // else the current month.
+    const m = date === 'all' ? NOW : date;
+    all('#heat .hc').forEach(r => r.classList.toggle('sel', r.dataset.date === m));
+    el('#show-all').hidden = date === 'all';
+    el('.pn-ctl [data-f="fix"]').hidden = date === 'all';  // every row already has a fix
+    el('#day-title').textContent = `Patch these now · ${date === 'all' ? 'last 12 months' : longMonth(date)}`;
     state.date = date;
-    month(date || index.latest.slice(0, 7));
-    const rows = !date ? await CVE.json('critical/fixable.json') : await monthRows(date);
+    month(m);
+    const rows = date === 'all' ? await fixable : await monthRows(date);
+    rows.forEach(r => { r.sec = 0; });
+    const spill = date === NOW && rows.filter(r => !HIDES.fix(r)).length < ENOUGH;
+    if (spill) rows.push(...(await monthRows(PREV)).map(r => ({ ...r, sec: 1 })));
     if (state.date !== date) return;  // a later click won
+    if (spill) el('#day-title').textContent = `Patch these now · ${monthName(NOW,
+      { month: 'long', ...(NOW.slice(0, 4) !== PREV.slice(0, 4) && { year: 'numeric' }) })} and ${longMonth(PREV)}`;
     rows.forEach(r => { r.tier = tier(r); r.vkey = (r.vendor || '').toLowerCase(); r.hay = hay(r); });
     state.rows = rows;
     state.page = 0;
@@ -654,28 +687,25 @@ CVE.page(async (S) => {
     if (r) { hiddenBy(r).forEach(k => setChip(k, false)); draw(); }
   };
   async function whyHidden(id) {
-    const [d, fx] = await Promise.all([ids().then(m => m[id]), fixable]);
+    const [d, fx, old] = await Promise.all([ids().then(m => m[id]), fixable, older]);
     const box = el('#day-table .empty');
     if (!box || state.q.trim().toUpperCase() !== id) return;  // they kept typing
     const name = k => `“${chip(k).textContent.trim()}”`;
     const row = state.rows.find(r => r.id === id), hasFix = fx.some(r => r.id === id);
-    const m = d?.slice(0, 7), inWindow = m && days.some(x => x.date.startsWith(m));
+    // The month that lists it: when it was published, or for an older CVE, when CISA added it to KEV.
+    const kev = old.find(r => r.id === id);
+    const m = kev ? kev.kev_added.slice(0, 7) : d?.slice(0, 7);
     let msg, go;
     if (row) {
       const ks = hiddenBy(row);
       msg = `${ks.map(name).join(' and ')} ${ks.length > 1 ? 'hide' : 'hides'} ${id}.`;
       go = [`Turn off ${ks.map(name).join(' and ')}`, () => { ks.forEach(k => setChip(k, false)); draw(); }];
-    } else if (inWindow && m !== state.date && (!hasFix || state.date)) {
-      msg = `${id} was published in ${monthName(m, { month: 'long', year: 'numeric' })}` +
+    } else if (m) {
+      msg = (kev ? `${id} is an older CVE that CISA added to KEV in ${longMonth(m)}` : `${id} was published in ${longMonth(m)}`) +
         (hasFix ? '.' : ' and has no patch link or prompt yet, so “Has a fix” hides it.');
-      go = [`Show ${monthName(m, { month: 'long', year: 'numeric' })}${hasFix ? '' : ' with “Has a fix” off'}`, () => reveal(m, id)];
-    } else if (hasFix) {
-      msg = `${id} is an older CVE added to CISA KEV this year, so only the full list shows it.`;
-      go = ['Show all fixable', () => reveal(null, id)];
+      go = [`Show ${longMonth(m)}${hasFix ? '' : ' with “Has a fix” off'}`, () => reveal(m, id)];
     } else {
-      msg = d
-        ? `${id} is an older CVE added to CISA KEV this year with no patch link or prompt, so no view lists it.`
-        : `Patch Now! doesn’t list ${id}. It’s older than 12 months, scored below CVSS 9.0, or not scored by NVD yet.`;
+      msg = `Patch Now! doesn’t list ${id}. It’s older than 12 months, scored below CVSS 9.0, or not scored by NVD yet.`;
     }
     box.innerHTML = `${esc(msg)}<div class="why">${go ? '<button class="chip on" id="reveal"></button>' : ''}
       <a href="https://nvd.nist.gov/vuln/detail/${esc(id)}" target="_blank" rel="noopener">${esc(id)} on NVD ↗</a></div>`;
@@ -689,8 +719,8 @@ CVE.page(async (S) => {
   if (Object.hasOwn(SORTS, P.get('sort'))) state.sort = P.get('sort');
   search(P.get('q') || '');
   const m0 = P.get('month');
-  showDay(/^\d{4}-\d{2}$/.test(m0) && days.some(d => d.date.startsWith(m0)) ? m0 : null);
-  el('#show-all').onclick = () => showDay();
+  showDay(P.get('all') === '1' ? 'all' : /^\d{4}-\d{2}$/.test(m0) && days.some(d => d.date.startsWith(m0)) ? m0 : NOW);
+  el('#show-all').onclick = () => showDay('all');
 
   svg?.addEventListener('click', e => {
     const r = e.target.closest('.hc');
