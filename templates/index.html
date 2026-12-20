@@ -144,7 +144,8 @@ with Sourcegraph's Agentic Batch Changes. Click a month to see everything publis
     <div><dt><kbd>N</kbd></dt><dd>Network-reachable</dd></div>
     <div><dt><kbd>H</kbd></dt><dd>Has a fix (month view)</dd></div>
     <div><dt><kbd>G</kbd></dt><dd>Group by vendor</dd></div>
-    <div><dt><kbd>Esc</kbd></dt><dd>Clear the search</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Clear the search, then leave it</dd></div>
+    <div><dt><kbd>?</kbd></dt><dd>Show these shortcuts</dd></div>
   </dl>
 </dialog>
 
@@ -459,11 +460,12 @@ CVE.page(async (S) => {
     if (state.rows.length) draw();
   };
   q.addEventListener('input', () => search(q.value));
-  q.addEventListener('keydown', e => { if (e.key === 'Escape' && q.value) { e.preventDefault(); search(''); } });
+  // Esc clears the search, and the next Esc leaves the box.
+  q.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); q.value ? search('') : q.blur(); } });
   el('#q-x').onclick = () => { search(''); q.focus(); };
   // "/" and Cmd+K or Cmd+/ (Ctrl+K or Ctrl+/ off a Mac) jump to the search box. Single letters
   // press a filter chip or Next (J) and Previous (K) as in Vim, and M and Shift+M step through
-  // the months. "/" and letters type normally in a text field; nothing acts behind a dialog.
+  // the months. ? opens this help. "/" and letters type normally in a text field; nothing acts behind a dialog.
   const KEYS = { p: '[data-f="prompt"]', e: '[data-f="exploited"]', n: '[data-f="network"]',
     h: '[data-f="fix"]', g: '[data-f="group"]', j: '.pager [data-pg="1"]', k: '.pager [data-pg="-1"]' };
   const MAC = /Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platform);
@@ -473,6 +475,11 @@ CVE.page(async (S) => {
     if (e.defaultPrevented || e.isComposing || e.altKey || document.querySelector('dialog[open]')) return;
     const mod = MAC ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey;
     const typing = e.target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])');
+    if (!e.metaKey && !e.ctrlKey && !typing && e.key === '?') {
+      e.preventDefault();
+      el('#hdlg').showModal();
+      return;
+    }
     if (!e.metaKey && !e.ctrlKey && !typing && e.key.toLowerCase() === 'm') {
       // The months left to right, then back to all fixable, so either end wraps around.
       const views = [null, ...all('#heat .hc').map(r => r.dataset.date)];
