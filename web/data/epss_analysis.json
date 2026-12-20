@@ -1,33 +1,33 @@
 {
-  "generated_at": "2026-12-19T06:43:14.042113Z",
-  "total_cves_with_epss": 430243,
+  "generated_at": "2026-12-20T00:50:59.119559Z",
+  "total_cves_with_epss": 430779,
   "statistics": {
-    "average_score": 0.025209,
-    "gt_0_1": 17948,
+    "average_score": 0.025197,
+    "gt_0_1": 17949,
     "gt_0_3": 7367,
-    "gt_0_5": 4501,
-    "gt_0_7": 2583,
+    "gt_0_5": 4502,
+    "gt_0_7": 2585,
     "gt_0_9": 873
   },
   "score_buckets": {
-    "very_low": 277778,
-    "low": 134516,
-    "medium": 10581,
-    "high": 2866,
-    "very_high": 1919,
-    "critical": 2583
+    "very_low": 278099,
+    "low": 134730,
+    "medium": 10582,
+    "high": 2865,
+    "very_high": 1918,
+    "critical": 2585
   },
   "percentile_distribution": {
-    "0": 43020,
-    "1": 43025,
-    "2": 43024,
-    "3": 43024,
-    "4": 43024,
-    "5": 43024,
-    "6": 43025,
-    "7": 43024,
-    "8": 43024,
-    "9": 43029
+    "0": 43074,
+    "1": 43078,
+    "2": 43078,
+    "3": 43077,
+    "4": 43078,
+    "5": 43078,
+    "6": 43078,
+    "7": 43078,
+    "8": 43077,
+    "9": 43083
   },
   "year_coverage": {
     "1999": {
@@ -139,17 +139,17 @@
       "with_epss": 48149
     },
     "2026": {
-      "total": 121771,
-      "with_epss": 121366
+      "total": 121778,
+      "with_epss": 121778
     }
   },
-  "epss_without_published_record": 680,
-  "total_cves_with_epss_matched": 429563,
+  "epss_without_published_record": 804,
+  "total_cves_with_epss_matched": 429975,
   "high_risk_cves": [
     {
       "cve_id": "CVE-2012-1823",
       "epss_score": 0.99999,
-      "epss_percentile": 0.99991
+      "epss_percentile": 0.9999
     },
     {
       "cve_id": "CVE-2014-0160",
@@ -372,6 +372,11 @@
       "epss_percentile": 0.99999
     },
     {
+      "cve_id": "CVE-2026-111497",
+      "epss_score": 0.99999,
+      "epss_percentile": 0.99991
+    },
+    {
       "cve_id": "CVE-2026-31431",
       "epss_score": 0.99999,
       "epss_percentile": 0.99996
@@ -412,17 +417,12 @@
       "epss_percentile": 0.99988
     },
     {
-      "cve_id": "CVE-2026-111497",
-      "epss_score": 0.99998,
-      "epss_percentile": 0.9999
-    },
-    {
-      "cve_id": "CVE-2018-11776",
-      "epss_score": 0.99996,
+      "cve_id": "CVE-2019-16920",
+      "epss_score": 0.99997,
       "epss_percentile": 0.99988
     },
     {
-      "cve_id": "CVE-2019-16920",
+      "cve_id": "CVE-2018-11776",
       "epss_score": 0.99996,
       "epss_percentile": 0.99988
     },
@@ -449,7 +449,7 @@
     {
       "cve_id": "CVE-2025-49704",
       "epss_score": 0.99995,
-      "epss_percentile": 0.99987
+      "epss_percentile": 0.99988
     },
     {
       "cve_id": "CVE-2017-10271",

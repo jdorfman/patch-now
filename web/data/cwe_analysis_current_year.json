@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-19T06:41:34.283046",
+  "generated_at": "2026-12-20T00:48:49.906152",
   "year": 2026,
-  "total_cves_with_cwe": 75571,
+  "total_cves_with_cwe": 75572,
   "total_unique_cwes": 20,
   "top_cwes": [
     {
@@ -111,7 +111,7 @@
     },
     {
       "cwe": "CWE-94",
-      "count": 2462,
+      "count": 2463,
       "id": "94",
       "description": "Code Injection",
       "name": "CWE-94: Code Injection"
@@ -253,7 +253,7 @@
     },
     {
       "cwe": "CWE-94",
-      "count": 2462,
+      "count": 2463,
       "id": "94",
       "description": "Code Injection",
       "name": "CWE-94: Code Injection"

@@ -8,21 +8,21 @@
     "normalized_matches": 6,
     "partial_matches": 4,
     "unmatched": 26,
-    "exact_match_cves": 426703,
+    "exact_match_cves": 426976,
     "case_mismatch_cves": 185,
-    "org_name_match_cves": 877,
-    "normalized_match_cves": 1714,
+    "org_name_match_cves": 879,
+    "normalized_match_cves": 1764,
     "partial_match_cves": 115,
     "unmatched_cves": 1129,
-    "exact_match_pct": 99.07,
-    "issues_pct": 0.93
+    "exact_match_pct": 99.06,
+    "issues_pct": 0.94
   },
   "exact_matches": [
     {
       "cna_name": "mitre",
-      "cve_count": 115689,
+      "cve_count": 115691,
       "kev_count": 347,
-      "epss_high_count": 1779,
+      "epss_high_count": 1780,
       "official_short_name": "mitre",
       "official_org_name": "MITRE Corporation",
       "official_id": "CNA-1999-0001",
@@ -53,7 +53,7 @@
     },
     {
       "cna_name": "Patchstack",
-      "cve_count": 21075,
+      "cve_count": 21097,
       "kev_count": 0,
       "epss_high_count": 12,
       "official_short_name": "Patchstack",
@@ -64,7 +64,7 @@
     },
     {
       "cna_name": "VulDB",
-      "cve_count": 19269,
+      "cve_count": 19271,
       "kev_count": 6,
       "epss_high_count": 35,
       "official_short_name": "VulDB",
@@ -86,7 +86,7 @@
     },
     {
       "cna_name": "VulnCheck",
-      "cve_count": 15704,
+      "cve_count": 15892,
       "kev_count": 20,
       "epss_high_count": 42,
       "official_short_name": "VulnCheck",
@@ -108,7 +108,7 @@
     },
     {
       "cna_name": "Wordfence",
-      "cve_count": 13043,
+      "cve_count": 13044,
       "kev_count": 1,
       "epss_high_count": 58,
       "official_short_name": "Wordfence",
@@ -119,7 +119,7 @@
     },
     {
       "cna_name": "redhat",
-      "cve_count": 12594,
+      "cve_count": 12607,
       "kev_count": 34,
       "epss_high_count": 188,
       "official_short_name": "redhat",
@@ -585,7 +585,7 @@
   "org_name_matches": [
     {
       "cna_name": "Fluid Attacks",
-      "cve_count": 376,
+      "cve_count": 378,
       "kev_count": 1,
       "epss_high_count": 0,
       "official_short_name": "Fluid_Attacks",
@@ -653,7 +653,7 @@
   "normalized_matches": [
     {
       "cna_name": "SamsungMobile",
-      "cve_count": 1457,
+      "cve_count": 1507,
       "kev_count": 13,
       "epss_high_count": 0,
       "official_short_name": "Samsung_Mobile",
@@ -814,7 +814,7 @@
       "confidence": null
     },
     {
-      "cna_name": "TV",
+      "cna_name": "TML",
       "cve_count": 64,
       "kev_count": 0,
       "epss_high_count": 0,
@@ -822,7 +822,7 @@
       "confidence": null
     },
     {
-      "cna_name": "TML",
+      "cna_name": "TV",
       "cve_count": 64,
       "kev_count": 0,
       "epss_high_count": 0,

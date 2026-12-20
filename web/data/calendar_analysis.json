@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-19T06:42:51.433119",
+  "generated_at": "2026-12-20T00:50:26.539803",
   "statistics": {
-    "total_cves": 430647,
+    "total_cves": 430654,
     "total_days_with_data": 8165,
     "date_range": {
       "start": "1988-10-01",
@@ -18,11 +18,11 @@
     },
     "cvss_stats": {
       "average_score": 6.8,
-      "total_with_scores": 413020
+      "total_with_scores": 413027
     },
     "current_year": {
       "year": 2026,
-      "total_cves": 121771,
+      "total_cves": 121778,
       "days_with_data": 351
     }
   },
@@ -49003,7 +49003,7 @@
       "date": "2026-12-17",
       "value": 825,
       "avg_cvss": 6.7,
-      "cvss_count": 702
+      "cvss_count": 703
     },
     {
       "date": "2026-12-18",
@@ -49013,13 +49013,13 @@
     },
     {
       "date": "2026-12-19",
-      "value": 1,
-      "avg_cvss": 7.8,
-      "cvss_count": 1
+      "value": 8,
+      "avg_cvss": 7.3,
+      "cvss_count": 7
     }
   ],
   "metadata": {
-    "total_records": 430647,
+    "total_records": 430654,
     "total_days": 8165,
     "data_source": "NVD JSONL",
     "analysis_type": "calendar_heatmap"
