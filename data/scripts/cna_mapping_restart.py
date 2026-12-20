@@ -18,6 +18,7 @@ import sys
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
+from typing import Any, TypedDict
 
 
 # Logging setup, matching the sibling rebuild scripts.
@@ -27,6 +28,17 @@ except ImportError:  # pragma: no cover - depends on how the module is imported
     from logging_config import get_logger  # type: ignore[no-redef]
 
 logger = get_logger(__name__)
+
+
+class CNAStats(TypedDict):
+    count: int
+    cve_ids: list[str]
+    first_cve_year: int | None
+    last_cve_year: int | None
+    designation_year: int | None
+    official: bool
+    source: set[str]
+
 
 # Utility: Normalize CNA names for fuzzy matching
 
@@ -90,7 +102,7 @@ for cna in cna_list:
                     domain_to_cna[domain] = org_name
 
 # Main mapping pass
-cna_stats = defaultdict(
+cna_stats: defaultdict[str, CNAStats] = defaultdict(
     lambda: {
         "count": 0,
         "cve_ids": [],
@@ -101,7 +113,7 @@ cna_stats = defaultdict(
         "source": set(),
     }
 )
-unknown_cnas = set()
+unknown_cnas: set[str] = set()
 for cve in cve_data:
     # 1. Try UUID/official CNA mapping
     cna_uuid = cve.get("cna", "")
@@ -167,21 +179,22 @@ for cve in cve_data:
             designation_year = None
             source = "unknown"
     # Update stats
-    cna_stats[mapped_name]["count"] += 1
-    cna_stats[mapped_name]["cve_ids"].append(cve.get("id", ""))
+    entry = cna_stats[mapped_name]
+    entry["count"] += 1
+    entry["cve_ids"].append(cve.get("id", ""))
     year = int(cve.get("published", "1970")[:4]) if "published" in cve else None
     if year:
-        if not cna_stats[mapped_name]["first_cve_year"] or year < cna_stats[mapped_name]["first_cve_year"]:
-            cna_stats[mapped_name]["first_cve_year"] = year
-        if not cna_stats[mapped_name]["last_cve_year"] or year > cna_stats[mapped_name]["last_cve_year"]:
-            cna_stats[mapped_name]["last_cve_year"] = year
+        if not entry["first_cve_year"] or year < entry["first_cve_year"]:
+            entry["first_cve_year"] = year
+        if not entry["last_cve_year"] or year > entry["last_cve_year"]:
+            entry["last_cve_year"] = year
     if designation_year:
-        cna_stats[mapped_name]["designation_year"] = designation_year
-    cna_stats[mapped_name]["official"] = official
-    cna_stats[mapped_name]["source"].add(source)
+        entry["designation_year"] = designation_year
+    entry["official"] = official
+    entry["source"].add(source)
 
 # Output summary
-summary = []
+summary: list[dict[str, Any]] = []
 current_year = datetime.now().year
 for name, stats in cna_stats.items():
     years_active = None

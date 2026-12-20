@@ -10,6 +10,7 @@ import json
 import sys
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 import jinja2
 
@@ -30,7 +31,7 @@ except ImportError:  # pragma: no cover - depends on how the module is imported
 logger = get_logger(__name__)
 
 
-def main() -> bool:
+def main() -> int:
     """Main rebuild function"""
     print_header("CPE Analysis Quick Rebuild", "🔍")
 
@@ -74,7 +75,9 @@ def main() -> bool:
     logger.info("Generating current year CPE analysis...")
     try:
         current_year = datetime.now().year
-        current_year_data = next((data for data in all_year_data if data.get("year") == current_year), {})
+        current_year_data: dict[str, Any] = next(
+            (data for data in all_year_data if data.get("year") == current_year), {}
+        )
 
         current_cpe_analysis = cpe_analyzer.generate_current_year_cpe_analysis(current_year_data)
 

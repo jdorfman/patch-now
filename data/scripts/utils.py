@@ -16,14 +16,14 @@ try:
     from data.logging_config import get_logger
 except ImportError:
     try:
-        from logging_config import get_logger
+        from logging_config import get_logger  # type: ignore[no-redef]
     except ImportError:
         # Fallback: scripts/ -> data/ path setup may not be done yet
         scripts_dir = Path(__file__).parent
         data_module_dir = scripts_dir.parent
         if str(data_module_dir) not in sys.path:
             sys.path.insert(0, str(data_module_dir))
-        from logging_config import get_logger
+        from logging_config import get_logger  # type: ignore[no-redef]
 
 logger = get_logger(__name__)
 

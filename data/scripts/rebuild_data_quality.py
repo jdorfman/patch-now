@@ -273,7 +273,7 @@ def main() -> None:
     results = analyze_cna_names(cna_data, official_cna_list)
 
     # Calculate statistics
-    stats = {
+    stats: dict[str, int | float] = {
         "total_cnas_in_analysis": len(cna_data),
         "official_cna_registry_count": len(official_cna_list),
         "exact_matches": len(results["exact_matches"]),

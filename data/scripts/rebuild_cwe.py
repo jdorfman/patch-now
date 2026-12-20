@@ -10,6 +10,7 @@ import json
 import sys
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 
 # Add parent directory to path for imports
@@ -54,7 +55,7 @@ def main() -> bool:
 
         # Generate current year CWE analysis
         current_year = datetime.now().year
-        current_year_data = next((year for year in all_year_data if year["year"] == current_year), {})
+        current_year_data: dict[str, Any] = next((year for year in all_year_data if year["year"] == current_year), {})
 
         if current_year_data:
             logger.info(f"Generating {current_year} CWE analysis...")
