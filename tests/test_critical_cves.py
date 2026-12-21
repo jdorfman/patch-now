@@ -76,6 +76,7 @@ def test_lists_kev_at_any_score_and_others_only_from_cvss_9(tmp_path: Path) -> N
                         "dateAdded": f"{YEAR}-03-10",
                         "dueDate": f"{YEAR}-03-31",
                         "knownRansomwareCampaignUse": "Known",
+                        "notes": "https://vendor.example/fix-0001 ; BOD 26-04: https://www.cisa.gov/bod ; https://nvd.nist.gov/vuln/detail/CVE-0000-0001",
                     },
                 ]
             }
@@ -101,7 +102,8 @@ def test_lists_kev_at_any_score_and_others_only_from_cvss_9(tmp_path: Path) -> N
     kev = rows["CVE-0000-0001"]
     assert (kev["kev_added"], kev["kev_due"], kev["ransomware"]) == (f"{YEAR}-03-10", f"{YEAR}-03-31", True)
     assert kev["vendor"] == "Example" and kev["vendor_is_cna"] is True
-    assert "fix_url" not in kev
+    # CISA's own link and NVD's are skipped; the vendor's fix is the link.
+    assert (kev["fix_url"], kev["fix_kind"]) == ("https://vendor.example/fix-0001", "advisory")
 
     crit = rows["CVE-0000-0003"]
     assert (crit["vendor"], crit["product"]) == ("acme", "web portal")
@@ -116,7 +118,7 @@ def test_lists_kev_at_any_score_and_others_only_from_cvss_9(tmp_path: Path) -> N
 
     # The opening table lists only rows with a fix, each tagged with its day.
     fixable = json.loads((out / "critical" / "fixable.json").read_text())
-    assert fixable == [{"date": DAY, **crit}]
+    assert fixable == [{"date": DAY, **kev}, {"date": DAY, **crit}]
     # The ID index also lists rows the opening table hides, so a search can find them.
     ids = json.loads((out / "critical" / "ids.json").read_text())
     assert ids == {"CVE-0000-0001": DAY, "CVE-0000-0003": DAY}
@@ -276,3 +278,34 @@ def test_package_fix_needs_a_registry_package_with_a_fixed_version() -> None:
             package_fix(affected({"collectionURL": maven, "packageName": "org.acme:core", "versions": versions}))
             is None
         )
+
+
+def test_prompt_rows_keep_the_full_description_and_find_an_untagged_advisory(tmp_path: Path) -> None:
+    cache, out = tmp_path / "cache", tmp_path / "out"
+    cache.mkdir()
+    out.mkdir()
+    long = "A long description. " * 12
+    npm = {
+        "collectionURL": "https://www.npmjs.com/package/left-pad",
+        "versions": [{"version": "1.0.0", "lessThan": "1.3.1", "status": "affected"}],
+    }
+    refs = [
+        {"url": "https://github.com/acme/left-pad/commit/abc"},
+        {"url": "https://github.com/acme/left-pad/security/advisories/GHSA-aaaa-bbbb-cccc"},
+    ]
+    records = [
+        nvd_entry("CVE-0000-0001", 9.8, descriptions=[{"lang": "en", "value": long}], references=refs, **affected(npm)),
+        # Without a package, the description is cut and untagged references don't count as a fix.
+        nvd_entry("CVE-0000-0002", 9.8, descriptions=[{"lang": "en", "value": long}], references=refs),
+    ]
+    (cache / "nvd.json").write_text(json.dumps(records))
+    (cache / "known_exploited_vulnerabilities.json").write_text(json.dumps({"vulnerabilities": []}))
+    (cache / "epss_scores-current.json").write_text("{}")
+
+    CalendarAnalyzer(tmp_path, cache, out, quiet=True).generate_calendar_analysis()
+
+    rows = {r["id"]: r for r in json.loads((out / "critical" / f"{DAY}.json").read_text())}
+    assert rows["CVE-0000-0001"]["description"] == long.strip()
+    assert rows["CVE-0000-0001"]["fix_url"] == refs[1]["url"]
+    assert len(rows["CVE-0000-0002"]["description"]) == 160
+    assert "fix_url" not in rows["CVE-0000-0002"]

@@ -62,6 +62,15 @@ def _letters(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
+def _kev_fix_url(notes: str) -> str | None:
+    """The first link in a KEV entry's notes that isn't CISA's own or NVD's: the vendor's fix."""
+    for url in re.findall(r"https?://[^\s;]+", notes):
+        host = urlparse(url).netloc.lower()
+        if not host.endswith(("cisa.gov", "nvd.nist.gov")):
+            return str(url).rstrip(".,)")
+    return None
+
+
 def _cpe_fields(criteria: str) -> list[str]:
     """Split a CPE 2.3 name on its colons, keeping escaped ones such as archive\\:\\:tar."""
     return [re.sub(r"\\(.)", r"\1", p) for p in re.split(r"(?<!\\):", criteria)]
@@ -484,7 +493,27 @@ class CalendarAnalyzer:
                 if url:
                     row["fix_url"], row["fix_kind"] = url, kind
                     break
+            # CISA names the vendor's fix for each KEV entry, where NVD's tags on old CVEs can
+            # point at a downstream bulletin (Oracle's patch update for Apache Struts).
+            if cve_id in kev and (url := _kev_fix_url(kev[cve_id].get("notes", ""))):
+                row["fix_url"], row["fix_kind"] = url, "advisory"
             row["pkg"] = package_fix(cve)
+            if row["pkg"]:
+                # The prompt quotes the description, so keep all of it.
+                row["description"] = description
+                # Untagged references still hold the package's advisory, such as a GitHub GHSA page.
+                if "fix_url" not in row and (
+                    url := next(
+                        (
+                            ref["url"]
+                            for pattern in ("/security/advisories/ghsa-", "advisor")
+                            for ref in refs
+                            if pattern in ref["url"].lower()
+                        ),
+                        None,
+                    )
+                ):
+                    row["fix_url"], row["fix_kind"] = url, "advisory"
 
             days[r["published"][:10]].append({k: v for k, v in row.items() if v is not None})
 
