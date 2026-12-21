@@ -232,7 +232,7 @@ with Sourcegraph's Agentic Batch Changes.</p>
       <button class="chip pchip" data-f="prompt" disabled aria-pressed="false" aria-keyshortcuts="P" title="CVEs with an Agentic Batch Changes prompt ready to go (P)">Prompts</button>
       <button class="chip" data-f="exploited" disabled aria-pressed="false" aria-keyshortcuts="E" title="Exploited only (E)">Exploited only</button>
       <button class="chip" data-f="network" disabled aria-pressed="false" aria-keyshortcuts="N" title="Network-reachable (N)">Network-reachable</button>
-      <button class="chip on" data-f="fix" disabled aria-pressed="true" aria-keyshortcuts="H" title="Has a patch link or a prompt (H)">Has a fix</button>
+      <button class="chip on" data-f="fix" disabled aria-pressed="true" aria-keyshortcuts="H" title="Has a fix link or a prompt (H)">Has a fix</button>
       <button class="chip" data-f="group" disabled aria-pressed="false" aria-keyshortcuts="G" title="Group by vendor (G)">Group by vendor</button>
       <div class="q" role="search">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.5 3.5"/></svg>
@@ -454,7 +454,7 @@ CVE.page(async (S) => {
     const worm = v.AV === 'N' && v.PR === 'N' && v.UI === 'N';
     const link = r.fix_url && /^https?:\/\//.test(r.fix_url)
       ? `<a class="fix" href="${esc(r.fix_url)}" target="_blank" rel="noopener">${r.fix_kind === 'patch' ? 'Patch' : 'Advisory'} ↗</a>`
-      : r.pkg ? '' : '<span class="faint">No patch link</span>';
+      : r.pkg ? '' : '<span class="faint">No fix link</span>';
     const post = BLOG[r.id]
       ? `<a class="pl" href="${esc(BLOG[r.id])}" target="_blank" rel="noopener" title="Read the Sourcegraph blog post about ${esc(r.id)}">${SG}Blog post ↗</a>`
       : '';
@@ -493,7 +493,7 @@ CVE.page(async (S) => {
     el('#day-sum').innerHTML = [
       `<b>${fmt.n(rows.length)}</b> ${state.date === 'all' ? 'with a fix' : 'to review'}`,
       `<b>${fmt.n(counts[0])}</b> exploited`, `<b>${fmt.n(counts[1])}</b> likely`,
-      `<b>${fmt.n(rows.filter(r => r.fix_url).length)}</b> with a patch link`,
+      `<b>${fmt.n(rows.filter(r => r.fix_url).length)}</b> with a fix link`,
       `<b>${fmt.n(rows.filter(r => r.pkg).length)}</b> with a prompt`,
       `<span class="faint">KEV through ${esc(index.kev_as_of || '—')}</span>`
     ].join('<span class="sep">·</span>');
@@ -733,7 +733,7 @@ CVE.page(async (S) => {
       go = [`Turn off ${ks.map(name).join(' and ')}`, () => { ks.forEach(k => setChip(k, false)); draw(); }];
     } else if (m) {
       msg = (kev ? `${id} is an older CVE that CISA added to KEV in ${longMonth(m)}` : `${id} was published in ${longMonth(m)}`) +
-        (hasFix ? '.' : ' and has no patch link or prompt yet, so “Has a fix” hides it.');
+        (hasFix ? '.' : ' and has no fix link or prompt yet, so “Has a fix” hides it.');
       go = [`Show ${longMonth(m)}${hasFix ? '' : ' with “Has a fix” off'}`, () => reveal(m, id)];
     } else {
       msg = `Patch Now! doesn’t list ${id}. CISA hasn’t added it to KEV in the last 12 months, and it’s older than 12 months, scored below CVSS 9.0, or not scored by NVD yet.`;

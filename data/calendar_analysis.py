@@ -387,7 +387,7 @@ class CalendarAnalyzer:
 
         A CVE is listed when it is on CISA KEV, whatever its score, or scores CVSS 9.0
         or higher. CVEs added to KEV in the window are listed even if published before it. Each row carries what the table needs to rank it: KEV dates, EPSS,
-        the CVSS vector, what it affects, its weakness, and a patch link. Fields with
+        the CVSS vector, what it affects, its weakness, and a fix link. Fields with
         no value are left out to keep the file small.
         """
         kev = {
@@ -496,17 +496,35 @@ class CalendarAnalyzer:
             # CISA names the vendor's fix for each KEV entry, where NVD's tags on old CVEs can
             # point at a downstream bulletin (Oracle's patch update for Apache Struts).
             if cve_id in kev and (url := _kev_fix_url(kev[cve_id].get("notes", ""))):
-                row["fix_url"], row["fix_kind"] = url, "advisory"
+                # It's a patch when NVD tags a page on the same site as one, such as Microsoft's update guide.
+                host = urlparse(url).netloc.lower()
+                patch = any(
+                    "Patch" in ref.get("tags", []) and urlparse(ref["url"]).netloc.lower() == host for ref in refs
+                )
+                row["fix_url"], row["fix_kind"] = url, "patch" if patch else "advisory"
             row["pkg"] = package_fix(cve)
             if row["pkg"]:
                 # The prompt quotes the description, so keep all of it.
                 row["description"] = description
-                # Untagged references still hold the package's advisory, such as a GitHub GHSA page.
+                # Untagged references still hold the package's advisory or security announcement, such as
+                # a GitHub GHSA page, the Go vulnerability database, or an oss-security post.
                 if "fix_url" not in row and (
                     url := next(
                         (
                             ref["url"]
-                            for pattern in ("/security/advisories/ghsa-", "advisor")
+                            for pattern in (
+                                "/security/advisories/ghsa-",
+                                "pkg.go.dev/vuln/",
+                                "advisor",
+                                "security",
+                                "cna.erlef.org",
+                                "lists.apache.org",
+                                "osv.dev",
+                                "golang-announce",
+                                "bulletin",
+                                "notice",
+                                "release",
+                            )
                             for ref in refs
                             if pattern in ref["url"].lower()
                         ),
