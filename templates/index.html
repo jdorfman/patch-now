@@ -70,6 +70,7 @@
 #day-table a.id:hover,#day-table a.fix:hover{color:var(--accent)}
 .desc{display:block;max-width:31ch;overflow:hidden;text-overflow:ellipsis;color:var(--faint);font-size:12px}
 .sub2{display:block;color:var(--faint);font:12px var(--sans)}
+.oldk{color:var(--accent);white-space:nowrap}
 .aff{display:block;max-width:19ch;overflow:hidden;text-overflow:ellipsis}
 .ver{color:var(--faint);font-size:11px}
 .vec{display:flex;gap:3px;margin-top:4px;justify-content:flex-end}
@@ -237,13 +238,20 @@ CVE.page(async (S) => {
     // A to Z, unlike the number columns; priority within a vendor keeps its group row's badge right.
     vendor: (a, b) => a.vkey.localeCompare(b.vkey) || SORTS.tier(a, b),
     // Newest day first; within a day, rows with a prompt lead.
-    date: (a, b) => b.date.localeCompare(a.date) || !!b.pkg - !!a.pkg || SORTS.tier(a, b)
+    date: (a, b) => sdate(b).localeCompare(sdate(a)) || !!b.pkg - !!a.pkg || SORTS.tier(a, b)
   };
   // Fix sits next to the CVE so the Prompt link shows without scrolling sideways.
   const COLS = [
-    ['Priority', 'tier'], ['Published', 'date'], ['CVE'], ['Fix'], ['Vendor', 'vendor'],
+    ['Priority', 'tier'], ['Listed', 'date', 0, 'Publish date, or KEV add date for older CVEs'], ['CVE'], ['Fix'], ['Vendor', 'vendor'],
     ['CVSS', 'cvss', 1], ['EPSS', 'epss', 1], ['KEV', 'kev', 1]
   ];
+  // An older CVE newly on KEV is dated by when CISA added it, so a month view only shows that month's dates.
+  const isOld = r => r.kev_added && r.date < index.since;
+  const sdate = r => isOld(r) ? r.kev_added : r.date;
+  const dateCell = r => isOld(r)
+    ? `<span class="n" title="Added to KEV ${esc(r.kev_added)}">${day(r.kev_added)}</span><span class="sub2 oldk">Added to KEV</span>` +
+      `<span class="sub2" title="${esc(r.date)}">Published ${esc(monthName(r.date.slice(0, 7), { month: 'short', year: 'numeric' }))}</span>`
+    : `<span class="n" title="${esc(r.date)}">${day(r.date)}</span>`;
 
   // date is 'all' while the table shows every fixable CVE, else the month (YYYY-MM) it shows. Each row's
   // sec is 0, or 1 for the previous month's rows below a short current month.
@@ -358,7 +366,7 @@ CVE.page(async (S) => {
       : '');
     return [
       badge(r.tier),
-      `<span class="n" title="${esc(r.date)}">${day(r.date)}</span>`,
+      dateCell(r),
       `<a class="id" href="https://www.cve.org/CVERecord?id=${esc(r.id)}" target="_blank" rel="noopener">${esc(r.id)}</a>
        <span class="desc" title="${esc(r.description)}">${esc(r.description)}</span>`,
       fix,
@@ -400,7 +408,7 @@ CVE.page(async (S) => {
       .sort((a, b) => a.sec - b.sec || SORTS[state.sort](a, b));
     el('#day-note').textContent = shown.length === rows.length ? '' : `showing ${fmt.n(shown.length)}`;
 
-    const head = `<thead><tr>${COLS.map(([label, key, num]) => `<th class="${num ? 'num' : ''} ${key ? 'sortable' : ''}" ${key ? `data-k="${key}"` : ''}>
+    const head = `<thead><tr>${COLS.map(([label, key, num, tip]) => `<th class="${num ? 'num' : ''} ${key ? 'sortable' : ''}" ${key ? `data-k="${key}"` : ''} ${tip ? `title="${tip}"` : ''}>
       ${label}${state.sort === key ? '<span class="ar">▼</span>' : ''}</th>`).join('')}</tr></thead>`;
 
     // Each item renders on demand, so a keystroke builds only the page it shows.
@@ -417,7 +425,7 @@ CVE.page(async (S) => {
         const open = state.open.has(key), best = g[0];
         const maxEpss = Math.max(...g.map(r => r.epss ?? 0));
         return `<tr class="grp" data-g="${esc(key)}" aria-expanded="${open}">
-          <td>${badge(best.tier)}</td><td><span class="n" title="${esc(best.date)}">${day(best.date)}</span></td>
+          <td>${badge(best.tier)}</td><td>${dateCell(best)}</td>
           <td><span class="caret">${open ? '▾' : '▸'}</span><b>${esc(best.vendor)}</b>
             <span class="faint">· ${g.length} CVEs${g[0].tier === 0 ? ` · ${g.filter(r => r.tier === 0).length} exploited` : ''}</span></td>
           <td><span class="faint">${g.filter(r => r.pkg).length} with a prompt · ${g.filter(r => r.fix_url).length} linked</span></td>
