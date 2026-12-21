@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Patch Now! &middot; what to patch first</title>
 
-<meta name="description" content="Critical CVEs from the last 12 months that have a fix, ranked by CISA KEV, EPSS, and CVSS, with Sourcegraph Agentic Batch Changes prompts to roll out upgrades.">
+<meta name="description" content="CVEs CISA added to KEV or rated CVSS 9.0+ in the last 12 months that have a fix, ranked by KEV, EPSS, and CVSS, with Sourcegraph Agentic Batch Changes prompts to roll out upgrades.">
 <link rel="canonical" href="https://patch-now.justindorfman.com/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0f1116">
@@ -14,7 +14,7 @@
 
 <meta property="og:site_name" content="Patch Now!">
 <meta property="og:title" content="Patch Now! &middot; what to patch first">
-<meta property="og:description" content="Critical CVEs from the last 12 months that have a fix, ranked by CISA KEV, EPSS, and CVSS, with Sourcegraph Agentic Batch Changes prompts to roll out upgrades.">
+<meta property="og:description" content="CVEs CISA added to KEV or rated CVSS 9.0+ in the last 12 months that have a fix, ranked by KEV, EPSS, and CVSS, with Sourcegraph Agentic Batch Changes prompts to roll out upgrades.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://patch-now.justindorfman.com/">
 <meta property="og:image" content="https://patch-now.justindorfman.com/static/images/og-image.png">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@jdorfman">
 <meta name="twitter:title" content="Patch Now! &middot; what to patch first">
-<meta name="twitter:description" content="Critical CVEs from the last 12 months that have a fix, ranked by CISA KEV, EPSS, and CVSS, with Sourcegraph Agentic Batch Changes prompts to roll out upgrades.">
+<meta name="twitter:description" content="CVEs CISA added to KEV or rated CVSS 9.0+ in the last 12 months that have a fix, ranked by KEV, EPSS, and CVSS, with Sourcegraph Agentic Batch Changes prompts to roll out upgrades.">
 <meta name="twitter:image" content="https://patch-now.justindorfman.com/static/images/og-image.png">
 <meta name="twitter:image:alt" content="Patch Now! bolt logo with the headline: What to patch first.">
 
@@ -192,8 +192,9 @@ tr.cook b{color:var(--fg)}
     <h3 id="hdlg-h">How Patch Now! works</h3>
     <button class="pdlg-x" aria-label="Close">×</button>
   </form>
-  <p class="pdlg-sub hdlg-body">Patch Now! ranks the last 12 months' CVEs by exploitation, not just severity.
-<b>Exploited</b>: added to CISA's Known Exploited Vulnerabilities list in the last 12 months, however old the CVE. <b>Likely</b>: CVSS 9.0+ with at least a 10%
+  <p class="pdlg-sub hdlg-body">Patch Now! lists every CVE CISA added to its Known Exploited Vulnerabilities (KEV) list in the last 12 months, whatever its age or CVSS score,
+plus CVEs published in that time with CVSS 9.0+, and ranks them by exploitation, not just severity.
+<b>Exploited</b>: on KEV. <b>Likely</b>: CVSS 9.0+ with at least a 10%
 EPSS chance of exploitation within 30 days. <b>Severe</b>: CVSS 9.0+.
 The table opens on this month's CVEs that have a fix, with last month's below while this month has fewer than three.
 Click a month to see that month, or <b>Show all fixable</b> for the whole 12 months. Older CVEs that CISA adds to KEV
@@ -261,7 +262,7 @@ with Sourcegraph's Agentic Batch Changes.</p>
     Data as of <b data-asof>&mdash;</b>, rebuilt <b data-built>&mdash;</b> &middot;
     <a href="about.html#credits">Data sources and credits</a> &middot;
     <a href="index.html#help" id="foot-help">Help</a><br>
-    Patch Now! is a fork of CVE.ICU that shows only the critical few.
+    Patch Now! is a fork of CVE.ICU that shows only the exploited and critical few.
     To explore every CVE since 1999, visit <a href="https://cve.icu">cve.icu</a>.
   </div>
 </footer>
@@ -638,11 +639,11 @@ CVE.page(async (S) => {
     el('#mdet').innerHTML = `
       <h3>${longMonth(m)}</h3>
       <div class="mstats">
-        <div><b>${fmt.n(rows.length)}</b><span>critical CVEs</span></div>
+        <div><b>${fmt.n(rows.length)}</b><span>exploited or critical</span></div>
         <div><b>${fmt.n(rows.filter(r => r.kev_added).length)}</b><span>exploited</span></div>
         <div><b>${fmt.n(rows.filter(r => r.pkg).length)}</b><span>fixable with a prompt</span></div>
       </div>
-      <div class="mpitch"><span><button type="button" class="mpn" title="Show them in the table (Prompts, P)">${SG}<b>${fmt.n(fx.filter(r => r.pkg).length)}</b></button> critical CVEs from the last 12 months are one dependency upgrade away.</span>
+      <div class="mpitch"><span><button type="button" class="mpn" title="Show them in the table (Prompts, P)">${SG}<b>${fmt.n(fx.filter(r => r.pkg).length)}</b></button> exploited or critical CVEs from the last 12 months are one dependency upgrade away.</span>
         <a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&utm_medium=website" target="_blank" rel="noopener">Fix them across every repo with Agentic Batch Changes ↗</a></div>`;
     // The count lists those CVEs: every fixable one with a prompt, as the Prompts chip (P) shows them.
     el('#mdet .mpn').onclick = async () => {
@@ -713,7 +714,7 @@ CVE.page(async (S) => {
         (hasFix ? '.' : ' and has no patch link or prompt yet, so “Has a fix” hides it.');
       go = [`Show ${longMonth(m)}${hasFix ? '' : ' with “Has a fix” off'}`, () => reveal(m, id)];
     } else {
-      msg = `Patch Now! doesn’t list ${id}. It’s older than 12 months, scored below CVSS 9.0, or not scored by NVD yet.`;
+      msg = `Patch Now! doesn’t list ${id}. CISA hasn’t added it to KEV in the last 12 months, and it’s older than 12 months, scored below CVSS 9.0, or not scored by NVD yet.`;
     }
     box.innerHTML = `${esc(msg)}<div class="why">${go ? '<button class="chip on" id="reveal"></button>' : ''}
       <a href="https://nvd.nist.gov/vuln/detail/${esc(id)}" target="_blank" rel="noopener">${esc(id)} on NVD ↗</a></div>`;

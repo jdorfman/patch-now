@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{% block title %}Patch Now!{% endblock %}</title>
 
-<meta name="description" content="{% block description %}Critical CVEs from the last 12 months that have a fix, ranked by CISA KEV, EPSS, and CVSS, with Sourcegraph Agentic Batch Changes prompts to roll out upgrades.{% endblock %}">
+<meta name="description" content="{% block description %}CVEs CISA added to KEV or rated CVSS 9.0+ in the last 12 months that have a fix, ranked by KEV, EPSS, and CVSS, with Sourcegraph Agentic Batch Changes prompts to roll out upgrades.{% endblock %}">
 <link rel="canonical" href="{{ page_url }}">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0f1116">
@@ -72,7 +72,7 @@
     Data as of <b data-asof>&mdash;</b>, rebuilt <b data-built>&mdash;</b> &middot;
     <a href="about.html#credits">Data sources and credits</a> &middot;
     <a href="index.html#help" id="foot-help">Help</a><br>
-    Patch Now! is a fork of CVE.ICU that shows only the critical few.
+    Patch Now! is a fork of CVE.ICU that shows only the exploited and critical few.
     To explore every CVE since 1999, visit <a href="https://cve.icu">cve.icu</a>.
   </div>
 </footer>
