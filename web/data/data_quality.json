@@ -8,7 +8,7 @@
     "normalized_matches": 6,
     "partial_matches": 4,
     "unmatched": 26,
-    "exact_match_cves": 426976,
+    "exact_match_cves": 427241,
     "case_mismatch_cves": 185,
     "org_name_match_cves": 879,
     "normalized_match_cves": 1764,
@@ -20,7 +20,7 @@
   "exact_matches": [
     {
       "cna_name": "mitre",
-      "cve_count": 115691,
+      "cve_count": 115692,
       "kev_count": 347,
       "epss_high_count": 1780,
       "official_short_name": "mitre",
@@ -53,7 +53,7 @@
     },
     {
       "cna_name": "Patchstack",
-      "cve_count": 21097,
+      "cve_count": 21118,
       "kev_count": 0,
       "epss_high_count": 12,
       "official_short_name": "Patchstack",
@@ -64,7 +64,7 @@
     },
     {
       "cna_name": "VulDB",
-      "cve_count": 19271,
+      "cve_count": 19358,
       "kev_count": 6,
       "epss_high_count": 35,
       "official_short_name": "VulDB",
@@ -86,7 +86,7 @@
     },
     {
       "cna_name": "VulnCheck",
-      "cve_count": 15892,
+      "cve_count": 15947,
       "kev_count": 20,
       "epss_high_count": 42,
       "official_short_name": "VulnCheck",
@@ -173,6 +173,17 @@
       "confidence": "high"
     },
     {
+      "cna_name": "WPScan",
+      "cve_count": 6818,
+      "kev_count": 2,
+      "epss_high_count": 37,
+      "official_short_name": "WPScan",
+      "official_org_name": "WPScan",
+      "official_id": "CNA-2021-0002",
+      "match_type": "exact_short",
+      "confidence": "high"
+    },
+    {
       "cna_name": "cisco",
       "cve_count": 6815,
       "kev_count": 105,
@@ -180,17 +191,6 @@
       "official_short_name": "cisco",
       "official_org_name": "Cisco Systems, Inc.",
       "official_id": "CNA-2007-0001",
-      "match_type": "exact_short",
-      "confidence": "high"
-    },
-    {
-      "cna_name": "WPScan",
-      "cve_count": 6758,
-      "kev_count": 2,
-      "epss_high_count": 37,
-      "official_short_name": "WPScan",
-      "official_org_name": "WPScan",
-      "official_id": "CNA-2021-0002",
       "match_type": "exact_short",
       "confidence": "high"
     },

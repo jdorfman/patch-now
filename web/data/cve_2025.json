@@ -420,13 +420,13 @@
         "3.5": 11,
         "1.0": 23,
         "5.2": 23,
+        "4.6": 19,
         "7.8": 3,
         "8.3": 25,
         "3.4": 1,
         "2.1": 31,
         "7.6": 5,
         "5.5": 55,
-        "4.6": 19,
         "1.8": 14,
         "1.4": 3,
         "6.4": 5,
@@ -902,7 +902,7 @@
     "vulnerability_status": [
       {
         "status": "Analyzed",
-        "count": 23516
+        "count": 23515
       },
       {
         "status": "Deferred",
@@ -910,7 +910,7 @@
       },
       {
         "status": "Modified",
-        "count": 6672
+        "count": 6673
       },
       {
         "status": "Undergoing Analysis",
@@ -1002,7 +1002,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-12-20T00:44:32.754235",
+    "processed_at": "2026-12-21T00:52:56.902327",
     "data_source": "data/cache/nvd.json"
   }
 }

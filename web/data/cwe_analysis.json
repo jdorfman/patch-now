@@ -1,60 +1,60 @@
 {
-  "generated_at": "2026-12-20T00:48:49.905523",
-  "total_cves_with_cwe": 301361,
+  "generated_at": "2026-12-21T00:57:21.816995",
+  "total_cves_with_cwe": 301589,
   "total_unique_cwes": 70,
   "top_cwes": [
     {
       "id": "79",
       "name": "CWE-79: Cross-site Scripting (XSS)",
-      "count": 58609,
+      "count": 58656,
       "description": "Cross-site Scripting (XSS)"
     },
     {
       "id": "89",
       "name": "CWE-89: SQL Injection",
-      "count": 25953,
+      "count": 25961,
       "description": "SQL Injection"
     },
     {
       "id": "787",
       "name": "CWE-787: Out-of-bounds Write",
-      "count": 18616,
+      "count": 18622,
       "description": "Out-of-bounds Write"
     },
     {
       "id": "20",
       "name": "CWE-20: Improper Input Validation",
-      "count": 14462,
+      "count": 14464,
       "description": "Improper Input Validation"
     },
     {
       "id": "862",
       "name": "CWE-862: Missing Authorization",
-      "count": 14247,
+      "count": 14273,
       "description": "Missing Authorization"
     },
     {
       "id": "22",
       "name": "CWE-22: Path Traversal",
-      "count": 13157,
+      "count": 13165,
       "description": "Path Traversal"
     },
     {
       "id": "125",
       "name": "CWE-125: Out-of-bounds Read",
-      "count": 13047,
+      "count": 13050,
       "description": "Out-of-bounds Read"
     },
     {
       "id": "200",
       "name": "CWE-200: Information Exposure",
-      "count": 12939,
+      "count": 12964,
       "description": "Information Exposure"
     },
     {
       "id": "416",
       "name": "CWE-416: Use After Free",
-      "count": 12932,
+      "count": 12936,
       "description": "Use After Free"
     },
     {
@@ -72,19 +72,19 @@
     {
       "id": "284",
       "name": "CWE-284: Improper Access Control",
-      "count": 9049,
+      "count": 9052,
       "description": "Improper Access Control"
     },
     {
       "id": "78",
       "name": "CWE-78: OS Command Injection",
-      "count": 8813,
+      "count": 8826,
       "description": "OS Command Injection"
     },
     {
       "id": "94",
       "name": "CWE-94: Code Injection",
-      "count": 7396,
+      "count": 7401,
       "description": "Code Injection"
     },
     {
@@ -102,13 +102,13 @@
     {
       "id": "863",
       "name": "CWE-863: Incorrect Authorization",
-      "count": 4927,
+      "count": 4951,
       "description": "Incorrect Authorization"
     },
     {
       "id": "74",
       "name": "CWE-74: Injection",
-      "count": 4795,
+      "count": 4803,
       "description": "Injection"
     },
     {
@@ -132,31 +132,31 @@
     {
       "id": "400",
       "name": "CWE-400",
-      "count": 3702,
+      "count": 3708,
       "description": "CWE-400"
     },
     {
       "id": "122",
       "name": "CWE-122: Heap Buffer Overflow",
-      "count": 3325,
+      "count": 3328,
       "description": "Heap Buffer Overflow"
     },
     {
       "id": "306",
       "name": "CWE-306: Missing Authentication",
-      "count": 3047,
+      "count": 3055,
       "description": "Missing Authentication"
     },
     {
       "id": "639",
       "name": "CWE-639: Authorization Bypass via User-Controlled Key",
-      "count": 3004,
+      "count": 3015,
       "description": "Authorization Bypass via User-Controlled Key"
     },
     {
       "id": "918",
       "name": "CWE-918: Server-Side Request Forgery (SSRF)",
-      "count": 2816,
+      "count": 2822,
       "description": "Server-Side Request Forgery (SSRF)"
     },
     {
@@ -180,7 +180,7 @@
     {
       "id": "770",
       "name": "CWE-770",
-      "count": 1856,
+      "count": 1868,
       "description": "CWE-770"
     },
     {
@@ -428,55 +428,55 @@
     {
       "id": "79",
       "name": "CWE-79: Cross-site Scripting (XSS)",
-      "count": 58609,
+      "count": 58656,
       "description": "Cross-site Scripting (XSS)"
     },
     {
       "id": "89",
       "name": "CWE-89: SQL Injection",
-      "count": 25953,
+      "count": 25961,
       "description": "SQL Injection"
     },
     {
       "id": "787",
       "name": "CWE-787: Out-of-bounds Write",
-      "count": 18616,
+      "count": 18622,
       "description": "Out-of-bounds Write"
     },
     {
       "id": "20",
       "name": "CWE-20: Improper Input Validation",
-      "count": 14462,
+      "count": 14464,
       "description": "Improper Input Validation"
     },
     {
       "id": "862",
       "name": "CWE-862: Missing Authorization",
-      "count": 14247,
+      "count": 14273,
       "description": "Missing Authorization"
     },
     {
       "id": "22",
       "name": "CWE-22: Path Traversal",
-      "count": 13157,
+      "count": 13165,
       "description": "Path Traversal"
     },
     {
       "id": "125",
       "name": "CWE-125: Out-of-bounds Read",
-      "count": 13047,
+      "count": 13050,
       "description": "Out-of-bounds Read"
     },
     {
       "id": "200",
       "name": "CWE-200: Information Exposure",
-      "count": 12939,
+      "count": 12964,
       "description": "Information Exposure"
     },
     {
       "id": "416",
       "name": "CWE-416: Use After Free",
-      "count": 12932,
+      "count": 12936,
       "description": "Use After Free"
     },
     {
@@ -494,19 +494,19 @@
     {
       "id": "284",
       "name": "CWE-284: Improper Access Control",
-      "count": 9049,
+      "count": 9052,
       "description": "Improper Access Control"
     },
     {
       "id": "78",
       "name": "CWE-78: OS Command Injection",
-      "count": 8813,
+      "count": 8826,
       "description": "OS Command Injection"
     },
     {
       "id": "94",
       "name": "CWE-94: Code Injection",
-      "count": 7396,
+      "count": 7401,
       "description": "Code Injection"
     },
     {
@@ -524,13 +524,13 @@
     {
       "id": "863",
       "name": "CWE-863: Incorrect Authorization",
-      "count": 4927,
+      "count": 4951,
       "description": "Incorrect Authorization"
     },
     {
       "id": "74",
       "name": "CWE-74: Injection",
-      "count": 4795,
+      "count": 4803,
       "description": "Injection"
     },
     {

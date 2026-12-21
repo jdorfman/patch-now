@@ -676,7 +676,7 @@
     },
     "epss_summary": {
       "epss_gt_0_1": 980,
-      "epss_gt_0_5": 322,
+      "epss_gt_0_5": 321,
       "epss_gt_0_9": 72
     }
   },
@@ -944,7 +944,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-12-20T00:44:30.217863",
+    "processed_at": "2026-12-21T00:52:54.381970",
     "data_source": "data/cache/nvd.json"
   }
 }
