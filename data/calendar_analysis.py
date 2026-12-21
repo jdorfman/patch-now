@@ -57,6 +57,11 @@ def normalize_vendor(name: str) -> str:
     return VENDOR_ALIASES.get(name.lower(), name)
 
 
+def _letters(s: str) -> str:
+    """Lowercase letters and digits only, to match names spelled differently ("Linux Kernel", "linux_kernel")."""
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
 def _cpe_fields(criteria: str) -> list[str]:
     """Split a CPE 2.3 name on its colons, keeping escaped ones such as archive\\:\\:tar."""
     return [re.sub(r"\\(.)", r"\1", p) for p in re.split(r"(?<!\\):", criteria)]
@@ -403,16 +408,19 @@ class CalendarAnalyzer:
             row["description"] = description if len(description) <= 160 else description[:159].rstrip() + "…"
 
             # Affected: NVD's CPE match, then the CNA's own affected entry, then the CNA itself.
-            cpe = next(
-                (
-                    _cpe_fields(m["criteria"])
-                    for cfg in cve.get("configurations", [])
-                    for node in cfg.get("nodes", [])
-                    for m in node.get("cpeMatch", [])
-                    if m.get("vulnerable") and m.get("criteria", "").count(":") >= 4
-                ),
-                None,
-            )
+            cpes = [
+                _cpe_fields(m["criteria"])
+                for cfg in cve.get("configurations", [])
+                for node in cfg.get("nodes", [])
+                for m in node.get("cpeMatch", [])
+                if m.get("vulnerable") and m.get("criteria", "").count(":") >= 4
+            ]
+            # NVD also lists products that bundle the bug (Juniper Junos for ISC BIND), sometimes
+            # first, so for a KEV entry take the CPE that names CISA's vendor or product.
+            if cve_id in kev and cpes:
+                named = _letters(f"{kev[cve_id].get('vendorProject')} {kev[cve_id].get('product')}")
+                cpes.sort(key=lambda c: not any(_letters(p) and _letters(p) in named for p in c[3:5]))
+            cpe = cpes[0] if cpes else None
             affected: dict[str, Any] = next(
                 (a for src in cve.get("affected", []) for a in src.get("affectedData", [])), {}
             )

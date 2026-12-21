@@ -336,7 +336,7 @@ CVE.page(async (S) => {
   const sdate = r => isOld(r) ? r.kev_added : r.date;
   const dateCell = r => isOld(r)
     ? `<span class="n" title="Added to KEV ${esc(r.kev_added)}">${day(r.kev_added)}</span><span class="sub2 oldk">Added to KEV</span>` +
-      `<span class="sub2" title="${esc(r.date)}">Published ${esc(monthName(r.date.slice(0, 7), { month: 'short', year: 'numeric' }))}</span>`
+      `<span class="sub2" title="Published ${esc(r.date)}">Published ${esc(monthName(r.date.slice(0, 7), { month: 'short', year: 'numeric' }))}</span>`
     : `<span class="n" title="${esc(r.date)}">${day(r.date)}</span>`;
 
   // date is 'all' while the table shows every fixable CVE, else the month (YYYY-MM) it shows. Each row's
@@ -462,7 +462,7 @@ CVE.page(async (S) => {
        <span class="ver">v${esc(r.cvss_version || '?')}</span>
        <span class="vec ${worm ? 'worm' : ''}" ${worm ? 'title="Reachable over the network with no login and no user action"' : ''}>${chips}</span>`,
       r.epss != null
-        ? `<span class="ep" title="Higher than ${(r.epss_pct * 100).toFixed(1)}% of all CVEs">
+        ? `<span class="ep" title="Higher than ${Math.min(r.epss_pct * 100, 99.9).toFixed(1)}% of all CVEs">
              <span class="g"><i style="width:${(r.epss * 100).toFixed(1)}%"></i></span>
              <span class="n">${(r.epss * 100).toFixed(r.epss < 0.1 ? 1 : 0)}%</span></span>`
         : '<span class="faint">—</span>',

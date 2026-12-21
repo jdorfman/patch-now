@@ -185,14 +185,29 @@ def test_vendor_names_merge_into_one_spelling(tmp_path: Path) -> None:
         ),
         # Zero-width spaces some CNAs paste into names are dropped.
         nvd_entry("CVE-0000-0008", 9.8, **affected({"vendor": "Bolt \u200b\u200bLabs", "product": "panel"})),
+        # On KEV, the CPE naming CISA's vendor or product wins over a product that bundles the bug.
+        nvd_entry(
+            "CVE-0000-0009",
+            7.8,
+            configurations=[
+                {
+                    "nodes": [
+                        {"cpeMatch": [{"vulnerable": True, "criteria": "cpe:2.3:o:juniper:junos:*"}]},
+                        {"cpeMatch": [{"vulnerable": True, "criteria": "cpe:2.3:a:isc:bind:*"}]},
+                    ]
+                }
+            ],
+        ),
     ]
     (cache / "nvd.json").write_text(json.dumps(records))
-    (cache / "known_exploited_vulnerabilities.json").write_text(json.dumps({"vulnerabilities": []}))
+    kev = {"cveID": "CVE-0000-0009", "vendorProject": "ISC", "product": "BIND", "dateAdded": f"{YEAR}-03-10"}
+    (cache / "known_exploited_vulnerabilities.json").write_text(json.dumps({"vulnerabilities": [kev]}))
     (cache / "epss_scores-current.json").write_text("{}")
 
     CalendarAnalyzer(tmp_path, cache, out, quiet=True).generate_calendar_analysis()
 
     rows = {r["id"]: r for r in json.loads((out / "critical" / f"{DAY}.json").read_text())}
+    assert rows["CVE-0000-0009"]["product"] == "bind"
     assert (rows["CVE-0000-0001"]["vendor"], rows["CVE-0000-0001"]["product"]) == (
         "archive::tar project",
         "archive::tar",
