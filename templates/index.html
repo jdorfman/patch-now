@@ -113,7 +113,7 @@
   border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
 .pager b{color:var(--fg);font-family:var(--num);font-weight:650}
 .pager .sep{color:var(--faint)}
-.pager .chip:disabled{opacity:.45;cursor:default}
+.pager .chip:disabled,.pn-ctl .chip:disabled{opacity:.45;cursor:default}
 tr.grp td{background:var(--panel-2);cursor:pointer;white-space:normal}
 tr.grp:hover td{background:var(--panel-3)}
 tr.grp .caret{display:inline-block;width:14px;color:var(--faint)}
@@ -156,11 +156,11 @@ with Sourcegraph's Agentic Batch Changes.</p>
     <div class="pn-sum" id="day-sum"></div>
     <div class="pn-ctl">
       <button type="button" class="kbtn" id="keys" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.33 10h.01M12.67 10h.01M16 10h.01M6 14h.01M18 10h.01M18 14h.01M8.5 14h7"/></svg></button>
-      <button class="chip pchip" data-f="prompt" aria-pressed="false" aria-keyshortcuts="P" title="CVEs with an Agentic Batch Changes prompt ready to go (P)">Prompts</button>
-      <button class="chip" data-f="exploited" aria-pressed="false" aria-keyshortcuts="E" title="Exploited only (E)">Exploited only</button>
-      <button class="chip" data-f="network" aria-pressed="false" aria-keyshortcuts="N" title="Network-reachable (N)">Network-reachable</button>
-      <button class="chip on" data-f="fix" aria-pressed="true" aria-keyshortcuts="H" title="Has a patch link or a prompt (H)">Has a fix</button>
-      <button class="chip" data-f="group" aria-pressed="false" aria-keyshortcuts="G" title="Group by vendor (G)">Group by vendor</button>
+      <button class="chip pchip" data-f="prompt" disabled aria-pressed="false" aria-keyshortcuts="P" title="CVEs with an Agentic Batch Changes prompt ready to go (P)">Prompts</button>
+      <button class="chip" data-f="exploited" disabled aria-pressed="false" aria-keyshortcuts="E" title="Exploited only (E)">Exploited only</button>
+      <button class="chip" data-f="network" disabled aria-pressed="false" aria-keyshortcuts="N" title="Network-reachable (N)">Network-reachable</button>
+      <button class="chip on" data-f="fix" disabled aria-pressed="true" aria-keyshortcuts="H" title="Has a patch link or a prompt (H)">Has a fix</button>
+      <button class="chip" data-f="group" disabled aria-pressed="false" aria-keyshortcuts="G" title="Group by vendor (G)">Group by vendor</button>
       <div class="q" role="search">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.5 3.5"/></svg>
         <input type="search" id="q" placeholder="Search CVE, vendor, product" aria-label="Search the table" autocomplete="off" spellcheck="false" aria-keyshortcuts="/ Control+K Meta+K Control+/ Meta+/">
@@ -493,10 +493,14 @@ CVE.page(async (S) => {
     chip(k).classList.toggle('on', on);
     chip(k).setAttribute('aria-pressed', on);
   };
-  all('.pn-ctl .chip').forEach(b => b.onclick = () => {
-    setChip(b.dataset.f, !state.f[b.dataset.f]);
-    state.page = 0;
-    draw();
+  // The chips stay disabled until the data loads, so an early click isn't silently dropped.
+  all('.pn-ctl .chip').forEach(b => {
+    b.disabled = false;
+    b.onclick = () => {
+      setChip(b.dataset.f, !state.f[b.dataset.f]);
+      state.page = 0;
+      draw();
+    };
   });
   const q = el('#q');
   // A new search looks through all 12 months, and clearing it goes back to the month it started
