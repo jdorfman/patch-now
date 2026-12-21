@@ -198,7 +198,7 @@ plus CVEs published in that time with CVSS 9.0+, and ranks them by exploitation,
 <b>Exploited</b>: on KEV, those used in ransomware first, then by CISA's due date. <b>Likely</b>: CVSS 9.0+ with at least a 10%
 EPSS chance of exploitation within 30 days. <b>Severe</b>: CVSS 9.0+.
 The table opens on this month's CVEs that have a fix, with last month's below while this month has fewer than three.
-Click a month to see that month, or <b>Show all fixable</b> for the whole 12 months. Older CVEs that CISA adds to KEV
+Click a month to see that month, or <b>Show all fixable</b> for the whole 12 months. Search looks through all 12 months; click a month to narrow it. Older CVEs that CISA adds to KEV
 are listed in the month it added them. Click <b>Prompt</b> to upgrade the package across your repositories
 with Sourcegraph's Agentic Batch Changes.</p>
   <h4 class="hk-h">Keyboard shortcuts</h4>
@@ -360,7 +360,7 @@ CVE.page(async (S) => {
     const p = new URLSearchParams(location.search);  // keeps others, such as utm_source
     ['q', 'month', 'all', 'sort', 'fix', ...Object.keys(FLAGS)].forEach(k => p.delete(k));
     if (state.q.trim()) p.set('q', state.q.trim());
-    if (state.date === 'all') p.set('all', '1');
+    if (state.date === 'all') { if (!back) p.set('all', '1'); }  // a search alone already spans all months
     else if (state.date !== NOW) p.set('month', state.date);
     if (state.sort !== 'tier') p.set('sort', state.sort);
     for (const [name, k] of Object.entries(FLAGS)) if (state.f[k]) p.set(name, '1');
@@ -584,11 +584,17 @@ CVE.page(async (S) => {
     draw();
   });
   const q = el('#q');
+  // A new search looks through all 12 months, and clearing it goes back to the month it started
+  // from. Picking a month while searching narrows the search to that month.
+  let back = null, ready = false;
   const search = v => {
+    const was = state.q.trim();
     q.value = state.q = v;
     el('#q-x').hidden = !v;
     state.page = 0;
-    if (state.rows.length) draw();
+    if (ready && v.trim() && !was && state.date !== 'all') { back = state.date; showDay('all', true); }
+    else if (ready && !v.trim() && was && back) showDay(back);
+    else if (state.rows.length) draw();
   };
   q.addEventListener('input', () => search(q.value));
   // Esc clears the search, and the next Esc leaves the box.
@@ -667,7 +673,8 @@ CVE.page(async (S) => {
 
   // Show one month (YYYY-MM), or with 'all', every fixable CVE in the window. The current month
   // shows the previous one below it while it has fewer than ENOUGH CVEs with a fix.
-  async function showDay(date) {
+  async function showDay(date, keepBack = false) {
+    if (!keepBack) back = null;
     // The outline marks the month the panel beside the heatmap describes: the one the table shows,
     // else the current month.
     const m = date === 'all' ? NOW : date;
@@ -739,7 +746,12 @@ CVE.page(async (S) => {
   if (Object.hasOwn(SORTS, P.get('sort'))) state.sort = P.get('sort');
   search(P.get('q') || '');
   const m0 = P.get('month');
-  showDay(P.get('all') === '1' ? 'all' : /^\d{4}-\d{2}$/.test(m0) && days.some(d => d.date.startsWith(m0)) ? m0 : NOW);
+  const month0 = /^\d{4}-\d{2}$/.test(m0) && days.some(d => d.date.startsWith(m0)) ? m0 : null;
+  // A search link without a month, such as ?q=struts, searches all 12 months.
+  if (P.get('all') === '1') showDay('all');
+  else if (!month0 && state.q.trim()) { showDay('all', true); back = NOW; }
+  else showDay(month0 || NOW);
+  ready = true;
   el('#show-all').onclick = () => showDay('all');
 
   svg?.addEventListener('click', e => {
