@@ -118,6 +118,7 @@
 .ep .n{min-width:5ch;text-align:right}
 .ep .g i{background:#e06460;opacity:1}
 .ransom{color:var(--hot);font-weight:600}
+.late{color:var(--warn)}
 #day-table a.fix{color:var(--dim);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
 #day-table .pl{display:flex;align-items:center;gap:5px;margin-top:4px;padding:0;border:0;background:none;
   font:inherit;color:var(--dim);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
@@ -194,7 +195,7 @@ tr.cook b{color:var(--fg)}
   </form>
   <p class="pdlg-sub hdlg-body">Patch Now! lists every CVE CISA added to its Known Exploited Vulnerabilities (KEV) list in the last 12 months, whatever its age or CVSS score,
 plus CVEs published in that time with CVSS 9.0+, and ranks them by exploitation, not just severity.
-<b>Exploited</b>: on KEV. <b>Likely</b>: CVSS 9.0+ with at least a 10%
+<b>Exploited</b>: on KEV, those used in ransomware first, then by CISA's due date. <b>Likely</b>: CVSS 9.0+ with at least a 10%
 EPSS chance of exploitation within 30 days. <b>Severe</b>: CVSS 9.0+.
 The table opens on this month's CVEs that have a fix, with last month's below while this month has fewer than three.
 Click a month to see that month, or <b>Show all fixable</b> for the whole 12 months. Older CVEs that CISA adds to KEV
@@ -313,10 +314,11 @@ CVE.page(async (S) => {
   };
   const vector = r => Object.fromEntries((r.vector || '').split('/').map(p => p.split(':')));
 
-  // The default: exploited (on KEV) first, soonest CISA due date first, then likelihood of
-  // exploitation, then severity.
+  // The default: exploited (on KEV) first, those used in ransomware first, then the soonest (or most
+  // overdue) CISA due date, then likelihood of exploitation, then severity.
   const SORTS = {
-    tier: (a, b) => a.tier - b.tier || (a.kev_due || '9').localeCompare(b.kev_due || '9') ||
+    tier: (a, b) => a.tier - b.tier || !!b.ransomware - !!a.ransomware ||
+      (a.kev_due || '9').localeCompare(b.kev_due || '9') ||
       (b.epss ?? -1) - (a.epss ?? -1) || (b.cvss ?? 0) - (a.cvss ?? 0),
     cvss: (a, b) => (b.cvss ?? 0) - (a.cvss ?? 0),
     epss: (a, b) => (b.epss ?? -1) - (a.epss ?? -1),
@@ -436,6 +438,15 @@ CVE.page(async (S) => {
     if (b) openPrompt(state.rows.find(r => r.id === b.dataset.id));
   });
 
+  // CISA's due date, or how many days ago it passed, counted in the reader's own time zone.
+  const TODAY = new Date().toLocaleDateString('en-CA');
+  function due(d) {
+    const late = d ? Math.round((Date.parse(TODAY) - Date.parse(d)) / 864e5) : 0;
+    return late > 0
+      ? `<span class="sub2">due ${esc(d)}</span><span class="sub2 late">${late} day${late === 1 ? '' : 's'} overdue</span>`
+      : `<span class="sub2">due ${late === 0 && d ? 'today' : esc(d || '—')}</span>`;
+  }
+
   function cells(r) {
     const v = vector(r);
     const chips = Object.entries(VEC).filter(([k]) => v[k]).map(([k, names]) =>
@@ -467,7 +478,7 @@ CVE.page(async (S) => {
              <span class="n">${(r.epss * 100).toFixed(r.epss < 0.1 ? 1 : 0)}%</span></span>`
         : '<span class="faint">—</span>',
       r.kev_added
-        ? `<span class="n">${esc(r.kev_added)}</span><span class="sub2">due ${esc(r.kev_due || '—')}</span>${r.ransomware ? '<span class="sub2 ransom">ransomware</span>' : ''}`
+        ? `<span class="n" title="Added to KEV ${esc(r.kev_added)}">${esc(r.kev_added)}</span>${due(r.kev_due)}${r.ransomware ? '<span class="sub2 ransom">ransomware</span>' : ''}`
         : '<span class="faint">—</span>'
     ];
   }
