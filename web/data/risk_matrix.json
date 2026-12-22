@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T00:59:23.761995Z",
+  "generated_at": "2026-12-22T00:51:05.728344Z",
   "severity_bands": [
     "NONE",
     "LOW",
@@ -48,7 +48,7 @@
     {
       "severity": "LOW",
       "epss_bucket": "0-0.1",
-      "count": 18867,
+      "count": 18903,
       "kev_count": 6
     },
     {
@@ -78,7 +78,7 @@
     {
       "severity": "MEDIUM",
       "epss_bucket": "0-0.1",
-      "count": 188684,
+      "count": 188847,
       "kev_count": 92
     },
     {
@@ -96,49 +96,49 @@
     {
       "severity": "MEDIUM",
       "epss_bucket": "0.5-0.7",
-      "count": 374,
+      "count": 375,
       "kev_count": 18
     },
     {
       "severity": "MEDIUM",
       "epss_bucket": "0.7+",
-      "count": 378,
+      "count": 377,
       "kev_count": 40
     },
     {
       "severity": "HIGH",
       "epss_bucket": "0-0.1",
-      "count": 153998,
+      "count": 154094,
       "kev_count": 288
     },
     {
       "severity": "HIGH",
       "epss_bucket": "0.1-0.3",
-      "count": 4002,
+      "count": 4003,
       "kev_count": 170
     },
     {
       "severity": "HIGH",
       "epss_bucket": "0.3-0.5",
-      "count": 996,
+      "count": 997,
       "kev_count": 97
     },
     {
       "severity": "HIGH",
       "epss_bucket": "0.5-0.7",
-      "count": 838,
+      "count": 837,
       "kev_count": 88
     },
     {
       "severity": "HIGH",
       "epss_bucket": "0.7+",
-      "count": 952,
+      "count": 953,
       "kev_count": 308
     },
     {
       "severity": "CRITICAL",
       "epss_bucket": "0-0.1",
-      "count": 45063,
+      "count": 45117,
       "kev_count": 64
     },
     {
@@ -150,14 +150,14 @@
     {
       "severity": "CRITICAL",
       "epss_bucket": "0.3-0.5",
-      "count": 1224,
-      "kev_count": 38
+      "count": 1225,
+      "kev_count": 37
     },
     {
       "severity": "CRITICAL",
       "epss_bucket": "0.5-0.7",
       "count": 695,
-      "kev_count": 47
+      "kev_count": 48
     },
     {
       "severity": "CRITICAL",
@@ -167,7 +167,7 @@
     }
   ],
   "totals": {
-    "cves_in_matrix": 424658,
+    "cves_in_matrix": 425010,
     "kev_in_matrix": 1861
   }
 }
