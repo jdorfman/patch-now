@@ -399,6 +399,7 @@ class CVESiteBuilder:
             "kev.html",
             "data-quality.html",
             "about.html",
+            "agents.html",
         ]
         required_json = [
             "cna_analysis.json",
@@ -1299,6 +1300,7 @@ class CVESiteBuilder:
             {"template": "kev.html", "output": "kev.html", "title": "KEV Analysis"},
             {"template": "data-quality.html", "output": "data-quality.html", "title": "CNA Name Matching"},
             {"template": "about.html", "output": "about.html", "title": "About CVE.ICU"},
+            {"template": "agents.html", "output": "agents.html", "title": "Agents"},
         ]
 
         # Cache-buster for static assets. The site rebuilds hourly, so without this

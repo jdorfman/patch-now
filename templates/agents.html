@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+{% set nav = 'agents' %}
+{% block title %}Agents &middot; Patch Now!{% endblock %}
+{% block description %}Use Patch Now! from Amp, Claude Code, Codex, OpenCode, or GitHub Copilot: ask which exploited and critical CVEs to patch first, then roll out the fix with Sourcegraph Agentic Batch Changes.{% endblock %}
+
+{% block head %}
+<style>
+.ag{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.badge{display:inline-block;font:600 11px/1 var(--sans);padding:4px 8px;border-radius:999px;letter-spacing:0;
+  text-transform:none;white-space:nowrap}
+.badge.live{color:var(--live);background:color-mix(in srgb,var(--live) 14%,transparent)}
+.badge.soon{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.ag-card .panel-h{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:12px 16px}
+.ag-card .panel-h svg{width:16px;height:16px;color:var(--dim)}
+.ag-card .panel-h .badge{margin-left:auto}
+.ag-card .panel-b{padding:18px 16px 16px}
+.ag-intro{color:var(--fg);font-size:14.5px;line-height:1.55;margin-bottom:16px}
+.box{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm)}
+.ag-endpoint{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.ag-endpoint .lbl,.ag-cmd .lbl{display:block;font:500 11px var(--num);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.ag-endpoint code{font:600 14px var(--num);color:var(--fg);word-break:break-all}
+.ag-endpoint>div{flex:1;min-width:0}
+.cp{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:7px;cursor:pointer;
+  background:var(--panel);border:1px solid var(--line-2);color:var(--dim)}
+.cp:hover{color:var(--fg);border-color:var(--faint)}
+.cp svg{width:15px;height:15px}
+.cp.ok{color:var(--live)}
+.ag-os{display:flex;justify-content:center;margin:16px 0 12px}
+.acc{border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
+.acc-i+.acc-i{border-top:1px solid var(--line)}
+.acc-h{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:transparent;border:0;
+  color:var(--fg);font:600 14.5px var(--sans);cursor:pointer;text-align:left}
+.acc-h:hover{background:var(--panel-2)}
+.acc-h .t{flex:1}
+.acc-h .chev{width:16px;height:16px;color:var(--dim);transition:transform .15s}
+.acc-h[aria-expanded=true] .chev{transform:rotate(180deg)}
+.ic{width:20px;height:20px;flex:none;display:block}
+.ic.mono{background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.acc-p{padding:2px 14px 16px 46px;font-size:13.5px;color:var(--dim);line-height:1.6}
+.acc-p>*+*{margin-top:10px}
+.acc-p a{color:var(--accent)}
+.acc-p .docs{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600}
+.ag-cmd{display:flex;align-items:flex-start;gap:12px;padding:10px 12px}
+.ag-cmd>div{flex:1;min-width:0}
+pre.code{font:12.5px/1.55 var(--num);color:var(--fg);white-space:pre;overflow-x:auto}
+.acc-p p code{font:12px var(--num);color:var(--fg);background:var(--panel-2);border-radius:4px;padding:1px 5px}
+.cfg-h{display:flex;align-items:center;gap:12px;padding:7px 8px 7px 12px;border-bottom:1px solid var(--line)}
+.cfg-h code{flex:1;font:12px var(--num);color:var(--dim)}
+.cfg pre.code{padding:10px 12px}
+.or{font-size:12.5px;color:var(--faint)}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 34px;font-size:13.5px;color:var(--dim);line-height:1.6}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;
+  display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font:700 12px var(--sans)}
+.steps li:last-child{padding-bottom:0}
+.steps b{color:var(--fg);font-weight:600}
+.steps code,.ways code{font:12px var(--num);color:var(--fg);background:var(--panel-2);border-radius:4px;padding:1px 5px}
+.ask{font-size:13px;color:var(--fg);border-left:2px solid var(--accent);padding:2px 0 2px 12px;margin:4px 0 16px}
+.ways{width:100%;border-collapse:collapse;font-size:13px}
+.ways td{white-space:normal;padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--dim)}
+.ways tr:last-child td{border-bottom:0}
+.ways td:first-child{padding-right:14px;white-space:nowrap}
+.ways a{color:var(--accent)}
+.ways code{white-space:nowrap}
+.ways a code{color:inherit}
+.sec-h{display:flex;align-items:center;gap:10px;margin:30px 0 11px}
+.sec-h:first-child{margin-top:0}
+.sec-h h2{flex:1;margin:0}
+.ag-side .panel-b{padding:14px 16px}
+@media(max-width:1000px){.ag{grid-template-columns:1fr}}
+@media(max-width:620px){.acc-p{padding-left:14px}.ways td:first-child{white-space:normal}}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ph"><h1>Agents</h1><span class="note">use Patch Now! from your coding agent</span></div>
+<p class="lede">Ask your agent what to patch first. Patch Now! answers with the last 12 months of exploited and
+critical CVEs, refreshed every hour, and Sourcegraph Agentic Batch Changes rolls the fix out to every repository that needs it.</p>
+
+<div class="ag">
+<section class="panel ag-card" aria-labelledby="mcp-h">
+  <div class="panel-h">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span id="mcp-h">MCP</span>
+    <span class="badge live">Live</span>
+  </div>
+  <div class="panel-b">
+    <p class="ag-intro">Connect your AI agent to Patch Now! to find the exploited and critical CVEs worth patching, and get a
+    fix prompt for each one an upgrade can fix. No sign-in or API key.</p>
+
+    <div class="box ag-endpoint">
+      <div><span class="lbl">MCP endpoint</span><code id="endpoint"></code></div>
+      <button class="cp" type="button" data-copy="endpoint" aria-label="Copy the MCP endpoint"></button>
+    </div>
+
+    <div class="ag-os"><div class="seg" role="group" aria-label="Operating system">
+      <button type="button" data-os="mac">macOS</button>
+      <button type="button" data-os="windows">Windows</button>
+      <button type="button" data-os="linux">Linux</button>
+    </div></div>
+
+    <div class="acc" id="clients"></div>
+  </div>
+</section>
+
+<div class="ag-side">
+  <div class="sec-h"><h2>What your agent can ask</h2><span class="badge live">Live</span></div>
+  <p class="ask">&ldquo;What did CISA add to KEV this week, and can we fix any of it with an upgrade?&rdquo;</p>
+  <ol class="steps">
+    <li><b>See what's new.</b> <code>whats_new</code> lists this week's KEV additions and new critical CVEs,
+      for one vendor or all of them.</li>
+    <li><b>Pick what to fix.</b> <code>list_cves</code> lists a month's CVEs with a fix, highest priority first, and
+      <code>get_fix_prompt</code> returns the upgrade prompt for one CVE.</li>
+    <li><b>Fix it everywhere.</b> With Agentic Batch Changes connected, your agent hands the prompt to
+      <code>start_batch_change</code>, which finds the affected repositories and asks you before it publishes.</li>
+  </ol>
+
+  <div class="sec-h"><h2>Read it without MCP</h2><span class="badge live">Live</span></div>
+  <div class="panel"><div class="panel-b">
+    <table class="ways">
+      <tr><td><a href="llms.txt"><code>/llms.txt</code></a></td><td>An index of everything an agent can read here</td></tr>
+      <tr><td><a href="index.md"><code>/index.md</code></a></td><td>This month's list as Markdown. The homepage also answers
+        <code>?format=md</code> and <code>Accept: text/markdown</code>.</td></tr>
+      <tr><td><a href="all.md"><code>/all.md</code></a></td><td>The last 12 months, with a page per month</td></tr>
+      <tr><td><a href="cve/CVE-2025-29927.md"><code>/cve/{id}.md</code></a></td><td>One CVE, with its fix links and, when an
+        upgrade fixes it, the prompt</td></tr>
+    </table>
+  </div></div>
+
+  <div class="sec-h"><h2>Feeds and JSON</h2><span class="badge live">Live</span></div>
+  <div class="panel"><div class="panel-b">
+    <table class="ways">
+      <tr><td><a href="feeds/kev.xml"><code>/feeds/kev.xml</code></a></td><td>Atom feed of each CVE CISA adds to KEV</td></tr>
+      <tr><td><a href="feeds/cves.xml"><code>/feeds/cves.xml</code></a></td><td>Atom feed with a daily digest of new critical CVEs</td></tr>
+      <tr><td><a href="api/v1/cves"><code>/api/v1/cves</code></a></td><td>A month's CVEs with a fix, as JSON. Add <code>?month=YYYY-MM</code>,
+        <code>vendor=</code>, or <code>kev=1</code>.</td></tr>
+      <tr><td><a href="api/v1/cve/CVE-2025-29927"><code>/api/v1/cve/{id}</code></a></td><td>One CVE, with its fix links and prompt</td></tr>
+      <tr><td><a href="api/v1/week"><code>/api/v1/week</code></a></td><td>The last 7 days: new critical CVEs and KEV additions</td></tr>
+      <tr><td><a href="api/v1/kev"><code>/api/v1/kev</code></a></td><td>Every KEV addition in the last 12 months</td></tr>
+      <tr><td><a href="api/v1"><code>/api/v1</code></a></td><td>Lists the routes. JSON only, no key, and <code>vendor=</code> works on every list.</td></tr>
+    </table>
+  </div></div>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+CVE.page(async () => {
+  const { el, all, esc } = CVE;
+  const ENDPOINT = '{{ site_url }}/mcp';
+  const icons = {
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+    chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    book: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    term: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg>'
+  };
+  const img = (f, mono) => mono
+    ? `<span class="ic mono" style="--m:url(static/images/agents/${f})" aria-hidden="true"></span>`
+    : `<img class="ic" src="static/images/agents/${f}" alt="" width="20" height="20">`;
+  const home = (f) => ({ mac: `~/${f}`, linux: `~/${f}`, windows: `%USERPROFILE%\\${f.replaceAll('/', '\\')}` });
+  const json = (o) => JSON.stringify(o, null, 2);
+
+  // How to add the Patch Now! server to each client.
+  const clients = [
+    { id: 'amp', name: 'Amp', icon: img('amp.svg'), docs: 'https://ampcode.com/docs/customize/mcp',
+      cmd: `amp mcp add patch-now ${ENDPOINT}`,
+      path: home('.config/amp/settings.json'),
+      config: json({ 'amp.mcpServers': { 'patch-now': { url: ENDPOINT } } }),
+      notes: ['These settings apply to Amp on your computer. For Amp threads in orbs, add the server under MCP servers in your ampcode.com settings.'] },
+    { id: 'claude-code', name: 'Claude Code', icon: img('claude.svg'), docs: 'https://code.claude.com/docs/en/mcp',
+      cmd: `claude mcp add --transport http --scope user patch-now ${ENDPOINT}`,
+      path: home('.claude.json'),
+      config: json({ mcpServers: { 'patch-now': { type: 'http', url: ENDPOINT } } }),
+      notes: ['Run `/mcp` in Claude Code to check that it connected.'] },
+    { id: 'codex', name: 'Codex', icon: img('openai.svg', true), docs: 'https://developers.openai.com/codex/mcp',
+      cmd: `codex mcp add patch-now --url "${ENDPOINT}"`,
+      path: home('.codex/config.toml'),
+      config: `[mcp_servers.patch-now]\nurl = "${ENDPOINT}"`,
+      notes: ['The Codex CLI, IDE extension, and ChatGPT desktop app share this configuration.'] },
+    { id: 'opencode', name: 'OpenCode', icon: img('opencode.svg'), docs: 'https://opencode.ai/docs/mcp-servers/',
+      cmd: `opencode mcp add patch-now --global --url ${ENDPOINT}`,
+      path: home('.config/opencode/opencode.json'),
+      config: json({ $schema: 'https://opencode.ai/config.json',
+        mcp: { servers: { 'patch-now': { type: 'remote', url: ENDPOINT } } } }),
+      notes: ['Without `--global`, OpenCode adds the server to the current project only. Run `opencode mcp list` to check that it connected.'] },
+    { id: 'copilot', name: 'GitHub Copilot', icon: img('githubcopilot.svg', true),
+      docs: 'https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers',
+      cmd: `copilot mcp add --transport http patch-now ${ENDPOINT}`,
+      path: home('.copilot/mcp-config.json'),
+      config: json({ mcpServers: { 'patch-now': { type: 'http', url: ENDPOINT, tools: ['*'] } } }),
+      notes: ['Copilot CLI and Copilot in VS Code share this configuration.'] },
+    { id: 'other', name: 'Other', icon: icons.term, docs: 'llms.txt', docsLabel: 'llms.txt',
+      notes: ['Any client that supports remote Streamable HTTP servers can connect to the MCP endpoint above, with no sign-in. Agents without MCP can read the Markdown pages listed in llms.txt.'] }
+  ];
+
+  let os = /Win/.test(navigator.platform) ? 'windows' : /Linux/.test(navigator.platform) ? 'linux' : 'mac';
+  let open = null;
+  const copies = {};
+
+  function copyButton(key, label) {
+    return `<button class="cp" type="button" data-copy="${key}" aria-label="${label}">${icons.copy}</button>`;
+  }
+
+  function panel(c) {
+    const out = [];
+    out.push(`<a class="docs" href="${c.docs}" target="_blank" rel="noopener">${icons.book} ${c.docsLabel || 'Docs'}</a>`);
+    if (c.cmd) {
+      copies[`${c.id}-cmd`] = c.cmd;
+      out.push(`<div class="box ag-cmd"><div><span class="lbl">Command</span><pre class="code">${esc(copies[`${c.id}-cmd`])}</pre></div>
+        ${copyButton(`${c.id}-cmd`, `Copy the ${c.name} command`)}</div>`);
+    }
+    const note = n => `<p>${esc(n).replace(/`([^`]+)`/g, '<code>$1</code>')}</p>`;
+    for (const n of c.notes || []) out.push(note(n));
+    if (c.config) {
+      copies[c.id] = c.config;
+      if (c.cmd) out.push('<p class="or">Or add to config:</p>');
+      out.push(`<div class="box cfg"><div class="cfg-h"><code>${esc(c.path[os])}</code>${copyButton(c.id, `Copy the ${c.name} config`)}</div>
+        <pre class="code">${esc(copies[c.id])}</pre></div>`);
+    }
+    return out.join('');
+  }
+
+  function render() {
+    all('[data-os]').forEach(b => b.classList.toggle('on', b.dataset.os === os));
+    el('#clients').innerHTML = clients.map(c => `<div class="acc-i">
+      <button class="acc-h" type="button" aria-expanded="${open === c.id}" aria-controls="p-${c.id}" data-id="${c.id}">
+        ${c.icon}<span class="t">${c.name}</span>${icons.chev}</button>
+      <div class="acc-p" id="p-${c.id}" ${open === c.id ? '' : 'hidden'}>${open === c.id ? panel(c) : ''}</div></div>`).join('');
+  }
+
+  copies.endpoint = ENDPOINT;
+  el('#endpoint').textContent = ENDPOINT;
+  el('[data-copy="endpoint"]').innerHTML = icons.copy;
+
+  el('#clients').addEventListener('click', (e) => {
+    const h = e.target.closest('.acc-h');
+    if (!h) return;
+    open = open === h.dataset.id ? null : h.dataset.id;
+    render();
+  });
+  all('[data-os]').forEach(b => b.addEventListener('click', () => { os = b.dataset.os; render(); }));
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    await navigator.clipboard.writeText(copies[b.dataset.copy]);
+    b.innerHTML = icons.check; b.classList.add('ok');
+    setTimeout(() => { b.innerHTML = icons.copy; b.classList.remove('ok'); }, 1500);
+  });
+  render();
+});
+</script>
+{% endblock %}

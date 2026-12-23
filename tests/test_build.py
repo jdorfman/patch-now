@@ -6,6 +6,8 @@ a full build against live data.
 """
 
 import json
+import re
+from fnmatch import fnmatch
 from pathlib import Path
 
 import pytest
@@ -69,6 +71,7 @@ class TestBuildOutputExists:
             "kev.html",
             "data-quality.html",
             "about.html",
+            "agents.html",
         ]
 
         for page in required_pages:
@@ -114,6 +117,22 @@ def test_full_build_keeps_the_hand_made_files_in_web(tmp_path: Path) -> None:
     assert hand_made, "web/ should hold at least the favicon"
     assert hand_made <= {p.name for p in tmp_path.iterdir()}
     assert (tmp_path / "static" / "js" / "app.js").exists()
+
+
+def test_agents_page_links_open_a_file_or_a_worker_route() -> None:
+    """The Agents page links the agent-facing URLs as Live, so each must exist: a file the
+    build writes to web/, or a path wrangler.jsonc hands to the Worker (worker/index.js)."""
+    html = (WEB_DIR / "agents.html").read_text()
+    routes = json.loads(re.search(r'"run_worker_first":\s*(\[[^\]]*\])', (ROOT_DIR / "wrangler.jsonc").read_text())[1])
+    links = {h for h in re.findall(r'href="([^"#?:$]+)"', html) if not h.startswith("static/")}
+    assert {"llms.txt", "index.md", "feeds/kev.xml", "api/v1"} <= links
+    assert "{{ site_url }}/mcp" in (TEMPLATES_DIR / "agents.html").read_text()
+    assert any(fnmatch("/mcp", r) for r in routes), "The Agents page shows /mcp, which the Worker does not serve"
+
+    for link in links:
+        path = "/" + link
+        served = (WEB_DIR / link).is_file() or (WEB_DIR / f"{link}.html").is_file()
+        assert served or any(fnmatch(path, r) for r in routes), f"Agents page links {path}, which nothing serves"
 
 
 class TestBuildOutputValidity:
