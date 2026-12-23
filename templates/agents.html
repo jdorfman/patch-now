@@ -165,7 +165,7 @@ CVE.page(async () => {
 
   // How to add the Patch Now! server to each client.
   const clients = [
-    { id: 'amp', name: 'Amp', icon: img('amp.svg'), docs: 'https://ampcode.com/docs/customize/mcp',
+    { id: 'amp', name: 'Amp', icon: img('amp.svg', true), docs: 'https://ampcode.com/docs/customize/mcp',
       cmd: `amp mcp add patch-now ${ENDPOINT}`,
       path: home('.config/amp/settings.json'),
       config: json({ 'amp.mcpServers': { 'patch-now': { url: ENDPOINT } } }),
