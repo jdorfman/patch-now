@@ -19,11 +19,13 @@ import numpy as np
 
 
 try:
+    from data import osv
     from data.cna_analysis import CNAAnalyzer
     from data.cwe_analysis import CWE_NAMES
     from data.logging_config import get_logger
     from data.vendor_aliases import VENDOR_ALIASES
 except ImportError:  # pragma: no cover - depends on how the module is imported
+    import osv  # type: ignore[no-redef]
     from cna_analysis import CNAAnalyzer  # type: ignore[no-redef]
     from cwe_analysis import CWE_NAMES  # type: ignore[no-redef]
     from logging_config import get_logger  # type: ignore[no-redef]
@@ -423,13 +425,17 @@ class CalendarAnalyzer:
         except (FileNotFoundError, json.JSONDecodeError, OSError):
             pass
 
+        listed = [r for r in cve_records if r["cve"] and (r["cve_id"] in kev or (r["display_score"] or 0) >= 9.0)]
+        # When NVD's record names no package, OSV.dev often does, through the CVE's GitHub or Go advisory.
+        osv_fixes = osv.packages(
+            [r["cve_id"] for r in listed if not package_fix(r["cve"])], self.cache_dir / "osv.json", quiet=self.quiet
+        )
+
         days: dict[str, list[dict[str, Any]]] = defaultdict(list)
         # Spellings of each vendor, by lowercase name, counted to pick one per vendor below.
         spellings: dict[str, defaultdict[str, int]] = defaultdict(lambda: defaultdict(int))
-        for r in sorted((r for r in cve_records if r["cve"]), key=lambda r: r["published"]):
+        for r in sorted(listed, key=lambda r: r["published"]):
             cve_id, cve = r["cve_id"], r["cve"]
-            if cve_id not in kev and (r["display_score"] or 0) < 9.0:
-                continue
 
             row: dict[str, Any] = {"id": cve_id, "cvss": r["display_score"]}
 
@@ -524,6 +530,10 @@ class CalendarAnalyzer:
                 )
                 row["fix_url"], row["fix_kind"] = url, "patch" if patch else "advisory"
             row["pkg"] = package_fix(cve)
+            if not row["pkg"] and cve_id in osv_fixes:
+                row["pkg"] = osv_fixes[cve_id]["pkg"]
+                if "fix_url" not in row:
+                    row["fix_url"], row["fix_kind"] = osv_fixes[cve_id]["url"], "advisory"
             if row["pkg"]:
                 # The prompt quotes the description, so keep all of it.
                 row["description"] = description

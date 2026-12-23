@@ -31,6 +31,17 @@ def quiet_logging():
     restore_logging()
 
 
+@pytest.fixture(autouse=True)
+def no_osv(monkeypatch):
+    """Keep the critical-list build offline: OSV knows no CVE unless a test says otherwise."""
+    import osv
+
+    import data.osv
+
+    for module in (osv, data.osv):
+        monkeypatch.setattr(module, "_get", lambda vuln_id: None)
+
+
 @pytest.fixture
 def temp_dir() -> Generator[Path, None, None]:
     """Create a temporary directory for test outputs."""

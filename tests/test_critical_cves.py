@@ -6,6 +6,9 @@ from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import requests
+
+from data import osv
 from data.blog_posts import BLOG_POSTS
 from data.calendar_analysis import CalendarAnalyzer, normalize_vendor, package_fix, window_start, write_month_files
 from data.vendor_aliases import VENDOR_ALIASES
@@ -326,3 +329,83 @@ def test_month_files_list_old_kev_cves_in_the_month_cisa_added_them(tmp_path: Pa
 
     months = {p.stem: [r["id"] for r in json.loads(p.read_text())] for p in (tmp_path / "months").glob("*.json")}
     assert months == {"2026-03": ["CVE-2026-3", "CVE-2026-2"], "2026-04": ["CVE-2016-3081"]}
+
+
+def test_osv_package_merges_version_lines_and_skips_what_a_manifest_cannot_require() -> None:
+    def entry(eco: str, name: str, *fixed: str, kind: str = "SEMVER") -> dict:
+        events = [{"introduced": "0"}, *({"fixed": f} for f in fixed)]
+        return {"package": {"ecosystem": eco, "name": name}, "ranges": [{"type": kind, "events": events}]}
+
+    # GitHub lists Next.js once per version line; a Git commit and a second package don't count.
+    ghsa = {
+        "affected": [
+            entry("Bitnami", "next", "1.0.0"),
+            entry("npm", "next", "15.2.3"),
+            entry("npm", "@next/env", "9.9.9"),
+            entry("npm", "next", "12.3.5"),
+            entry("npm", "next", "6687ab55a362", kind="GIT"),
+        ]
+    }
+    assert osv.package(ghsa) == {"eco": "npm", "name": "next", "fixed": ["12.3.5", "15.2.3"]}
+    # A Go pseudo-version names a commit, so Grafana's entry has no fix and Drupal's wins, as Composer.
+    mixed = {
+        "affected": [
+            entry("Go", "github.com/grafana/grafana", "0.0.0-20250521183405-c7a690348df7"),
+            entry("Packagist", "drupal/core", "11.4.15", "10.6.24"),
+        ]
+    }
+    assert osv.package(mixed) == {"eco": "Composer", "name": "drupal/core", "fixed": ["10.6.24", "11.4.15"]}
+
+
+def test_osv_fills_the_package_when_nvd_names_none(tmp_path: Path, monkeypatch) -> None:
+    cache, out = tmp_path / "cache", tmp_path / "out"
+    cache.mkdir()
+    out.mkdir()
+    long = "A long description. " * 12
+    nvd = [nvd_entry("CVE-0000-0003", 9.8, descriptions=[{"lang": "en", "value": long}])]
+    (cache / "nvd.json").write_text(json.dumps(nvd))
+    (cache / "known_exploited_vulnerabilities.json").write_text(json.dumps({"vulnerabilities": []}))
+    (cache / "epss_scores-current.json").write_text("{}")
+    advisory = "https://github.com/advisories/GHSA-aaaa-bbbb-cccc"
+    records = {
+        # OSV's CVE record has only commits; its GitHub alias names the package. Distro aliases are skipped.
+        "CVE-0000-0003": {
+            "id": "CVE-0000-0003",
+            "aliases": ["SUSE-SU-2026:1", "GHSA-aaaa-bbbb-cccc"],
+            "affected": [{"ranges": [{"type": "GIT", "events": [{"fixed": "abc123"}]}]}],
+        },
+        "GHSA-aaaa-bbbb-cccc": {
+            "id": "GHSA-aaaa-bbbb-cccc",
+            "references": [{"type": "WEB", "url": "https://example.org"}, {"type": "ADVISORY", "url": advisory}],
+            "affected": [
+                {
+                    "package": {"ecosystem": "npm", "name": "left-pad"},
+                    "ranges": [{"type": "SEMVER", "events": [{"introduced": "0"}, {"fixed": "1.3.1"}]}],
+                }
+            ],
+        },
+    }
+
+    def build() -> dict:
+        CalendarAnalyzer(tmp_path, cache, out, quiet=True).generate_calendar_analysis()
+        return json.loads((out / "critical" / f"{DAY}.json").read_text())[0]
+
+    def unreachable(vuln_id: str) -> None:
+        raise requests.ConnectionError
+
+    # OSV down and nothing cached: the build still runs, and the next build asks again.
+    monkeypatch.setattr(osv, "_get", unreachable)
+    assert "pkg" not in build()
+    assert json.loads((cache / "osv.json").read_text()) == {}
+
+    calls: list[str] = []
+    monkeypatch.setattr(osv, "_get", lambda vuln_id: calls.append(vuln_id) or records.get(vuln_id))
+    row = build()
+    assert calls == ["CVE-0000-0003", "GHSA-aaaa-bbbb-cccc"]
+    assert row["pkg"] == {"eco": "npm", "name": "left-pad", "fixed": ["1.3.1"]}
+    assert row["fix_url"] == advisory
+    assert row["description"] == long.strip()
+
+    # The next build reads the cache instead of asking OSV.
+    monkeypatch.setattr(osv, "_get", unreachable)
+    assert build()["pkg"]["name"] == "left-pad"
