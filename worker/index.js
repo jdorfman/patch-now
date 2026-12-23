@@ -1,12 +1,14 @@
 // The patch-now Worker. Everything in web/ is served as static files before this code runs,
 // except the paths wrangler.jsonc lists in run_worker_first: the homepage, so it can answer
-// agents that ask for Markdown, the Markdown pages, and the JSON API under /api/v1, which are
-// rendered here on request and kept in Cloudflare's edge cache until the next deploy.
+// agents that ask for Markdown, the Markdown pages, the JSON API under /api/v1, and the MCP
+// server at /mcp. Pages and API answers are rendered here on request and kept in Cloudflare's
+// edge cache until the next deploy.
 
 import '../web/static/js/prompt.js';
 import { addMonths, loadBlogPosts, loadCve, loadMeta, loadMonth } from './data.js';
 import { allPage, cvePage, monthPage } from './markdown.js';
 import { apiCacheKey, handleApi } from './api.js';
+import { handleMcp } from './mcp.js';
 
 const ENOUGH = 3; // with fewer CVEs with a fix, the current month also shows the previous one, as on the homepage
 const CVE_ID = /^CVE-\d{4}-\d{4,}$/i;
@@ -61,10 +63,30 @@ async function render(path, env, origin) {
   return markdown('# Not found\n\nSee [llms.txt](/llms.txt) for every Markdown page.\n', 404);
 }
 
+// One cache entry per address and deploy: the hourly deploy brings new data and a new version ID.
+async function cached(origin, path, env, ctx, make) {
+  const v = `v=${env.CF_VERSION_METADATA?.id || 'dev'}`;
+  const key = new Request(`${origin}${path}${path.includes('?') ? '&' : '?'}${v}`);
+  let res = await caches.default.match(key);
+  if (!res) {
+    res = await make();
+    if (res.ok) ctx.waitUntil(caches.default.put(key, res.clone()));
+  }
+  return res;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     let path = url.pathname;
+    if (path === '/mcp') {
+      // The MCP tools read the JSON API in-process, through the same cache entries as /api/v1.
+      return handleMcp(request, async (apiPath) => {
+        const u = new URL(apiPath, url.origin);
+        const res = await cached(url.origin, apiCacheKey(u), env, ctx, () => handleApi(new Request(u), env, u));
+        return res.json();
+      });
+    }
     if (path === '/') {
       const wantsMarkdown = url.searchParams.get('format') === 'md' || (request.headers.get('Accept') || '').includes('text/markdown');
       if (!wantsMarkdown) {
@@ -81,14 +103,7 @@ export default {
     const api = path.startsWith('/api/');
     if (api) path = apiCacheKey(url);
 
-    // One cache entry per page and deploy: the hourly deploy brings new data and a new version ID.
-    const v = `v=${env.CF_VERSION_METADATA?.id || 'dev'}`;
-    const key = new Request(`${url.origin}${path}${path.includes('?') ? '&' : '?'}${v}`);
-    let res = await caches.default.match(key);
-    if (!res) {
-      res = api ? await handleApi(request, env, url) : await render(path, env, url.origin);
-      if (res.ok) ctx.waitUntil(caches.default.put(key, res.clone()));
-    }
+    let res = await cached(url.origin, path, env, ctx, () => (api ? handleApi(request, env, url) : render(path, env, url.origin)));
     if (url.pathname === '/') {
       res = new Response(res.body, res);
       res.headers.append('Vary', 'Accept');

@@ -89,7 +89,7 @@ function index(meta) {
 
 // The table's default order: KEV first (ransomware first, soonest due), then EPSS, then CVSS.
 const tier = (r) => (r.kev_added ? 0 : (r.epss ?? 0) >= 0.1 ? 1 : 2);
-const priority = (a, b) =>
+export const priority = (a, b) =>
   tier(a) - tier(b) ||
   !!b.ransomware - !!a.ransomware ||
   (a.kev_due || '9').localeCompare(b.kev_due || '9') ||

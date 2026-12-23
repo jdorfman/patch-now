@@ -28,6 +28,7 @@ Covers January 2026 to December 2026: 5,219 CVEs with a fix, 378 of them exploit
 ## Fix with Sourcegraph
 
 - [Agentic Batch Changes](https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&utm_medium=llms): paste a CVE's prompt to fix it in every repository at once
+- [MCP server](https://patch-now.justindorfman.com/mcp): Streamable HTTP, no sign-in. Tools `whats_new`, `list_cves`, and `get_fix_prompt`, whose prompt goes straight into the `start_batch_change` tool of [Sourcegraph's Agentic Batch Changes MCP server](https://sourcegraph.com/docs/agentic-batch-changes/mcp). Add it with `claude mcp add --transport http patch-now https://patch-now.justindorfman.com/mcp`
 
 ## Data
 
