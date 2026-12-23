@@ -34,6 +34,7 @@ from rich.progress import Progress, SpinnerColumn, TextColumn
 
 from data.async_downloader import AsyncCVEDownloader
 from data.blog_posts import BLOG_POSTS
+from data.feeds import write_feeds
 from data.logging_config import LogLevel, get_logger, setup_logging
 
 
@@ -1443,6 +1444,8 @@ class CVESiteBuilder:
 
             # Step 7: Generate HTML pages
             self.generate_html_pages()
+            # The feeds list the same rows as the table.
+            write_feeds(self.web_dir)
 
             # Step 8: Validate generated artifacts before publishing
             self.validate_build_outputs()
