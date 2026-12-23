@@ -711,7 +711,7 @@
     },
     "epss_summary": {
       "epss_gt_0_1": 954,
-      "epss_gt_0_5": 339,
+      "epss_gt_0_5": 340,
       "epss_gt_0_9": 89
     }
   },
@@ -891,11 +891,11 @@
     "vulnerability_status": [
       {
         "status": "Analyzed",
-        "count": 17616
+        "count": 17617
       },
       {
         "status": "Modified",
-        "count": 14570
+        "count": 14569
       },
       {
         "status": "Deferred",
@@ -914,7 +914,7 @@
       },
       {
         "tag": "Third Party Advisory",
-        "count": 34460
+        "count": 34462
       },
       {
         "tag": "Vendor Advisory",
@@ -987,7 +987,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-12-22T00:45:19.967128",
+    "processed_at": "2026-12-23T00:46:00.888985",
     "data_source": "data/cache/nvd.json"
   }
 }

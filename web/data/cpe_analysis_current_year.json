@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-22T00:49:08.535695",
+  "generated_at": "2026-12-23T00:49:32.079858",
   "year": 2026,
-  "total_unique_cpes": 19743,
-  "total_cpe_entries": 287700,
-  "total_cves_with_cpes": 48136,
+  "total_unique_cpes": 20058,
+  "total_cpe_entries": 290254,
+  "total_cves_with_cpes": 48368,
   "total_unique_vendors": 2903,
-  "total_unique_products": 8796,
+  "total_unique_products": 8799,
   "top_cpes": [
     {
       "cpe": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
@@ -16,126 +16,126 @@
     },
     {
       "cpe": "cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:*",
-      "count": 4798,
+      "count": 4815,
       "vendor": "google",
       "product": "chrome",
       "type": "Application"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_11_24h2:*:*:*:*:*:*:x64:*",
-      "count": 3635,
+      "count": 3735,
       "vendor": "microsoft",
       "product": "windows_11_24h2",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_11_25h2:*:*:*:*:*:*:x64:*",
-      "count": 3633,
+      "count": 3733,
       "vendor": "microsoft",
       "product": "windows_11_25h2",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_11_25h2:*:*:*:*:*:*:arm64:*",
-      "count": 3628,
+      "count": 3728,
       "vendor": "microsoft",
       "product": "windows_11_25h2",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_11_24h2:*:*:*:*:*:*:arm64:*",
-      "count": 3625,
+      "count": 3725,
       "vendor": "microsoft",
       "product": "windows_11_24h2",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_11_26h1:*:*:*:*:*:*:x64:*",
-      "count": 3621,
+      "count": 3722,
       "vendor": "microsoft",
       "product": "windows_11_26h1",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_11_26h1:*:*:*:*:*:*:arm64:*",
-      "count": 3616,
+      "count": 3717,
       "vendor": "microsoft",
       "product": "windows_11_26h1",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_10_1809:*:*:*:*:*:*:x64:*",
-      "count": 3322,
+      "count": 3406,
       "vendor": "microsoft",
       "product": "windows_10_1809",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_10_1809:*:*:*:*:*:*:x86:*",
-      "count": 3281,
+      "count": 3362,
       "vendor": "microsoft",
       "product": "windows_10_1809",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_10_22h2:*:*:*:*:*:*:x64:*",
-      "count": 3229,
+      "count": 3316,
       "vendor": "microsoft",
       "product": "windows_10_22h2",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_10_21h2:*:*:*:*:*:*:x64:*",
-      "count": 3228,
+      "count": 3315,
       "vendor": "microsoft",
       "product": "windows_10_21h2",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_10_22h2:*:*:*:*:*:*:arm64:*",
-      "count": 3212,
+      "count": 3299,
       "vendor": "microsoft",
       "product": "windows_10_22h2",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_10_21h2:*:*:*:*:*:*:arm64:*",
-      "count": 3211,
+      "count": 3298,
       "vendor": "microsoft",
       "product": "windows_10_21h2",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_10_21h2:*:*:*:*:*:*:x86:*",
-      "count": 3180,
+      "count": 3264,
       "vendor": "microsoft",
       "product": "windows_10_21h2",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_10_22h2:*:*:*:*:*:*:x86:*",
-      "count": 3180,
+      "count": 3264,
       "vendor": "microsoft",
       "product": "windows_10_22h2",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_10_1607:*:*:*:*:*:*:x64:*",
-      "count": 2799,
+      "count": 2874,
       "vendor": "microsoft",
       "product": "windows_10_1607",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_server_2025:*:*:*:*:*:*:x64:*",
-      "count": 2771,
+      "count": 2872,
       "vendor": "microsoft",
       "product": "windows_server_2025",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_10_1607:*:*:*:*:*:*:x86:*",
-      "count": 2770,
+      "count": 2842,
       "vendor": "microsoft",
       "product": "windows_10_1607",
       "type": "Operating System"
@@ -155,43 +155,43 @@
       "type": "Operating System"
     },
     {
-      "cpe": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
-      "count": 2136,
-      "vendor": "apple",
-      "product": "macos",
-      "type": "Operating System"
-    },
-    {
-      "cpe": "cpe:2.3:o:microsoft:windows_server_2019:*:*:*:*:*:*:*:*",
-      "count": 2118,
-      "vendor": "microsoft",
-      "product": "windows_server_2019",
-      "type": "Operating System"
-    },
-    {
       "cpe": "cpe:2.3:o:microsoft:windows_11_26h2:*:*:*:*:*:*:x64:*",
-      "count": 2105,
+      "count": 2205,
       "vendor": "microsoft",
       "product": "windows_11_26h2",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_11_26h2:*:*:*:*:*:*:arm64:*",
-      "count": 2102,
+      "count": 2202,
       "vendor": "microsoft",
       "product": "windows_11_26h2",
       "type": "Operating System"
     },
     {
       "cpe": "cpe:2.3:o:microsoft:windows_server_2022:*:*:*:*:*:*:x64:*",
-      "count": 2082,
+      "count": 2172,
       "vendor": "microsoft",
       "product": "windows_server_2022",
       "type": "Operating System"
     },
     {
+      "cpe": "cpe:2.3:o:microsoft:windows_server_2019:*:*:*:*:*:*:*:*",
+      "count": 2168,
+      "vendor": "microsoft",
+      "product": "windows_server_2019",
+      "type": "Operating System"
+    },
+    {
+      "cpe": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+      "count": 2148,
+      "vendor": "apple",
+      "product": "macos",
+      "type": "Operating System"
+    },
+    {
       "cpe": "cpe:2.3:o:microsoft:windows_server_2016:*:*:*:*:*:*:*:*",
-      "count": 1811,
+      "count": 1856,
       "vendor": "microsoft",
       "product": "windows_server_2016",
       "type": "Operating System"
@@ -221,7 +221,7 @@
   "top_vendors": [
     {
       "vendor": "microsoft",
-      "count": 94738
+      "count": 96783
     },
     {
       "vendor": "linux",
@@ -253,7 +253,7 @@
     },
     {
       "vendor": "google",
-      "count": 6609
+      "count": 6626
     },
     {
       "vendor": "paloaltonetworks",
@@ -261,7 +261,7 @@
     },
     {
       "vendor": "apple",
-      "count": 5225
+      "count": 5253
     },
     {
       "vendor": "mediatek",
@@ -287,11 +287,11 @@
     },
     {
       "product": "windows_10_22h2",
-      "count": 9732
+      "count": 9990
     },
     {
       "product": "windows_10_21h2",
-      "count": 9730
+      "count": 9988
     },
     {
       "product": "android",
@@ -299,23 +299,23 @@
     },
     {
       "product": "windows_11_25h2",
-      "count": 7397
+      "count": 7597
     },
     {
       "product": "windows_11_24h2",
-      "count": 7396
+      "count": 7596
     },
     {
       "product": "windows_11_26h1",
-      "count": 7273
+      "count": 7475
     },
     {
       "product": "windows_10_1809",
-      "count": 6613
+      "count": 6778
     },
     {
       "product": "windows_10_1607",
-      "count": 5577
+      "count": 5724
     },
     {
       "product": "windows_11_23h2",
@@ -331,27 +331,27 @@
     },
     {
       "product": "chrome",
-      "count": 4805
+      "count": 4822
+    },
+    {
+      "product": "windows_11_26h2",
+      "count": 4407
     },
     {
       "product": "coolify",
       "count": 4211
-    },
-    {
-      "product": "windows_11_26h2",
-      "count": 4207
     }
   ],
   "cpe_type_distribution": [
     {
       "type": "Operating System",
-      "count": 174569,
-      "percentage": 60.7
+      "count": 176581,
+      "percentage": 60.8
     },
     {
       "type": "Application",
-      "count": 113083,
-      "percentage": 39.3
+      "count": 113625,
+      "percentage": 39.1
     },
     {
       "type": "Hardware",
@@ -433,12 +433,12 @@
       "cpe_count": 310
     },
     {
-      "cve": "CVE-2025-47331",
-      "cpe_count": 299
+      "cve": "CVE-2026-138442",
+      "cpe_count": 308
     },
     {
-      "cve": "CVE-2026-25302",
-      "cpe_count": 292
+      "cve": "CVE-2025-47331",
+      "cpe_count": 299
     }
   ],
   "average_cpes_per_cve": 6.0
