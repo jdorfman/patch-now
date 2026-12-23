@@ -556,6 +556,15 @@
   const mac = /Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platform);
   if (!mac) all('.modk').forEach(m => { m.textContent = 'Ctrl+'; });
 
+  // A section link to the hash already in the address bar doesn't re-target, so replay the :target flash.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="#"]');
+    if (!a || a.hash !== location.hash || !/^#[\w-]+$/.test(a.hash)) return;
+    const panel = document.getElementById(a.hash.slice(1))?.nextElementSibling;
+    if (!panel) return;
+    panel.style.animation = 'none'; void panel.offsetWidth; panel.style.animation = '';
+  });
+
   async function page(fn) {
     try {
       const summary = await json('homepage_summary.json');
