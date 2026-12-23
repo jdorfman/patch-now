@@ -134,10 +134,11 @@ def main():
 
 ## Key Design Decisions
 
-### 1. Static Site Generation
-- No server-side processing required
-- Can be hosted on GitHub Pages
-- Fast page loads with pre-computed data
+### 1. Static Site Generation, plus a small Worker
+- The build pre-computes every page and JSON file into `web/`
+- The `patch-now` Cloudflare Worker (`wrangler.jsonc`) serves `web/` as static files
+- `worker/` runs only for the paths in `run_worker_first`: the Markdown views for agents, the `/api/v1` JSON API, and the `/mcp` MCP server, all read from the same JSON files
+- No database, and no server code for the HTML pages
 
 ### 2. Dual Data Sources
 - **NVD**: Official vulnerability details, CVSS scores
