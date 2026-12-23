@@ -1,11 +1,12 @@
 // The patch-now Worker. Everything in web/ is served as static files before this code runs,
 // except the paths wrangler.jsonc lists in run_worker_first: the homepage, so it can answer
-// agents that ask for Markdown, and the Markdown pages, which are rendered here on request
-// and kept in Cloudflare's edge cache until the next deploy.
+// agents that ask for Markdown, the Markdown pages, and the JSON API under /api/v1, which are
+// rendered here on request and kept in Cloudflare's edge cache until the next deploy.
 
 import '../web/static/js/prompt.js';
 import { addMonths, loadBlogPosts, loadCve, loadMeta, loadMonth } from './data.js';
 import { allPage, cvePage, monthPage } from './markdown.js';
+import { apiCacheKey, handleApi } from './api.js';
 
 const ENOUGH = 3; // with fewer CVEs with a fix, the current month also shows the previous one, as on the homepage
 const CVE_ID = /^CVE-\d{4}-\d{4,}$/i;
@@ -76,11 +77,16 @@ export default {
       path = markdownPath(url.searchParams);
     }
 
+    // The JSON API's answers depend on the query, so its cache key keeps the parameters it reads.
+    const api = path.startsWith('/api/');
+    if (api) path = apiCacheKey(url);
+
     // One cache entry per page and deploy: the hourly deploy brings new data and a new version ID.
-    const key = new Request(`${url.origin}${path}?v=${env.CF_VERSION_METADATA?.id || 'dev'}`);
+    const v = `v=${env.CF_VERSION_METADATA?.id || 'dev'}`;
+    const key = new Request(`${url.origin}${path}${path.includes('?') ? '&' : '?'}${v}`);
     let res = await caches.default.match(key);
     if (!res) {
-      res = await render(path, env, url.origin);
+      res = api ? await handleApi(request, env, url) : await render(path, env, url.origin);
       if (res.ok) ctx.waitUntil(caches.default.put(key, res.clone()));
     }
     if (url.pathname === '/') {

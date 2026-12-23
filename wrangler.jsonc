@@ -1,14 +1,14 @@
 {
   // Serves the built site in web/ as static assets. worker/index.js runs only for the paths in
-  // run_worker_first: the homepage, which answers agents asking for Markdown, and the Markdown
-  // pages it renders on request. Every other path is a static file with no Worker code.
+  // run_worker_first: the homepage, which answers agents asking for Markdown, the Markdown
+  // pages, and the JSON API, both rendered on request. Every other path is a static file with no Worker code.
   "name": "patch-now",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-19",
   "assets": {
     "directory": "./web",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/index.md", "/all.md", "/months/*", "/cve/*"]
+    "run_worker_first": ["/", "/index.md", "/all.md", "/months/*", "/cve/*", "/api/*"]
   },
   // Its ID changes with every deploy, so cached Markdown never outlives the data it came from.
   "version_metadata": { "binding": "CF_VERSION_METADATA" },

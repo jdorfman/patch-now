@@ -31,6 +31,9 @@ Covers January 2026 to December 2026: 5,219 CVEs with a fix, 378 of them exploit
 
 ## Data
 
+- [JSON API](https://patch-now.justindorfman.com/api/v1): `/api/v1/cves?month=YYYY-MM&vendor=&kev=1`, `/api/v1/cve/{id}` (with the prompt), `/api/v1/week`, and `/api/v1/kev`, with the same field names as the Markdown
+- [New KEV additions feed](https://patch-now.justindorfman.com/feeds/kev.xml): Atom, one entry per CVE CISA adds to KEV
+- [New critical CVEs feed](https://patch-now.justindorfman.com/feeds/cves.xml): Atom, one digest a day
 - [Month rows](https://patch-now.justindorfman.com/data/critical/months/2026-12.json): `/data/critical/months/YYYY-MM.json`, each month's rows as JSON, with the same field names as the Markdown
 
 ## Optional

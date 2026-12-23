@@ -21,6 +21,9 @@ Covers {{ first_month }} to {{ last_month }}: {{ "{:,}".format(total) }} CVEs wi
 
 ## Data
 
+- [JSON API]({{ site_url }}/api/v1): `/api/v1/cves?month=YYYY-MM&vendor=&kev=1`, `/api/v1/cve/{id}` (with the prompt), `/api/v1/week`, and `/api/v1/kev`, with the same field names as the Markdown
+- [New KEV additions feed]({{ site_url }}/feeds/kev.xml): Atom, one entry per CVE CISA adds to KEV
+- [New critical CVEs feed]({{ site_url }}/feeds/cves.xml): Atom, one digest a day
 - [Month rows]({{ site_url }}/data/critical/months/{{ months[0].id }}.json): `/data/critical/months/YYYY-MM.json`, each month's rows as JSON, with the same field names as the Markdown
 
 ## Optional
