@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T00:49:32.167225",
-  "total_cves_with_cwe": 302653,
+  "generated_at": "2026-12-23T02:49:44.136844",
+  "total_cves_with_cwe": 302660,
   "total_unique_cwes": 70,
   "top_cwes": [
     {
@@ -18,7 +18,7 @@
     {
       "id": "787",
       "name": "CWE-787: Out-of-bounds Write",
-      "count": 18682,
+      "count": 18684,
       "description": "Out-of-bounds Write"
     },
     {
@@ -30,7 +30,7 @@
     {
       "id": "862",
       "name": "CWE-862: Missing Authorization",
-      "count": 14406,
+      "count": 14407,
       "description": "Missing Authorization"
     },
     {
@@ -156,7 +156,7 @@
     {
       "id": "918",
       "name": "CWE-918: Server-Side Request Forgery (SSRF)",
-      "count": 2857,
+      "count": 2859,
       "description": "Server-Side Request Forgery (SSRF)"
     },
     {
@@ -180,7 +180,7 @@
     {
       "id": "770",
       "name": "CWE-770",
-      "count": 1897,
+      "count": 1899,
       "description": "CWE-770"
     },
     {
@@ -440,7 +440,7 @@
     {
       "id": "787",
       "name": "CWE-787: Out-of-bounds Write",
-      "count": 18682,
+      "count": 18684,
       "description": "Out-of-bounds Write"
     },
     {
@@ -452,7 +452,7 @@
     {
       "id": "862",
       "name": "CWE-862: Missing Authorization",
-      "count": 14406,
+      "count": 14407,
       "description": "Missing Authorization"
     },
     {

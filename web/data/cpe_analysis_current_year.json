@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-23T00:49:32.079858",
+  "generated_at": "2026-12-23T02:49:44.032831",
   "year": 2026,
-  "total_unique_cpes": 20058,
-  "total_cpe_entries": 290254,
-  "total_cves_with_cpes": 48368,
+  "total_unique_cpes": 20060,
+  "total_cpe_entries": 290340,
+  "total_cves_with_cpes": 48383,
   "total_unique_vendors": 2903,
-  "total_unique_products": 8799,
+  "total_unique_products": 8800,
   "top_cpes": [
     {
       "cpe": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
@@ -221,7 +221,7 @@
   "top_vendors": [
     {
       "vendor": "microsoft",
-      "count": 96783
+      "count": 96861
     },
     {
       "vendor": "linux",
@@ -350,8 +350,8 @@
     },
     {
       "type": "Application",
-      "count": 113625,
-      "percentage": 39.1
+      "count": 113711,
+      "percentage": 39.2
     },
     {
       "type": "Hardware",

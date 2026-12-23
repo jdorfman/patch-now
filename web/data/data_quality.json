@@ -8,7 +8,7 @@
     "normalized_matches": 6,
     "partial_matches": 4,
     "unmatched": 27,
-    "exact_match_cves": 429011,
+    "exact_match_cves": 429037,
     "case_mismatch_cves": 185,
     "org_name_match_cves": 879,
     "normalized_match_cves": 1764,
@@ -64,7 +64,7 @@
     },
     {
       "cna_name": "VulDB",
-      "cve_count": 19499,
+      "cve_count": 19505,
       "kev_count": 6,
       "epss_high_count": 35,
       "official_short_name": "VulDB",
@@ -86,7 +86,7 @@
     },
     {
       "cna_name": "VulnCheck",
-      "cve_count": 16350,
+      "cve_count": 16351,
       "kev_count": 20,
       "epss_high_count": 42,
       "official_short_name": "VulnCheck",
@@ -108,7 +108,7 @@
     },
     {
       "cna_name": "Wordfence",
-      "cve_count": 13045,
+      "cve_count": 13056,
       "kev_count": 1,
       "epss_high_count": 58,
       "official_short_name": "Wordfence",

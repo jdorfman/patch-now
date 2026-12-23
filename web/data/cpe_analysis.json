@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-23T00:49:11.688342",
-  "total_unique_cpes": 375523,
-  "total_cpe_entries": 2713851,
-  "total_cves_with_cpes": 331023,
+  "generated_at": "2026-12-23T02:49:18.651198",
+  "total_unique_cpes": 375525,
+  "total_cpe_entries": 2713937,
+  "total_cves_with_cpes": 331038,
   "total_unique_vendors": 36609,
-  "total_unique_products": 115072,
+  "total_unique_products": 115073,
   "top_cpes": [
     {
       "cpe": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
@@ -360,7 +360,7 @@
   "top_vendors": [
     {
       "vendor": "microsoft",
-      "count": 216723
+      "count": 216801
     },
     {
       "vendor": "qualcomm",
@@ -524,7 +524,7 @@
   "cpe_type_distribution": [
     {
       "type": "Application",
-      "count": 1387395,
+      "count": 1387481,
       "percentage": 51.1
     },
     {
