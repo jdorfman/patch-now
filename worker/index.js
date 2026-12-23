@@ -68,9 +68,19 @@ async function cached(origin, path, env, ctx, make) {
   const v = `v=${env.CF_VERSION_METADATA?.id || 'dev'}`;
   const key = new Request(`${origin}${path}${path.includes('?') ? '&' : '?'}${v}`);
   let res = await caches.default.match(key);
-  if (!res) {
+  if (res) {
+    // The zone's Browser Cache TTL rewrites Cache-Control on cache hits to 4 hours, longer than
+    // the hourly data, so put back the value the response was rendered with.
+    res = new Response(res.body, res);
+    res.headers.set('Cache-Control', res.headers.get('X-Cache-Control'));
+    res.headers.delete('X-Cache-Control');
+  } else {
     res = await make();
-    if (res.ok) ctx.waitUntil(caches.default.put(key, res.clone()));
+    if (res.ok) {
+      const stored = new Response(res.clone().body, res);
+      stored.headers.set('X-Cache-Control', res.headers.get('Cache-Control'));
+      ctx.waitUntil(caches.default.put(key, stored));
+    }
   }
   return res;
 }
