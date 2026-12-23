@@ -1,0 +1,38 @@
+# Patch Now!
+
+> Exploited and critical CVEs, ranked by risk. Every CVE published in the last 12 months with CVSS 9.0 or higher, plus every CVE that CISA added to its Known Exploited Vulnerabilities (KEV) list in that window, with exploited ones first. Rebuilt every hour from NVD, CISA KEV, and FIRST EPSS.
+
+Covers January 2026 to December 2026: 4,648 CVEs with a fix, 378 of them exploited, 208 fixable with an Agentic Batch Changes prompt. Descriptions are NVD's official text. Every page below is Markdown. The homepage also answers `Accept: text/markdown` and `?format=md`, and its permalinks work with either: `?month=YYYY-MM`, `?all=1`, and `?q=CVE-ID`.
+
+## Views
+
+- [Patch these now: December 2026](https://patch-now.justindorfman.com/index.md): the current month's CVEs with a fix, by priority
+- [Last 12 months](https://patch-now.justindorfman.com/all.md): links to each month below
+- [One CVE](https://patch-now.justindorfman.com/cve/CVE-2025-29927.md): `/cve/{id}.md`, with fix links and, when a dependency upgrade fixes it, the prompt
+
+## Months
+
+- [December 2026](https://patch-now.justindorfman.com/months/2026-12.md): 258 CVEs with a fix
+- [November 2026](https://patch-now.justindorfman.com/months/2026-11.md): 332 CVEs with a fix
+- [October 2026](https://patch-now.justindorfman.com/months/2026-10.md): 385 CVEs with a fix
+- [September 2026](https://patch-now.justindorfman.com/months/2026-09.md): 526 CVEs with a fix
+- [August 2026](https://patch-now.justindorfman.com/months/2026-08.md): 551 CVEs with a fix
+- [July 2026](https://patch-now.justindorfman.com/months/2026-07.md): 736 CVEs with a fix
+- [June 2026](https://patch-now.justindorfman.com/months/2026-06.md): 468 CVEs with a fix
+- [May 2026](https://patch-now.justindorfman.com/months/2026-05.md): 311 CVEs with a fix
+- [April 2026](https://patch-now.justindorfman.com/months/2026-04.md): 324 CVEs with a fix
+- [March 2026](https://patch-now.justindorfman.com/months/2026-03.md): 331 CVEs with a fix
+- [February 2026](https://patch-now.justindorfman.com/months/2026-02.md): 251 CVEs with a fix
+- [January 2026](https://patch-now.justindorfman.com/months/2026-01.md): 175 CVEs with a fix
+
+## Fix with Sourcegraph
+
+- [Agentic Batch Changes](https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&utm_medium=llms): paste a CVE's prompt to fix it in every repository at once
+
+## Data
+
+- [Month rows](https://patch-now.justindorfman.com/data/critical/months/2026-12.json): `/data/critical/months/YYYY-MM.json`, each month's rows as JSON, with the same field names as the Markdown
+
+## Optional
+
+- [About](https://patch-now.justindorfman.com/about): sources, freshness, who runs it, and the MITRE, NVD, KEV, and EPSS notices

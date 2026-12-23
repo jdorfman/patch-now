@@ -199,3 +199,6 @@ data/cache/nvd.jsonl
 
 # Claude Code local state
 .claude/
+
+# wrangler dev state
+.wrangler/

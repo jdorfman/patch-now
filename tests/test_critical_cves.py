@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from data.blog_posts import BLOG_POSTS
-from data.calendar_analysis import CalendarAnalyzer, normalize_vendor, package_fix, window_start
+from data.calendar_analysis import CalendarAnalyzer, normalize_vendor, package_fix, window_start, write_month_files
 from data.vendor_aliases import VENDOR_ALIASES
 
 
@@ -309,3 +309,20 @@ def test_prompt_rows_keep_the_full_description_and_find_an_untagged_advisory(tmp
     assert rows["CVE-0000-0001"]["fix_url"] == refs[1]["url"]
     assert len(rows["CVE-0000-0002"]["description"]) == 160
     assert "fix_url" not in rows["CVE-0000-0002"]
+
+
+def test_month_files_list_old_kev_cves_in_the_month_cisa_added_them(tmp_path: Path) -> None:
+    """The Markdown Worker reads one month file per page, so each must hold exactly that month's view."""
+    (tmp_path / "months").mkdir()
+    (tmp_path / "months" / "2025-12.json").write_text("[]")  # a month that has left the window
+    fixable = [
+        {"date": "2026-03-31", "id": "CVE-2026-3"},
+        # Published in March, added to KEV in April: still a March CVE, like the homepage shows it.
+        {"date": "2026-03-02", "id": "CVE-2026-2", "kev_added": "2026-04-01"},
+        # Published before the window, so it belongs to the month CISA added it.
+        {"date": "2016-04-26", "id": "CVE-2016-3081", "kev_added": "2026-04-15"},
+    ]
+    write_month_files(tmp_path, fixable, "2026-01-01")
+
+    months = {p.stem: [r["id"] for r in json.loads(p.read_text())] for p in (tmp_path / "months").glob("*.json")}
+    assert months == {"2026-03": ["CVE-2026-3", "CVE-2026-2"], "2026-04": ["CVE-2016-3081"]}

@@ -1,0 +1,28 @@
+# Patch Now!
+
+> Exploited and critical CVEs, ranked by risk. Every CVE published in the last 12 months with CVSS 9.0 or higher, plus every CVE that CISA added to its Known Exploited Vulnerabilities (KEV) list in that window, with exploited ones first. Rebuilt every hour from NVD, CISA KEV, and FIRST EPSS.
+
+Covers {{ first_month }} to {{ last_month }}: {{ "{:,}".format(total) }} CVEs with a fix, {{ "{:,}".format(exploited) }} of them exploited, {{ "{:,}".format(prompts) }} fixable with an Agentic Batch Changes prompt. Descriptions are NVD's official text. Every page below is Markdown. The homepage also answers `Accept: text/markdown` and `?format=md`, and its permalinks work with either: `?month=YYYY-MM`, `?all=1`, and `?q=CVE-ID`.
+
+## Views
+
+- [Patch these now: {{ last_month }}]({{ site_url }}/index.md): the current month's CVEs with a fix, by priority
+- [Last 12 months]({{ site_url }}/all.md): links to each month below
+- [One CVE]({{ site_url }}/cve/CVE-2025-29927.md): `/cve/{id}.md`, with fix links and, when a dependency upgrade fixes it, the prompt
+
+## Months
+{% for m in months %}
+- [{{ m.name }}]({{ site_url }}/months/{{ m.id }}.md): {{ "{:,}".format(m.count) }} CVEs with a fix
+{%- endfor %}
+
+## Fix with Sourcegraph
+
+- [Agentic Batch Changes](https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&utm_medium=llms): paste a CVE's prompt to fix it in every repository at once
+
+## Data
+
+- [Month rows]({{ site_url }}/data/critical/months/{{ months[0].id }}.json): `/data/critical/months/YYYY-MM.json`, each month's rows as JSON, with the same field names as the Markdown
+
+## Optional
+
+- [About]({{ site_url }}/about): sources, freshness, who runs it, and the MITRE, NVD, KEV, and EPSS notices

@@ -109,7 +109,7 @@ def test_full_build_keeps_the_hand_made_files_in_web(tmp_path: Path) -> None:
     builder._set_output_dirs(tmp_path)
     builder.ensure_static_assets()
 
-    generated = {t.name for t in TEMPLATES_DIR.glob("*.html")}
+    generated = {t.name for t in TEMPLATES_DIR.iterdir() if t.is_file()}
     hand_made = {p.name for p in WEB_DIR.iterdir() if p.is_file() and p.name not in generated}
     assert hand_made, "web/ should hold at least the favicon"
     assert hand_made <= {p.name for p in tmp_path.iterdir()}

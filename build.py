@@ -65,10 +65,10 @@ def _validated_log_level(value: str) -> LogLevel:
     return cast("LogLevel", level)
 
 
-def blog_links() -> dict[str, str]:
+def blog_links(medium: str = "table") -> dict[str, str]:
     """BLOG_POSTS with UTM tags on Sourcegraph links, like the site's other Sourcegraph links."""
     return {
-        cve: f"{url}{'&' if '?' in url else '?'}utm_source=patch-now&utm_medium=table"
+        cve: f"{url}{'&' if '?' in url else '?'}utm_source=patch-now&utm_medium={medium}"
         if url.startswith("https://sourcegraph.com/")
         else url
         for cve, url in BLOG_POSTS.items()
@@ -1271,7 +1271,7 @@ class CVESiteBuilder:
     def _static_asset_version(self) -> str:
         """Short hash of the CSS and JS, so the query string changes only when they do."""
         h = hashlib.sha256()
-        for rel in ("css/style.css", "js/app.js"):
+        for rel in ("css/style.css", "js/app.js", "js/prompt.js"):
             f = self.source_static_dir / rel
             if f.exists():
                 h.update(f.read_bytes())
@@ -1330,7 +1330,41 @@ class CVESiteBuilder:
             except (jinja2.TemplateError, OSError) as e:
                 self.print_always(f"  ❌ Error generating {page['output']}: {e}")
 
+        self.write_agent_files()
         self.print_always("✅ HTML pages generated successfully")
+
+    def write_agent_files(self) -> None:
+        """Write llms.txt and the blog links the Markdown Worker (worker/) adds to CVE pages.
+
+        The Worker renders the Markdown itself from critical/months/*.json and the day
+        files, so the build writes no Markdown and adds no file per CVE.
+        """
+        with open(self.data_dir / "blog_posts.json", "w", encoding="utf-8") as f:
+            json.dump(blog_links("markdown"), f, indent=1)
+
+        month_dir = self.data_dir / "critical" / "months"
+        rows = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(month_dir.glob("*.json"))}
+        if not rows:
+            self.print_always("  ⚠️  No month files, so no llms.txt")
+            return
+        since = json.loads((self.data_dir / "critical_cves_current_year.json").read_text())["since"]
+        first = date.fromisoformat(since)
+        window = [f"{first.year + (first.month - 1 + i) // 12}-{(first.month - 1 + i) % 12 + 1:02d}" for i in range(12)]
+
+        def name(month: str) -> str:
+            return date.fromisoformat(f"{month}-01").strftime("%B %Y")
+
+        everything = [r for month in window for r in rows.get(month, [])]
+        text = self.jinja_env.get_template("llms.txt").render(
+            site_url=SITE_URL,
+            first_month=name(window[0]),
+            last_month=name(window[-1]),
+            total=len(everything),
+            exploited=sum(1 for r in everything if r.get("kev_added")),
+            prompts=sum(1 for r in everything if r.get("pkg")),
+            months=[{"id": m, "name": name(m), "count": len(rows.get(m, []))} for m in reversed(window)],
+        )
+        (self.web_dir / "llms.txt").write_text(text + "\n", encoding="utf-8")
 
     def build_site(
         self,

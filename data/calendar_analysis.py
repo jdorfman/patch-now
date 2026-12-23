@@ -120,6 +120,27 @@ def window_start(today: date | None = None) -> str:
     return f"{months // 12:04d}-{months % 12 + 1:02d}-01"
 
 
+def write_month_files(day_dir: Path, fixable: list[dict[str, Any]], since: str) -> None:
+    """Write the rows each month view shows with "Has a fix" on to critical/months/YYYY-MM.json.
+
+    The Markdown Worker reads one month at a time, because parsing the whole of
+    fixable.json can take more CPU than a free-plan Worker gets per request.
+    CVEs published before the window are listed in the month CISA added them to KEV.
+    """
+    months: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in fixable:
+        old = row["date"] < since and row.get("kev_added")
+        months[row["kev_added"][:7] if old else row["date"][:7]].append(row)
+    month_dir = day_dir / "months"
+    month_dir.mkdir(exist_ok=True)
+    for stale in month_dir.glob("*.json"):
+        if stale.stem not in months:
+            stale.unlink()
+    for month, rows in months.items():
+        with open(month_dir / f"{month}.json", "w", encoding="utf-8") as f:
+            json.dump(rows, f, separators=(",", ":"), ensure_ascii=False)
+
+
 @dataclass
 class CalendarAnalyzer:
     """Analyzer for generating calendar-based CVE publication data"""
@@ -553,18 +574,15 @@ class CalendarAnalyzer:
             with open(day_dir / f"{day}.json", "w", encoding="utf-8") as f:
                 json.dump(rows, f, separators=(",", ":"), ensure_ascii=False)
         # The table opens on every CVE with a fix, from all days, newest first.
+        fixable = [
+            {"date": day, **row}
+            for day in sorted(days, reverse=True)
+            for row in days[day]
+            if row.get("fix_url") or row.get("pkg")
+        ]
         with open(day_dir / "fixable.json", "w", encoding="utf-8") as f:
-            json.dump(
-                [
-                    {"date": day, **row}
-                    for day in sorted(days, reverse=True)
-                    for row in days[day]
-                    if row.get("fix_url") or row.get("pkg")
-                ],
-                f,
-                separators=(",", ":"),
-                ensure_ascii=False,
-            )
+            json.dump(fixable, f, separators=(",", ":"), ensure_ascii=False)
+        write_month_files(day_dir, fixable, self.since)
         # CVEs published before the window but added to KEV in it, each tagged with its day.
         # Month views list them in the month CISA added them.
         with open(day_dir / "old_kev.json", "w", encoding="utf-8") as f:
