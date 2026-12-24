@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-23T02:53:55.564375",
+  "generated_at": "2026-12-24T00:51:27.115676",
   "statistics": {
-    "total_cves": 433231,
-    "total_days_with_data": 8169,
+    "total_cves": 433935,
+    "total_days_with_data": 8170,
     "date_range": {
       "start": "1988-10-01",
-      "end": "2026-12-23"
+      "end": "2026-12-24"
     },
     "daily_stats": {
-      "average_per_day": 53.03,
+      "average_per_day": 53.11,
       "max_per_day": 2435,
       "min_per_day": 1,
       "peak_day": {
@@ -18,12 +18,12 @@
     },
     "cvss_stats": {
       "average_score": 6.8,
-      "total_with_scores": 414912
+      "total_with_scores": 415547
     },
     "current_year": {
       "year": 2026,
-      "total_cves": 124355,
-      "days_with_data": 355
+      "total_cves": 125059,
+      "days_with_data": 356
     }
   },
   "daily_data": [
@@ -48737,9 +48737,9 @@
     },
     {
       "date": "2026-11-03",
-      "value": 721,
+      "value": 719,
       "avg_cvss": 6.7,
-      "cvss_count": 630
+      "cvss_count": 628
     },
     {
       "date": "2026-11-04",
@@ -48953,9 +48953,9 @@
     },
     {
       "date": "2026-12-09",
-      "value": 1398,
+      "value": 1397,
       "avg_cvss": 6.7,
-      "cvss_count": 1300
+      "cvss_count": 1299
     },
     {
       "date": "2026-12-10",
@@ -49021,7 +49021,7 @@
       "date": "2026-12-20",
       "value": 514,
       "avg_cvss": 6.5,
-      "cvss_count": 435
+      "cvss_count": 436
     },
     {
       "date": "2026-12-21",
@@ -49032,19 +49032,25 @@
     {
       "date": "2026-12-22",
       "value": 1361,
-      "avg_cvss": 6.5,
-      "cvss_count": 737
+      "avg_cvss": 6.6,
+      "cvss_count": 769
     },
     {
       "date": "2026-12-23",
-      "value": 39,
-      "avg_cvss": 6.6,
-      "cvss_count": 22
+      "value": 671,
+      "avg_cvss": 6.7,
+      "cvss_count": 552
+    },
+    {
+      "date": "2026-12-24",
+      "value": 75,
+      "avg_cvss": 6.3,
+      "cvss_count": 75
     }
   ],
   "metadata": {
-    "total_records": 433231,
-    "total_days": 8169,
+    "total_records": 433935,
+    "total_days": 8170,
     "data_source": "NVD JSONL",
     "analysis_type": "calendar_heatmap"
   }

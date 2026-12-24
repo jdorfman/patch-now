@@ -856,11 +856,11 @@
     "vulnerability_status": [
       {
         "status": "Modified",
-        "count": 24735
+        "count": 24734
       },
       {
         "status": "Analyzed",
-        "count": 335
+        "count": 336
       },
       {
         "status": "Undergoing Analysis",
@@ -944,7 +944,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-12-23T02:45:37.092449",
+    "processed_at": "2026-12-24T00:45:38.290825",
     "data_source": "data/cache/nvd.json"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T02:54:21.292372Z",
+  "generated_at": "2026-12-24T00:51:57.875123Z",
   "severity_bands": [
     "NONE",
     "LOW",
@@ -18,7 +18,7 @@
     {
       "severity": "NONE",
       "epss_bucket": "0-0.1",
-      "count": 96,
+      "count": 97,
       "kev_count": 0
     },
     {
@@ -48,7 +48,7 @@
     {
       "severity": "LOW",
       "epss_bucket": "0-0.1",
-      "count": 18962,
+      "count": 18990,
       "kev_count": 6
     },
     {
@@ -78,13 +78,13 @@
     {
       "severity": "MEDIUM",
       "epss_bucket": "0-0.1",
-      "count": 189258,
+      "count": 189635,
       "kev_count": 92
     },
     {
       "severity": "MEDIUM",
       "epss_bucket": "0.1-0.3",
-      "count": 2657,
+      "count": 2662,
       "kev_count": 50
     },
     {
@@ -108,8 +108,8 @@
     {
       "severity": "HIGH",
       "epss_bucket": "0-0.1",
-      "count": 154354,
-      "kev_count": 289
+      "count": 154652,
+      "kev_count": 291
     },
     {
       "severity": "HIGH",
@@ -138,25 +138,25 @@
     {
       "severity": "CRITICAL",
       "epss_bucket": "0-0.1",
-      "count": 45178,
-      "kev_count": 65
+      "count": 45246,
+      "kev_count": 66
     },
     {
       "severity": "CRITICAL",
       "epss_bucket": "0.1-0.3",
-      "count": 3829,
-      "kev_count": 59
+      "count": 3828,
+      "kev_count": 60
     },
     {
       "severity": "CRITICAL",
       "epss_bucket": "0.3-0.5",
-      "count": 1224,
+      "count": 1225,
       "kev_count": 37
     },
     {
       "severity": "CRITICAL",
       "epss_bucket": "0.5-0.7",
-      "count": 698,
+      "count": 699,
       "kev_count": 48
     },
     {
@@ -167,7 +167,7 @@
     }
   ],
   "totals": {
-    "cves_in_matrix": 425800,
-    "kev_in_matrix": 1863
+    "cves_in_matrix": 426578,
+    "kev_in_matrix": 1867
   }
 }

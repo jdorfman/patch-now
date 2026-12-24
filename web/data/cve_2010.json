@@ -568,11 +568,11 @@
         "count": 90
       },
       {
-        "name": "Suse",
+        "name": "Opensuse",
         "count": 72
       },
       {
-        "name": "Opensuse",
+        "name": "Suse",
         "count": 72
       },
       {
@@ -757,7 +757,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-12-23T02:45:33.719941",
+    "processed_at": "2026-12-24T00:45:34.155410",
     "data_source": "data/cache/nvd.json"
   }
 }

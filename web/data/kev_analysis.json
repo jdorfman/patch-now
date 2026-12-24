@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-23T02:54:48.429865Z",
-  "catalog_version": "2026.12.22",
-  "total_kev_cves": 1863,
+  "generated_at": "2026-12-24T00:52:27.318034Z",
+  "catalog_version": "2026.12.23",
+  "total_kev_cves": 1867,
   "statistics": {
-    "added_last_30_days": 73,
-    "added_last_90_days": 142,
+    "added_last_30_days": 75,
+    "added_last_90_days": 144,
     "ransomware_associated": 366
   },
   "by_year_added": {
@@ -13,7 +13,7 @@
     "2023": 187,
     "2024": 186,
     "2025": 245,
-    "2026": 379
+    "2026": 383
   },
   "by_year_cve": {
     "2002": 1,
@@ -39,7 +39,7 @@
     "2023": 169,
     "2024": 170,
     "2025": 197,
-    "2026": 272
+    "2026": 276
   },
   "by_year_published": {
     "2002": 1,
@@ -65,7 +65,7 @@
     "2023": 169,
     "2024": 165,
     "2025": 206,
-    "2026": 282
+    "2026": 286
   },
   "timeline": {
     "2021-11": 291,
@@ -129,7 +129,7 @@
     "2026-09": 43,
     "2026-10": 36,
     "2026-11": 44,
-    "2026-12": 53
+    "2026-12": 57
   },
   "top_vendors": [
     [
@@ -298,7 +298,7 @@
   "top_cwes": [
     [
       "CWE-78",
-      122
+      123
     ],
     [
       "CWE-20",
@@ -334,11 +334,15 @@
     ],
     [
       "CWE-306",
-      45
+      46
     ],
     [
       "CWE-843",
       38
+    ],
+    [
+      "CWE-89",
+      37
     ],
     [
       "CWE-79",
@@ -347,10 +351,6 @@
     [
       "CWE-284",
       37
-    ],
-    [
-      "CWE-89",
-      36
     ],
     [
       "CWE-122",
@@ -378,6 +378,38 @@
     ]
   ],
   "recent_additions": [
+    {
+      "cve_id": "CVE-2026-156442",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "date_added": "2026-12-23",
+      "due_date": "2026-12-26",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-156441",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "date_added": "2026-12-23",
+      "due_date": "2026-12-26",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-125615",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "date_added": "2026-12-23",
+      "due_date": "2026-12-26",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-144980",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "date_added": "2026-12-23",
+      "due_date": "2026-12-26",
+      "ransomware": "Unknown"
+    },
     {
       "cve_id": "CVE-2026-138442",
       "vendor": "ServiceNow",
@@ -502,38 +534,6 @@
       "cve_id": "CVE-2022-32793",
       "vendor": "Apple",
       "product": "Multiple Products",
-      "date_added": "2026-12-16",
-      "due_date": "2026-12-19",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2022-26771",
-      "vendor": "Apple",
-      "product": "Multiple Products",
-      "date_added": "2026-12-16",
-      "due_date": "2026-12-19",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2024-3157",
-      "vendor": "Google",
-      "product": "Chromium",
-      "date_added": "2026-12-16",
-      "due_date": "2026-12-30",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-120017",
-      "vendor": "SAP",
-      "product": "NetWeaver AS ABAP and ABAP Platform",
-      "date_added": "2026-12-16",
-      "due_date": "2026-12-19",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2025-29927",
-      "vendor": "Vercel",
-      "product": "Next.js",
       "date_added": "2026-12-16",
       "due_date": "2026-12-19",
       "ransomware": "Unknown"
