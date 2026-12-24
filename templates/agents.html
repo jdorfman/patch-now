@@ -20,6 +20,8 @@
 .ag-endpoint .lbl,.ag-cmd .lbl{display:block;font:500 11px var(--num);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
 .ag-endpoint code{font:600 14px var(--num);color:var(--fg);word-break:break-all}
 .ag-endpoint>div{flex:1;min-width:0}
+.ag-src{margin-top:8px;font-size:13px;color:var(--dim)}
+.ag-src a{color:var(--accent)}
 .cp{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:7px;cursor:pointer;
   background:var(--panel);border:1px solid var(--line-2);color:var(--dim)}
 .cp:hover{color:var(--fg);border-color:var(--faint)}
@@ -93,6 +95,8 @@ critical CVEs, refreshed every hour, and Sourcegraph Agentic Batch Changes rolls
       <div><span class="lbl">MCP endpoint</span><code id="endpoint"></code></div>
       <button class="cp" type="button" data-copy="endpoint" aria-label="Copy the MCP endpoint"></button>
     </div>
+    <p class="ag-src">The MCP server is open source: read the code in
+      <a href="https://github.com/jdorfman/patch-now/blob/main/worker/mcp.js" rel="noopener"><code>worker/mcp.js</code></a> on GitHub.</p>
 
     <div class="ag-os"><div class="seg" role="group" aria-label="Operating system">
       <button type="button" data-os="mac">macOS</button>
