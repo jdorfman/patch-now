@@ -2,7 +2,7 @@
 
 > Exploited and critical CVEs, ranked by risk. Every CVE published in the last 12 months with CVSS 9.0 or higher, plus every CVE that CISA added to its Known Exploited Vulnerabilities (KEV) list in that window, with exploited ones first. Rebuilt every hour from NVD, CISA KEV, and FIRST EPSS.
 
-Covers January 2026 to December 2026: 5,232 CVEs with a fix, 382 of them exploited, 1,349 fixable with an Agentic Batch Changes prompt. Descriptions are NVD's official text. Every page below is Markdown. The homepage also answers `Accept: text/markdown` and `?format=md`, and its permalinks work with either: `?month=YYYY-MM`, `?all=1`, and `?q=CVE-ID`.
+Covers January 2026 to December 2026: 5,251 CVEs with a fix, 382 of them exploited, 1,351 fixable with an Agentic Batch Changes prompt. Descriptions are NVD's official text. Every page below is Markdown. The homepage also answers `Accept: text/markdown` and `?format=md`, and its permalinks work with either: `?month=YYYY-MM`, `?all=1`, and `?q=CVE-ID`.
 
 ## Views
 
@@ -12,7 +12,7 @@ Covers January 2026 to December 2026: 5,232 CVEs with a fix, 382 of them exploit
 
 ## Months
 
-- [December 2026](https://patch-now.justindorfman.com/months/2026-12.md): 304 CVEs with a fix
+- [December 2026](https://patch-now.justindorfman.com/months/2026-12.md): 323 CVEs with a fix
 - [November 2026](https://patch-now.justindorfman.com/months/2026-11.md): 373 CVEs with a fix
 - [October 2026](https://patch-now.justindorfman.com/months/2026-10.md): 438 CVEs with a fix
 - [September 2026](https://patch-now.justindorfman.com/months/2026-09.md): 628 CVEs with a fix

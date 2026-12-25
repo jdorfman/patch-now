@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-24T00:52:27.318034Z",
+  "generated_at": "2026-12-25T00:53:09.300568Z",
   "catalog_version": "2026.12.23",
   "total_kev_cves": 1867,
   "statistics": {
-    "added_last_30_days": 75,
-    "added_last_90_days": 144,
+    "added_last_30_days": 72,
+    "added_last_90_days": 141,
     "ransomware_associated": 366
   },
   "by_year_added": {

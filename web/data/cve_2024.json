@@ -1,13 +1,13 @@
 {
   "year": 2024,
-  "total_cves": 39953,
+  "total_cves": 39952,
   "date_data": {
     "monthly_distribution": {
       "1": 2594,
       "2": 2778,
       "3": 3309,
       "4": 3621,
-      "5": 4999,
+      "5": 4998,
       "6": 3078,
       "7": 3113,
       "8": 2896,
@@ -150,7 +150,7 @@
         "2024-04-29": 138,
         "2024-04-30": 86,
         "2024-05-01": 253,
-        "2024-05-02": 235,
+        "2024-05-02": 234,
         "2024-05-03": 845,
         "2024-05-04": 14,
         "2024-05-05": 34,
@@ -531,12 +531,12 @@
       }
     },
     "v3.1": {
-      "total": 39059,
+      "total": 39058,
       "severity_distribution": {
         "MEDIUM": 19776,
         "LOW": 1579,
         "CRITICAL": 3747,
-        "HIGH": 13950,
+        "HIGH": 13949,
         "NONE": 7
       },
       "score_distribution": {
@@ -552,7 +552,7 @@
         "8.8": 2637,
         "2.4": 135,
         "6.5": 2699,
-        "8.4": 281,
+        "8.4": 280,
         "7.2": 683,
         "2.6": 25,
         "5.5": 3280,
@@ -867,7 +867,7 @@
       },
       {
         "cwe": "CWE-284",
-        "count": 784
+        "count": 783
       },
       {
         "cwe": "CWE-20",
@@ -891,15 +891,15 @@
     "vulnerability_status": [
       {
         "status": "Analyzed",
-        "count": 17617
+        "count": 17616
       },
       {
         "status": "Modified",
-        "count": 14569
+        "count": 14570
       },
       {
         "status": "Deferred",
-        "count": 7757
+        "count": 7756
       },
       {
         "status": "Undergoing Analysis",
@@ -987,7 +987,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-12-24T00:45:39.951920",
+    "processed_at": "2026-12-25T00:46:20.582135",
     "data_source": "data/cache/nvd.json"
   }
 }
