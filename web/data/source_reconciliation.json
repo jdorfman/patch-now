@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T00:53:09.990807Z",
+  "generated_at": "2026-12-26T00:53:28.116091Z",
   "sources": {
     "nvd": {
       "label": "NVD mirror",
@@ -18,9 +18,9 @@
     "max_pct": 0.5
   },
   "totals": {
-    "nvd": 433535,
-    "v5": 434214,
-    "delta": 679
+    "nvd": 433751,
+    "v5": 434429,
+    "delta": 678
   },
   "years": [
     {
@@ -268,10 +268,10 @@
     },
     {
       "year": 2026,
-      "nvd": 125339,
-      "v5": 125339,
-      "delta": 0,
-      "pct": 0.0,
+      "nvd": 125555,
+      "v5": 125554,
+      "delta": -1,
+      "pct": -0.001,
       "modern": true,
       "within_threshold": true
     }

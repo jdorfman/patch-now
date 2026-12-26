@@ -14,7 +14,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-125615"/>
     <category term="Six Apart"/>
     <link rel="related" title="Fix" href="https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html"/>
-    <content type="html">&lt;p&gt;CVSS 9.3, EPSS 74.6% (higher than 99.5% of CVEs), OS Command Injection.&lt;/p&gt;&lt;p&gt;Movable Type and PowerCMS contain an OS command injection vulnerability. If a remote unauthenticated attacker sends a specially crafted request to mt-wizard.cg…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-125615"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.3, EPSS 82.5% (higher than 99.7% of CVEs), OS Command Injection.&lt;/p&gt;&lt;p&gt;Movable Type and PowerCMS contain an OS command injection vulnerability. If a remote unauthenticated attacker sends a specially crafted request to mt-wizard.cg…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-125615"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-23:kev/CVE-2026-156441</id>
@@ -23,7 +23,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-156441"/>
     <category term="Quantum"/>
     <link rel="related" title="Fix" href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv"/>
-    <content type="html">&lt;p&gt;CVSS 9.1, EPSS 1.4% (higher than 74.2% of CVEs), Missing Authentication.&lt;/p&gt;&lt;p&gt;Quantum CatDV Server before 10.8.1 does not properly restrict creation of user accounts. A remote attacker can create an account (e.g., an administrator user a…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-156441"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.1, EPSS 1.6% (higher than 77.6% of CVEs), Missing Authentication.&lt;/p&gt;&lt;p&gt;Quantum CatDV Server before 10.8.1 does not properly restrict creation of user accounts. A remote attacker can create an account (e.g., an administrator user a…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-156441"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-23:kev/CVE-2026-144980</id>
@@ -32,7 +32,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-144980"/>
     <category term="Six Apart"/>
     <link rel="related" title="Fix" href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"/>
-    <content type="html">&lt;p&gt;CVSS 8.7, EPSS 1.2% (higher than 69.3% of CVEs), CWE-203.&lt;/p&gt;&lt;p&gt;Movable Type contains an observable discrepancy vulnerability, which may allow a remote unauthenticated attacker to obtain sensitive information.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-144980"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 8.7, EPSS 1.3% (higher than 72.1% of CVEs), CWE-203.&lt;/p&gt;&lt;p&gt;Movable Type contains an observable discrepancy vulnerability, which may allow a remote unauthenticated attacker to obtain sensitive information.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-144980"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-23:kev/CVE-2026-156442</id>
@@ -41,7 +41,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-156442"/>
     <category term="Quantum"/>
     <link rel="related" title="Fix" href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv"/>
-    <content type="html">&lt;p&gt;CVSS 7.7, EPSS 0.9% (higher than 60.7% of CVEs), SQL Injection.&lt;/p&gt;&lt;p&gt;Quantum CatDV Server before 10.8.1 allows authenticated users to degrade confidentiality and integrity via the network, as exploited in the wild in December 20…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-156442"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 7.7, EPSS 1.1% (higher than 68.5% of CVEs), SQL Injection.&lt;/p&gt;&lt;p&gt;Quantum CatDV Server before 10.8.1 allows authenticated users to degrade confidentiality and integrity via the network, as exploited in the wild in December 20…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-156442"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-22:kev/CVE-2026-138442</id>
@@ -50,7 +50,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-138442"/>
     <category term="ServiceNow"/>
     <link rel="related" title="Fix" href="https://support.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB3241765"/>
-    <content type="html">&lt;p&gt;CVSS 9.3, EPSS 2.8% (higher than 87.5% of CVEs), CWE-470.&lt;/p&gt;&lt;p&gt;ServiceNow has remediated a sandbox escape security issue that was identified in the ServiceNow AI Platform. This issue could enable an unauthenticated user to…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.servicenow.com/kb?id=kb_article_view&amp;amp;sysparm_article=KB3241765"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-138442"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.3, EPSS 3.1% (higher than 88.6% of CVEs), CWE-470.&lt;/p&gt;&lt;p&gt;ServiceNow has remediated a sandbox escape security issue that was identified in the ServiceNow AI Platform. This issue could enable an unauthenticated user to…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.servicenow.com/kb?id=kb_article_view&amp;amp;sysparm_article=KB3241765"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-138442"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-22:kev/CVE-2026-145459</id>
@@ -59,7 +59,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-145459"/>
     <category term="Apple"/>
     <link rel="related" title="Fix" href="https://support.apple.com/en-us/150281"/>
-    <content type="html">&lt;p&gt;CVSS 7.0, EPSS 0.6% (higher than 49.0% of CVEs), SQL Injection.&lt;/p&gt;&lt;p&gt;The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Process…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.apple.com/en-us/150281"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-145459"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 7.0, EPSS 1.8% (higher than 80.2% of CVEs), SQL Injection.&lt;/p&gt;&lt;p&gt;The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Process…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.apple.com/en-us/150281"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-145459"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-18:kev/CVE-2026-146888</id>
@@ -131,7 +131,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-155117"/>
     <category term="Mitel"/>
     <link rel="related" title="Fix" href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"/>
-    <content type="html">&lt;p&gt;CVSS 7.8, EPSS 0.6% (higher than 48.8% of CVEs), CWE-426.&lt;/p&gt;&lt;p&gt;A vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with local ac…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-155117"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 7.8, EPSS 0.6% (higher than 48.7% of CVEs), CWE-426.&lt;/p&gt;&lt;p&gt;A vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with local ac…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-155117"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-18:kev/CVE-2026-152079</id>
@@ -149,7 +149,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-152070"/>
     <category term="Acronis"/>
     <link rel="related" title="Fix" href="https://security-advisory.acronis.com/advisories/SEC-12765"/>
-    <content type="html">&lt;p&gt;CVSS 8.8, EPSS 1.0% (higher than 64.8% of CVEs), Incorrect Authorization.&lt;/p&gt;&lt;p&gt;Local privilege escalation due to improper authorization in system log collection. The following products are affected: Acronis Backup plugin for cPanel &amp;amp; WHM…&lt;/p&gt;&lt;p&gt;&lt;a href="https://security-advisory.acronis.com/advisories/SEC-12765"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-152070"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 8.8, EPSS 1.0% (higher than 64.7% of CVEs), Incorrect Authorization.&lt;/p&gt;&lt;p&gt;Local privilege escalation due to improper authorization in system log collection. The following products are affected: Acronis Backup plugin for cPanel &amp;amp; WHM…&lt;/p&gt;&lt;p&gt;&lt;a href="https://security-advisory.acronis.com/advisories/SEC-12765"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-152070"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-17:kev/CVE-2026-154269</id>
@@ -161,6 +161,15 @@
     <content type="html">&lt;p&gt;CVSS 5.3, EPSS 11.3% (higher than 96.2% of CVEs), Incorrect Authorization.&lt;/p&gt;&lt;p&gt;Incorrect Authorization vulnerability in Drupal Drupal core allows Forceful Browsing. This issue affects Drupal core versions: from 0.0.0 to 10.6.24, from 11.0.0 to 11.4.15, from 11.5.0 to 11.5.1, from 12.0.0 to 12.0.1.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.drupal.org/sa-core-2026-020"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-154269"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Composer package &lt;code&gt;drupal/core&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-154269"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
   </entry>
   <entry>
+    <id>tag:patch-now.justindorfman.com,2026-12-17:kev/CVE-2026-151754</id>
+    <title>Barracuda Networks email security gateway 300 firmware: CVE-2026-151754 added to KEV, due Dec 20</title>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-151754"/>
+    <category term="Barracuda Networks"/>
+    <link rel="related" title="Fix" href="https://trust.barracuda.com/security/cve-2026-151754"/>
+    <content type="html">&lt;p&gt;CVSS 9.2, EPSS 7.3% (higher than 94.7% of CVEs), OS Command Injection.&lt;/p&gt;&lt;p&gt;Improper neutralization of special elements used in an OS command in a mail log-related web endpoint in Barracuda Email Security Gateway builds before 9.4.0.03…&lt;/p&gt;&lt;p&gt;&lt;a href="https://trust.barracuda.com/security/cve-2026-151754"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-151754"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-17:kev/CVE-2026-133146</id>
     <title>Ping Identity pingam: CVE-2026-133146 added to KEV, due Dec 20</title>
     <updated>2026-12-17T00:00:00Z</updated>
@@ -168,15 +177,6 @@
     <category term="Ping Identity"/>
     <link rel="related" title="Fix" href="https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"/>
     <content type="html">&lt;p&gt;CVSS 9.5, EPSS 2.9% (higher than 87.6% of CVEs), CWE-184.&lt;/p&gt;&lt;p&gt;An improper validation vulnerability exists within default, unhardened self-hosted platform deployments of PingAM (including deployments where PingIDM is confi…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-133146"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:patch-now.justindorfman.com,2026-12-17:kev/CVE-2026-151754</id>
-    <title>Barracuda Networks email security gateway 300 firmware: CVE-2026-151754 added to KEV, due Dec 20</title>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-151754"/>
-    <category term="Barracuda Networks"/>
-    <link rel="related" title="Fix" href="https://trust.barracuda.com/security/cve-2026-151754"/>
-    <content type="html">&lt;p&gt;CVSS 9.2, EPSS 2.8% (higher than 87.2% of CVEs), OS Command Injection.&lt;/p&gt;&lt;p&gt;Improper neutralization of special elements used in an OS command in a mail log-related web endpoint in Barracuda Email Security Gateway builds before 9.4.0.03…&lt;/p&gt;&lt;p&gt;&lt;a href="https://trust.barracuda.com/security/cve-2026-151754"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-151754"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2022-0342</id>
@@ -239,7 +239,16 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2025-4388"/>
     <category term="Liferay"/>
     <link rel="related" title="Fix" href="https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4388"/>
-    <content type="html">&lt;p&gt;CVSS 6.9, EPSS 17.1% (higher than 97.2% of CVEs), Cross-site Scripting (XSS).&lt;/p&gt;&lt;p&gt;A reflected cross-site scripting (XSS) vulnerability in the Liferay Portal 7.4.0 through 7.4.3.131, and Liferay DXP 2024.Q4.0 through 2024.Q4.5, 2024.Q3.1 through 2024.Q3.13, 2024.Q2.0 through 2024.Q2.13, 2024.Q1.1 through 2024.Q1.12, 7.4 GA through update 92 allows an remote non-authenticated attacker to inject JavaScript into the modules/apps/marketplace/marketplace-app-manager-web.&lt;/p&gt;&lt;p&gt;&lt;a href="https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4388"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-4388"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Maven package &lt;code&gt;com.liferay:com.liferay.marketplace.app.manager.web&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-4388"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 6.9, EPSS 17.1% (higher than 97.3% of CVEs), Cross-site Scripting (XSS).&lt;/p&gt;&lt;p&gt;A reflected cross-site scripting (XSS) vulnerability in the Liferay Portal 7.4.0 through 7.4.3.131, and Liferay DXP 2024.Q4.0 through 2024.Q4.5, 2024.Q3.1 through 2024.Q3.13, 2024.Q2.0 through 2024.Q2.13, 2024.Q1.1 through 2024.Q1.12, 7.4 GA through update 92 allows an remote non-authenticated attacker to inject JavaScript into the modules/apps/marketplace/marketplace-app-manager-web.&lt;/p&gt;&lt;p&gt;&lt;a href="https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4388"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-4388"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Maven package &lt;code&gt;com.liferay:com.liferay.marketplace.app.manager.web&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-4388"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2026-131524</id>
+    <title>Cisco adaptive security appliance software: CVE-2026-131524 added to KEV, due Dec 19</title>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-131524"/>
+    <category term="Cisco"/>
+    <link rel="related" title="Fix" href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"/>
+    <content type="html">&lt;p&gt;CVSS 10.0, EPSS 15.5% (higher than 97.0% of CVEs), Heap Buffer Overflow.&lt;/p&gt;&lt;p&gt;A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Softwa…&lt;/p&gt;&lt;p&gt;&lt;a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-131524"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2026-86934</id>
@@ -249,15 +258,6 @@
     <category term="Claris"/>
     <link rel="related" title="Fix" href="https://support.claris.com/s/answerview?anum=000049217&amp;language=en_US"/>
     <content type="html">&lt;p&gt;CVSS 9.1, EPSS 10.5% (higher than 96.0% of CVEs), Authorization Bypass via User-Controlled Key.&lt;/p&gt;&lt;p&gt;An authorization bypass vulnerability in the FileMaker Server Web Publishing Engine allowed requests containing an extended privilege header to bypass the disa…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.claris.com/s/answerview?anum=000049217&amp;amp;language=en_US"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-86934"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2026-131524</id>
-    <title>Cisco adaptive security appliance software: CVE-2026-131524 added to KEV, due Dec 19</title>
-    <updated>2026-12-16T00:00:00Z</updated>
-    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-131524"/>
-    <category term="Cisco"/>
-    <link rel="related" title="Fix" href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"/>
-    <content type="html">&lt;p&gt;CVSS 10.0, EPSS 9.8% (higher than 95.8% of CVEs), Heap Buffer Overflow.&lt;/p&gt;&lt;p&gt;A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Softwa…&lt;/p&gt;&lt;p&gt;&lt;a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-131524"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2024-38474</id>
@@ -275,7 +275,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2025-4576"/>
     <category term="Liferay"/>
     <link rel="related" title="Fix" href="https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4576"/>
-    <content type="html">&lt;p&gt;CVSS 6.9, EPSS 3.5% (higher than 89.8% of CVEs), Cross-site Scripting (XSS).&lt;/p&gt;&lt;p&gt;A reflected cross-site scripting (XSS) vulnerability in the Liferay Portal 7.4.0 through 7.4.3.133, and Liferay DXP 2025.Q1.0 through 2025.Q1.4 ,2024.Q4.0 through 2024.Q4.7, 2024.Q3.1 through 2024.Q3.13, 2024.Q2.0 through 2024.Q2.13, 2024.Q1.1 through 2024.Q1.15, 7.4 GA through update 92 allows an remote non-authenticated attacker to inject JavaScript into the modules/apps/blogs/blogs-web/src/main/resources/META-INF/resources/blogs/entry_cover_image_caption.jsp&lt;/p&gt;&lt;p&gt;&lt;a href="https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4576"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-4576"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Maven package &lt;code&gt;com.liferay:com.liferay.blogs.web&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-4576"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 6.9, EPSS 3.5% (higher than 89.9% of CVEs), Cross-site Scripting (XSS).&lt;/p&gt;&lt;p&gt;A reflected cross-site scripting (XSS) vulnerability in the Liferay Portal 7.4.0 through 7.4.3.133, and Liferay DXP 2025.Q1.0 through 2025.Q1.4 ,2024.Q4.0 through 2024.Q4.7, 2024.Q3.1 through 2024.Q3.13, 2024.Q2.0 through 2024.Q2.13, 2024.Q1.1 through 2024.Q1.15, 7.4 GA through update 92 allows an remote non-authenticated attacker to inject JavaScript into the modules/apps/blogs/blogs-web/src/main/resources/META-INF/resources/blogs/entry_cover_image_caption.jsp&lt;/p&gt;&lt;p&gt;&lt;a href="https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4576"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-4576"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Maven package &lt;code&gt;com.liferay:com.liferay.blogs.web&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-4576"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2022-26771</id>
@@ -320,7 +320,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-58072"/>
     <category term="Veeam"/>
     <link rel="related" title="Fix" href="https://www.veeam.com/kb4893"/>
-    <content type="html">&lt;p&gt;CVSS 9.0, EPSS 1.4% (higher than 74.8% of CVEs), Path Traversal.&lt;/p&gt;&lt;p&gt;A vulnerability in Veeam Service Provider Console allowing arbitrary file write on the management server, which can lead to remotecode execution.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.veeam.com/kb4893"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-58072"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.0, EPSS 1.4% (higher than 74.9% of CVEs), Path Traversal.&lt;/p&gt;&lt;p&gt;A vulnerability in Veeam Service Provider Console allowing arbitrary file write on the management server, which can lead to remotecode execution.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.veeam.com/kb4893"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-58072"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2026-120017</id>
@@ -329,7 +329,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-120017"/>
     <category term="SAP"/>
     <link rel="related" title="Fix" href="https://me.sap.com/notes/3849308"/>
-    <content type="html">&lt;p&gt;CVSS 10.0, EPSS 1.3% (higher than 72.2% of CVEs), Improper Signature Verification.&lt;/p&gt;&lt;p&gt;SAP NetWeaver AS ABAP and ABAP Platform does not perform sufficient verification of incoming authentication assertions under certain configurations. An unauthe…&lt;/p&gt;&lt;p&gt;&lt;a href="https://me.sap.com/notes/3849308"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-120017"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 10.0, EPSS 1.3% (higher than 71.9% of CVEs), Improper Signature Verification.&lt;/p&gt;&lt;p&gt;SAP NetWeaver AS ABAP and ABAP Platform does not perform sufficient verification of incoming authentication assertions under certain configurations. An unauthe…&lt;/p&gt;&lt;p&gt;&lt;a href="https://me.sap.com/notes/3849308"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-120017"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2026-41225</id>
@@ -365,7 +365,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2024-25608"/>
     <category term="Liferay"/>
     <link rel="related" title="Fix" href="https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608"/>
-    <content type="html">&lt;p&gt;CVSS 6.1, EPSS 2.1% (higher than 82.4% of CVEs), CWE-601.&lt;/p&gt;&lt;p&gt;HtmlUtil.escapeRedirect in Liferay Portal 7.2.0 through 7.4.3.18, and older unsupported versions, and Liferay DXP 7.4 before update 19, 7.3 before update 4, 7.2 before fix pack 19, and older unsupported versions can be circumvented by using the 'REPLACEMENT CHARACTER' (U+FFFD), which allows remote attackers to redirect users to arbitrary external URLs via the (1) 'redirect` parameter (2) `FORWARD_URL` parameter, (3) `noSuchEntryRedirect` parameter, and (4) others parameters that rely on HtmlUtil.escapeRedirect.&lt;/p&gt;&lt;p&gt;&lt;a href="https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2024-25608"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Maven package &lt;code&gt;com.liferay.portal:release.portal.bom&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2024-25608"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 6.1, EPSS 2.1% (higher than 82.5% of CVEs), CWE-601.&lt;/p&gt;&lt;p&gt;HtmlUtil.escapeRedirect in Liferay Portal 7.2.0 through 7.4.3.18, and older unsupported versions, and Liferay DXP 7.4 before update 19, 7.3 before update 4, 7.2 before fix pack 19, and older unsupported versions can be circumvented by using the 'REPLACEMENT CHARACTER' (U+FFFD), which allows remote attackers to redirect users to arbitrary external URLs via the (1) 'redirect` parameter (2) `FORWARD_URL` parameter, (3) `noSuchEntryRedirect` parameter, and (4) others parameters that rely on HtmlUtil.escapeRedirect.&lt;/p&gt;&lt;p&gt;&lt;a href="https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2024-25608"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Maven package &lt;code&gt;com.liferay.portal:release.portal.bom&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2024-25608"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2024-3157</id>
@@ -419,7 +419,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-136858"/>
     <category term="JetBrains"/>
     <link rel="related" title="Fix" href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858"/>
-    <content type="html">&lt;p&gt;CVSS 9.1, EPSS 68.5% (higher than 99.4% of CVEs), Authorization Bypass via User-Controlled Key.&lt;/p&gt;&lt;p&gt;In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents&lt;/p&gt;&lt;p&gt;&lt;a href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-136858"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.1, EPSS 69.5% (higher than 99.4% of CVEs), Authorization Bypass via User-Controlled Key.&lt;/p&gt;&lt;p&gt;In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents&lt;/p&gt;&lt;p&gt;&lt;a href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-136858"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-10:kev/CVE-2026-147577</id>
@@ -473,7 +473,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-52910"/>
     <category term="Linux"/>
     <link rel="related" title="Fix" href="https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb"/>
-    <content type="html">&lt;p&gt;CVSS 7.8, EPSS 0.7% (higher than 53.7% of CVEs), Out-of-bounds Read.&lt;/p&gt;&lt;p&gt;In the Linux kernel, the following vulnerability has been resolved: bpf: Free reuseport cBPF prog after RCU grace period. Eulgyu Kim reported the splat below w…&lt;/p&gt;&lt;p&gt;&lt;a href="https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-52910"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 7.8, EPSS 0.7% (higher than 53.6% of CVEs), Out-of-bounds Read.&lt;/p&gt;&lt;p&gt;In the Linux kernel, the following vulnerability has been resolved: bpf: Free reuseport cBPF prog after RCU grace period. Eulgyu Kim reported the splat below w…&lt;/p&gt;&lt;p&gt;&lt;a href="https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-52910"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-09:kev/CVE-2026-144435</id>
@@ -536,7 +536,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-125160"/>
     <category term="TYPO3"/>
     <link rel="related" title="Fix" href="https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"/>
-    <content type="html">&lt;p&gt;CVSS 6.3, EPSS 0.9% (higher than 62.3% of CVEs), CWE-209.&lt;/p&gt;&lt;p&gt;Files uploaded through FileUpload or ImageUpload elements are stored in an unguessable sub-folder that remains the same for the whole form session. If storing an uploaded file failed, for example because of a file name exceeding the file system's length limit, the raw error message was shown to the frontend user disclosing the storage path including the unguessable folder name and the server's temporary upload directory. With this information, attackers could determine the public URL of files they upload through the form. If a form allows uploading files that browsers can execute, such as HTML documents, this could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder. This vulnerability is known to be actively exploited.&lt;/p&gt;&lt;p&gt;&lt;a href="https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-125160"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Composer package &lt;code&gt;typo3/cms-form&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-125160"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 6.3, EPSS 0.9% (higher than 62.2% of CVEs), CWE-209.&lt;/p&gt;&lt;p&gt;Files uploaded through FileUpload or ImageUpload elements are stored in an unguessable sub-folder that remains the same for the whole form session. If storing an uploaded file failed, for example because of a file name exceeding the file system's length limit, the raw error message was shown to the frontend user disclosing the storage path including the unguessable folder name and the server's temporary upload directory. With this information, attackers could determine the public URL of files they upload through the form. If a form allows uploading files that browsers can execute, such as HTML documents, this could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder. This vulnerability is known to be actively exploited.&lt;/p&gt;&lt;p&gt;&lt;a href="https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-125160"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Composer package &lt;code&gt;typo3/cms-form&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-125160"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-11-27:kev/CVE-2026-120705</id>
@@ -887,7 +887,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-123218"/>
     <category term="IBM"/>
     <link rel="related" title="Fix" href="https://www.ibm.com/support/pages/node/7295921"/>
-    <content type="html">&lt;p&gt;CVSS 9.8, EPSS 1.0% (higher than 65.2% of CVEs), Incorrect Authorization.&lt;/p&gt;&lt;p&gt;IBM Aspera Faspex 5.0.0 through 5.0.19 could allow an authorized user to craft a specific message to bypass user authorization and gain full administrative pri…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.ibm.com/support/pages/node/7295921"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-123218"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.8, EPSS 1.0% (higher than 65.1% of CVEs), Incorrect Authorization.&lt;/p&gt;&lt;p&gt;IBM Aspera Faspex 5.0.0 through 5.0.19 could allow an authorized user to craft a specific message to bypass user authorization and gain full administrative pri…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.ibm.com/support/pages/node/7295921"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-123218"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-11-06:kev/CVE-2026-19868</id>

@@ -3,10 +3,17 @@
   <id>tag:patch-now.justindorfman.com,2026:feeds/cves</id>
   <title>Patch Now!: new critical CVEs</title>
   <subtitle>One entry a day: the CVEs published that day with CVSS 9.0 or higher, those with a fix first.</subtitle>
-  <updated>2026-12-24T23:59:59Z</updated>
+  <updated>2026-12-25T23:59:59Z</updated>
   <link rel="self" href="https://patch-now.justindorfman.com/feeds/cves.xml"/>
   <link rel="alternate" href="https://patch-now.justindorfman.com/"/>
   <author><name>Patch Now!</name></author>
+  <entry>
+    <id>tag:patch-now.justindorfman.com,2026-12-25:cves</id>
+    <title>Dec 25: 5 new critical CVEs, 0 with a fix</title>
+    <updated>2026-12-25T23:59:59Z</updated>
+    <link href="https://patch-now.justindorfman.com/"/>
+    <content type="html">&lt;p&gt;5 without a fix yet. &lt;a href="https://patch-now.justindorfman.com/"&gt;See them in Patch Now&lt;/a&gt;.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-24:cves</id>
     <title>Dec 24: 25 new critical CVEs, 2 with a fix, 2 with a prompt</title>
@@ -97,12 +104,5 @@
     <updated>2026-12-12T23:59:59Z</updated>
     <link href="https://patch-now.justindorfman.com/"/>
     <content type="html">&lt;ul&gt;&lt;li&gt;&lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-144982"&gt;CVE-2026-144982&lt;/a&gt; Hex package mint, CVSS 9.1, prompt&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;16 without a fix yet. &lt;a href="https://patch-now.justindorfman.com/"&gt;See them in Patch Now&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Fix the package CVEs in every repo with &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt;.&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:patch-now.justindorfman.com,2026-12-11:cves</id>
-    <title>Dec 11: 55 new critical CVEs, 3 with a fix, 3 with a prompt</title>
-    <updated>2026-12-11T23:59:59Z</updated>
-    <link href="https://patch-now.justindorfman.com/"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-149052"&gt;CVE-2026-149052&lt;/a&gt; PyPI package apache-airflow-providers-google, CVSS 9.8, prompt&lt;/li&gt;&lt;li&gt;&lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-77279"&gt;CVE-2026-77279&lt;/a&gt; Maven package org.openidentityplatform.opendj:opendj-dsml-servlet, CVSS 9.4, prompt&lt;/li&gt;&lt;li&gt;&lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-62261"&gt;CVE-2026-62261&lt;/a&gt; Maven package org.openidentityplatform.openam:openam-scripting, CVSS 9.9, prompt&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;52 without a fix yet. &lt;a href="https://patch-now.justindorfman.com/"&gt;See them in Patch Now&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Fix the package CVEs in every repo with &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt;.&lt;/p&gt;</content>
   </entry>
 </feed>

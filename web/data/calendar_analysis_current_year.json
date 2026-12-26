@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-25T00:52:08.021234",
+  "generated_at": "2026-12-26T00:52:17.487523",
   "statistics": {
     "year": 2026,
-    "total_cves": 125339,
-    "total_days_with_data": 357,
-    "average_per_day": 351.09,
+    "total_cves": 125555,
+    "total_days_with_data": 358,
+    "average_per_day": 350.71,
     "peak_day": {
       "date": "2026-12-08",
       "count": 2435
@@ -2110,7 +2110,7 @@
       "date": "2026-12-18",
       "value": 593,
       "avg_cvss": 7.0,
-      "cvss_count": 496
+      "cvss_count": 497
     },
     {
       "date": "2026-12-19",
@@ -2150,14 +2150,20 @@
     },
     {
       "date": "2026-12-25",
-      "value": 9,
-      "avg_cvss": 6.6,
-      "cvss_count": 9
+      "value": 219,
+      "avg_cvss": 6.4,
+      "cvss_count": 196
+    },
+    {
+      "date": "2026-12-26",
+      "value": 6,
+      "avg_cvss": 8.1,
+      "cvss_count": 4
     }
   ],
   "metadata": {
     "year": 2026,
-    "total_days": 357,
+    "total_days": 358,
     "data_source": "NVD JSONL",
     "analysis_type": "current_year_calendar"
   }
