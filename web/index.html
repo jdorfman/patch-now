@@ -209,8 +209,8 @@ with Sourcegraph's Agentic Batch Changes.</p>
   
 <dl class="hk">
   <div class="wide"><dt><kbd>/</kbd><kbd><span class="modk">⌘</span>K</kbd><kbd><span class="modk">⌘</span>/</kbd></dt><dd>Search</dd></div>
-  <div><dt><kbd>J</kbd></dt><dd>Next page</dd></div>
-  <div><dt><kbd>K</kbd></dt><dd>Previous page</dd></div>
+  <div><dt><kbd>J</kbd></dt><dd>Previous page</dd></div>
+  <div><dt><kbd>K</kbd></dt><dd>Next page</dd></div>
   <div><dt><kbd>M</kbd></dt><dd>Next month</dd></div>
   <div><dt><kbd>Shift+M</kbd></dt><dd>Previous month</dd></div>
   <div><dt><kbd>P</kbd></dt><dd>Prompts</dd></div>
@@ -509,9 +509,9 @@ CVE.page(async (S) => {
     state.page = Math.min(state.page, pages - 1);
     const from = state.page * PAGE, to = Math.min(from + PAGE, items.length);
     const pager = pages > 1 ? `<div class="pager">${MKEYS}
-      <button class="chip" data-pg="-1" aria-keyshortcuts="K" title="Previous page (K)" ${state.page === 0 ? 'disabled' : ''}>‹ Previous</button>
+      <button class="chip" data-pg="-1" aria-keyshortcuts="J" title="Previous page (J)" ${state.page === 0 ? 'disabled' : ''}>‹ Previous</button>
       <span>Page <b>${fmt.n(state.page + 1)}</b> of ${fmt.n(pages)} <span class="sep">·</span> ${fmt.n(from + 1)}–${fmt.n(to)} of ${fmt.n(items.length)}${f.group ? ' vendors' : ''}</span>
-      <button class="chip" data-pg="1" aria-keyshortcuts="J" title="Next page (J)" ${state.page === pages - 1 ? 'disabled' : ''}>Next ›</button></div>` : `<div class="pager keys-only">${MKEYS}</div>`;
+      <button class="chip" data-pg="1" aria-keyshortcuts="K" title="Next page (K)" ${state.page === pages - 1 ? 'disabled' : ''}>Next ›</button></div>` : `<div class="pager keys-only">${MKEYS}</div>`;
 
     const body = items.slice(from, to).map(item => item());
     if (split >= from && split < to) body.splice(split - from, 0, `<tr class="cook"><td colspan="${COLS.length}">
@@ -572,10 +572,10 @@ CVE.page(async (S) => {
   q.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); q.value ? search('') : q.blur(); } });
   el('#q-x').onclick = () => { search(''); q.focus(); };
   // "/" and Cmd+K or Cmd+/ (Ctrl+K or Ctrl+/ off a Mac) jump to the search box. Single letters
-  // press a filter chip or Next (J) and Previous (K) as in Vim, and M and Shift+M step through
+  // press a filter chip or Previous (J) and Next (K), and M and Shift+M step through
   // the months. ? opens this help. "/" and letters type normally in a text field; nothing acts behind a dialog.
   const KEYS = { p: '[data-f="prompt"]', e: '[data-f="exploited"]', n: '[data-f="network"]',
-    h: '[data-f="fix"]', g: '[data-f="group"]', j: '.pager [data-pg="1"]', k: '.pager [data-pg="-1"]' };
+    h: '[data-f="fix"]', g: '[data-f="group"]', j: '.pager [data-pg="-1"]', k: '.pager [data-pg="1"]' };
   const MAC = CVE.mac;
   q.title = `Press / or ${MAC ? '⌘' : 'Ctrl+'}K to search`;
   document.addEventListener('keydown', e => {
