@@ -1,33 +1,33 @@
 {
-  "generated_at": "2026-12-27T00:52:53.496223Z",
-  "total_cves_with_epss": 434534,
+  "generated_at": "2026-12-28T00:55:55.259129Z",
+  "total_cves_with_epss": 434798,
   "statistics": {
-    "average_score": 0.025105,
-    "gt_0_1": 17992,
-    "gt_0_3": 7389,
-    "gt_0_5": 4517,
-    "gt_0_7": 2595,
-    "gt_0_9": 881
+    "average_score": 0.025095,
+    "gt_0_1": 17996,
+    "gt_0_3": 7391,
+    "gt_0_5": 4516,
+    "gt_0_7": 2596,
+    "gt_0_9": 882
   },
   "score_buckets": {
-    "very_low": 280852,
-    "low": 135689,
-    "medium": 10603,
-    "high": 2872,
-    "very_high": 1923,
-    "critical": 2595
+    "very_low": 281071,
+    "low": 135730,
+    "medium": 10605,
+    "high": 2875,
+    "very_high": 1921,
+    "critical": 2596
   },
   "percentile_distribution": {
-    "0": 43449,
-    "1": 43454,
-    "2": 43453,
-    "3": 43453,
-    "4": 43454,
-    "5": 43453,
-    "6": 43453,
-    "7": 43454,
-    "8": 43453,
-    "9": 43458
+    "0": 43476,
+    "1": 43480,
+    "2": 43479,
+    "3": 43480,
+    "4": 43480,
+    "5": 43479,
+    "6": 43480,
+    "7": 43480,
+    "8": 43479,
+    "9": 43485
   },
   "year_coverage": {
     "1999": {
@@ -139,12 +139,12 @@
       "with_epss": 48149
     },
     "2026": {
-      "total": 125810,
-      "with_epss": 125658
+      "total": 126142,
+      "with_epss": 125915
     }
   },
-  "epss_without_published_record": 680,
-  "total_cves_with_epss_matched": 433854,
+  "epss_without_published_record": 687,
+  "total_cves_with_epss_matched": 434111,
   "high_risk_cves": [
     {
       "cve_id": "CVE-2012-1823",

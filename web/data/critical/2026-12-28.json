@@ -1,0 +1,1 @@
+[{"id":"CVE-2026-160639","cvss":9.4,"description":"Radar 1.4.4 before 1.21.5 contains a remote code execution vulnerability that allows users who can edit Secrets to run commands via untrusted kubeconfig exec p…","vendor":"skyhook-io","product":"radar","cwe":"CWE-829","cvss_version":"4.0","vector":"CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H"}]

@@ -8,7 +8,7 @@
     "normalized_matches": 6,
     "partial_matches": 4,
     "unmatched": 27,
-    "exact_match_cves": 430478,
+    "exact_match_cves": 430817,
     "case_mismatch_cves": 185,
     "org_name_match_cves": 880,
     "normalized_match_cves": 1764,
@@ -20,7 +20,7 @@
   "exact_matches": [
     {
       "cna_name": "mitre",
-      "cve_count": 115771,
+      "cve_count": 115794,
       "kev_count": 349,
       "epss_high_count": 1779,
       "official_short_name": "mitre",
@@ -53,7 +53,7 @@
     },
     {
       "cna_name": "Patchstack",
-      "cve_count": 21412,
+      "cve_count": 21484,
       "kev_count": 0,
       "epss_high_count": 13,
       "official_short_name": "Patchstack",
@@ -64,7 +64,7 @@
     },
     {
       "cna_name": "VulDB",
-      "cve_count": 19633,
+      "cve_count": 19722,
       "kev_count": 6,
       "epss_high_count": 34,
       "official_short_name": "VulDB",
@@ -86,7 +86,7 @@
     },
     {
       "cna_name": "VulnCheck",
-      "cve_count": 16799,
+      "cve_count": 16863,
       "kev_count": 20,
       "epss_high_count": 42,
       "official_short_name": "VulnCheck",
@@ -99,7 +99,7 @@
       "cna_name": "oracle",
       "cve_count": 13136,
       "kev_count": 44,
-      "epss_high_count": 118,
+      "epss_high_count": 117,
       "official_short_name": "oracle",
       "official_org_name": "Oracle",
       "official_id": "CNA-2008-0001",
@@ -174,9 +174,9 @@
     },
     {
       "cna_name": "WPScan",
-      "cve_count": 6905,
+      "cve_count": 6955,
       "kev_count": 2,
-      "epss_high_count": 37,
+      "epss_high_count": 38,
       "official_short_name": "WPScan",
       "official_org_name": "WPScan",
       "official_id": "CNA-2021-0002",
@@ -218,9 +218,9 @@
     },
     {
       "cna_name": "apache",
-      "cve_count": 3818,
+      "cve_count": 3853,
       "kev_count": 39,
-      "epss_high_count": 189,
+      "epss_high_count": 188,
       "official_short_name": "apache",
       "official_org_name": "Apache Software Foundation",
       "official_id": "CNA-2016-0004",

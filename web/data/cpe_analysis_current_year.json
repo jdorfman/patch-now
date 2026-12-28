@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-27T00:51:10.714142",
+  "generated_at": "2026-12-28T00:53:43.998616",
   "year": 2026,
   "total_unique_cpes": 20075,
-  "total_cpe_entries": 293735,
-  "total_cves_with_cpes": 48750,
+  "total_cpe_entries": 293820,
+  "total_cves_with_cpes": 48770,
   "total_unique_vendors": 2905,
   "total_unique_products": 8807,
   "top_cpes": [
@@ -221,7 +221,7 @@
   "top_vendors": [
     {
       "vendor": "microsoft",
-      "count": 99368
+      "count": 99453
     },
     {
       "vendor": "linux",
@@ -350,7 +350,7 @@
     },
     {
       "type": "Application",
-      "count": 113958,
+      "count": 114043,
       "percentage": 38.8
     },
     {
