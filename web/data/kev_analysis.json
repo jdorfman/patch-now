@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-28T00:56:28.632416Z",
-  "catalog_version": "2026.12.23",
-  "total_kev_cves": 1867,
+  "generated_at": "2026-12-29T01:03:59.118508Z",
+  "catalog_version": "2026.12.28",
+  "total_kev_cves": 1870,
   "statistics": {
-    "added_last_30_days": 59,
-    "added_last_90_days": 139,
+    "added_last_30_days": 62,
+    "added_last_90_days": 141,
     "ransomware_associated": 366
   },
   "by_year_added": {
@@ -13,7 +13,7 @@
     "2023": 187,
     "2024": 186,
     "2025": 245,
-    "2026": 383
+    "2026": 386
   },
   "by_year_cve": {
     "2002": 1,
@@ -39,7 +39,7 @@
     "2023": 169,
     "2024": 170,
     "2025": 197,
-    "2026": 276
+    "2026": 279
   },
   "by_year_published": {
     "2002": 1,
@@ -65,7 +65,7 @@
     "2023": 169,
     "2024": 165,
     "2025": 206,
-    "2026": 286
+    "2026": 289
   },
   "timeline": {
     "2021-11": 291,
@@ -129,7 +129,7 @@
     "2026-09": 43,
     "2026-10": 36,
     "2026-11": 44,
-    "2026-12": 57
+    "2026-12": 60
   },
   "top_vendors": [
     [
@@ -185,11 +185,11 @@
       26
     ],
     [
-      "Mitel",
-      20
+      "SonicWall",
+      21
     ],
     [
-      "SonicWall",
+      "Mitel",
       20
     ],
     [
@@ -321,11 +321,11 @@
       85
     ],
     [
-      "CWE-502",
-      75
+      "CWE-94",
+      76
     ],
     [
-      "CWE-94",
+      "CWE-502",
       75
     ],
     [
@@ -334,7 +334,7 @@
     ],
     [
       "CWE-306",
-      46
+      47
     ],
     [
       "CWE-843",
@@ -373,11 +373,35 @@
       26
     ],
     [
-      "CWE-200",
+      "CWE-288",
       25
     ]
   ],
   "recent_additions": [
+    {
+      "cve_id": "CVE-2026-152654",
+      "vendor": "SonicWall",
+      "product": "SMA1000 Appliances",
+      "date_added": "2026-12-28",
+      "due_date": "2026-12-31",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-139968",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "date_added": "2026-12-28",
+      "due_date": "2026-12-31",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-155261",
+      "vendor": "Rocket Software",
+      "product": "Rocket Terminal Emulator",
+      "date_added": "2026-12-28",
+      "due_date": "2026-12-31",
+      "ransomware": "Unknown"
+    },
     {
       "cve_id": "CVE-2026-156442",
       "vendor": "Quantum",
@@ -512,30 +536,6 @@
       "product": "Email Security Gateway (ESG)",
       "date_added": "2026-12-17",
       "due_date": "2026-12-20",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-154269",
-      "vendor": "Drupal",
-      "product": "Core",
-      "date_added": "2026-12-17",
-      "due_date": "2026-12-20",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-133146",
-      "vendor": "Ping Identity",
-      "product": "PingAM",
-      "date_added": "2026-12-17",
-      "due_date": "2026-12-20",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2022-32793",
-      "vendor": "Apple",
-      "product": "Multiple Products",
-      "date_added": "2026-12-16",
-      "due_date": "2026-12-19",
       "ransomware": "Unknown"
     }
   ]

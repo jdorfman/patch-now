@@ -723,7 +723,7 @@
     "epss_summary": {
       "epss_gt_0_1": 867,
       "epss_gt_0_5": 205,
-      "epss_gt_0_9": 65
+      "epss_gt_0_9": 66
     }
   },
   "kev": {
@@ -754,7 +754,7 @@
       },
       {
         "name": "Debian",
-        "count": 684
+        "count": 685
       },
       {
         "name": "Phpgurukul",
@@ -902,11 +902,11 @@
     "vulnerability_status": [
       {
         "status": "Analyzed",
-        "count": 23516
+        "count": 23517
       },
       {
         "status": "Deferred",
-        "count": 17943
+        "count": 17942
       },
       {
         "status": "Modified",
@@ -925,11 +925,11 @@
     "reference_tags": [
       {
         "tag": "Third Party Advisory",
-        "count": 28353
+        "count": 28354
       },
       {
         "tag": "Patch",
-        "count": 25959
+        "count": 25960
       },
       {
         "tag": "Exploit",
@@ -961,7 +961,7 @@
       },
       {
         "tag": "Mailing List",
-        "count": 1242
+        "count": 1243
       },
       {
         "tag": "Broken Link",
@@ -1002,7 +1002,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-12-28T00:49:21.121621",
+    "processed_at": "2026-12-29T00:56:28.818153",
     "data_source": "data/cache/nvd.json"
   }
 }

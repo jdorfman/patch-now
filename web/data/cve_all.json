@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-28T00:56:29.990659Z",
-  "data_as_of": "2026-12-28T00:47:34.510617Z",
+  "generated_at": "2026-12-29T01:04:00.284436Z",
+  "data_as_of": "2026-12-29T00:54:29.807619Z",
   "data_age_hours": 0.0,
-  "source_last_run": "2026-12-28T00:41:52.897053+00:00",
-  "source_age_hours": 0.1,
-  "source_cve_count": 454602,
-  "total_cves": 434338,
+  "source_last_run": "2026-12-29T00:41:41.811290+00:00",
+  "source_age_hours": 0.2,
+  "source_cve_count": 455163,
+  "total_cves": 434894,
   "years_covered": 28,
   "current_year": 2026,
-  "current_year_cves": 126142,
+  "current_year_cves": 126698,
   "peak_year": 2026,
-  "peak_count": 126142,
-  "yoy_growth_rate": 162.0,
+  "peak_count": 126698,
+  "yoy_growth_rate": 163.1,
   "excluded_pre_1999": 679,
   "yearly_trend": [
     {
@@ -124,7 +124,7 @@
     },
     {
       "year": 2026,
-      "count": 126142
+      "count": 126698
     }
   ]
 }
