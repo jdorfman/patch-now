@@ -662,7 +662,7 @@
     }
   },
   "kev": {
-    "kev_count": 146
+    "kev_count": 147
   },
   "vendors": {
     "cna_assigners": [],
@@ -837,11 +837,11 @@
     "vulnerability_status": [
       {
         "status": "Modified",
-        "count": 18108
+        "count": 18107
       },
       {
         "status": "Analyzed",
-        "count": 209
+        "count": 210
       },
       {
         "status": "Undergoing Analysis",
@@ -852,7 +852,7 @@
     "reference_tags": [
       {
         "tag": "Third Party Advisory",
-        "count": 43138
+        "count": 43139
       },
       {
         "tag": "Vendor Advisory",
@@ -896,7 +896,7 @@
       },
       {
         "tag": "US Government Resource",
-        "count": 1211
+        "count": 1212
       },
       {
         "tag": "Mitigation",
@@ -925,7 +925,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-12-29T00:56:25.009881",
+    "processed_at": "2026-12-30T00:46:41.176024",
     "data_source": "data/cache/nvd.json"
   }
 }

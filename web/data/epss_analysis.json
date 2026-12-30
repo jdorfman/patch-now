@@ -1,33 +1,33 @@
 {
-  "generated_at": "2026-12-29T01:03:24.150475Z",
-  "total_cves_with_epss": 435181,
+  "generated_at": "2026-12-30T00:54:03.334000Z",
+  "total_cves_with_epss": 435683,
   "statistics": {
-    "average_score": 0.025082,
-    "gt_0_1": 17995,
-    "gt_0_3": 7393,
+    "average_score": 0.025064,
+    "gt_0_1": 17997,
+    "gt_0_3": 7390,
     "gt_0_5": 4517,
     "gt_0_7": 2596,
     "gt_0_9": 883
   },
   "score_buckets": {
-    "very_low": 281410,
-    "low": 135775,
-    "medium": 10602,
-    "high": 2876,
+    "very_low": 281830,
+    "low": 135855,
+    "medium": 10607,
+    "high": 2873,
     "very_high": 1922,
     "critical": 2596
   },
   "percentile_distribution": {
-    "0": 43514,
-    "1": 43518,
-    "2": 43518,
-    "3": 43518,
-    "4": 43518,
-    "5": 43518,
-    "6": 43518,
-    "7": 43518,
-    "8": 43518,
-    "9": 43523
+    "0": 43564,
+    "1": 43569,
+    "2": 43568,
+    "3": 43568,
+    "4": 43568,
+    "5": 43568,
+    "6": 43569,
+    "7": 43568,
+    "8": 43568,
+    "9": 43573
   },
   "year_coverage": {
     "1999": {
@@ -139,12 +139,12 @@
       "with_epss": 48149
     },
     "2026": {
-      "total": 126698,
-      "with_epss": 126298
+      "total": 127483,
+      "with_epss": 126799
     }
   },
-  "epss_without_published_record": 687,
-  "total_cves_with_epss_matched": 434494,
+  "epss_without_published_record": 688,
+  "total_cves_with_epss_matched": 434995,
   "high_risk_cves": [
     {
       "cve_id": "CVE-2012-1823",
@@ -422,13 +422,13 @@
       "epss_percentile": 0.99988
     },
     {
-      "cve_id": "CVE-2018-11776",
+      "cve_id": "CVE-2019-16920",
       "epss_score": 0.99996,
       "epss_percentile": 0.99988
     },
     {
-      "cve_id": "CVE-2019-16920",
-      "epss_score": 0.99996,
+      "cve_id": "CVE-2018-11776",
+      "epss_score": 0.99995,
       "epss_percentile": 0.99988
     },
     {
@@ -519,7 +519,7 @@
     {
       "cve_id": "CVE-2021-33044",
       "epss_score": 0.99989,
-      "epss_percentile": 0.99983
+      "epss_percentile": 0.99984
     },
     {
       "cve_id": "CVE-2020-9054",

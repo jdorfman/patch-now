@@ -653,9 +653,9 @@
       }
     },
     "epss_summary": {
-      "epss_gt_0_1": 1059,
+      "epss_gt_0_1": 1058,
       "epss_gt_0_5": 433,
-      "epss_gt_0_9": 94
+      "epss_gt_0_9": 93
     }
   },
   "kev": {
@@ -834,11 +834,11 @@
     "vulnerability_status": [
       {
         "status": "Modified",
-        "count": 19801
+        "count": 19800
       },
       {
         "status": "Analyzed",
-        "count": 345
+        "count": 346
       },
       {
         "status": "Undergoing Analysis",
@@ -853,11 +853,11 @@
       },
       {
         "tag": "Vendor Advisory",
-        "count": 30197
+        "count": 30198
       },
       {
         "tag": "Patch",
-        "count": 15925
+        "count": 15926
       },
       {
         "tag": "Exploit",
@@ -922,7 +922,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-12-29T00:56:25.599903",
+    "processed_at": "2026-12-30T00:46:41.777429",
     "data_source": "data/cache/nvd.json"
   }
 }

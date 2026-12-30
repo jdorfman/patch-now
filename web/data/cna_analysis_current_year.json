@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-29T00:59:40.239627",
+  "generated_at": "2026-12-30T00:50:19.460497",
   "source": "CVE V5 List (Authoritative)",
   "year": 2026,
-  "total_cnas": 442,
-  "active_cnas": 442,
+  "total_cnas": 443,
+  "active_cnas": 443,
   "inactive_cnas": 0,
-  "official_cnas": 442,
+  "official_cnas": 443,
   "unofficial_cnas": 0,
   "cna_list": [
     {
       "name": "VulnCheck",
       "assigner_org_id": "83251b91-4cc7-4094-a5c7-464a1b83ea10",
-      "count": 15893,
+      "count": 16109,
       "rank": 1,
       "first_cve_date": "2026-01-03T21:18:51.053Z",
-      "last_cve_date": "2026-12-28T22:18:50.829Z",
+      "last_cve_date": "2026-12-29T23:14:27.672Z",
       "years_active": 4,
       "first_cve_year": 2023,
       "last_cve_year": 2026,
@@ -24,17 +24,17 @@
         "Vendor"
       ],
       "severity_distribution": {
-        "Medium": 6457,
-        "High": 7394,
-        "Critical": 1728,
-        "Low": 314
+        "Medium": 6546,
+        "High": 7491,
+        "Critical": 1757,
+        "Low": 315
       },
       "top_cwe_types": {
-        "CWE-79": 1357,
-        "CWE-862": 1219,
-        "CWE-639": 909,
-        "CWE-863": 838,
-        "CWE-22": 743
+        "CWE-79": 1367,
+        "CWE-862": 1245,
+        "CWE-639": 928,
+        "CWE-863": 854,
+        "CWE-22": 751
       },
       "kev_count": 7,
       "epss_high_count": 9,
@@ -42,33 +42,33 @@
       "top_cwes": [
         [
           "CWE-79",
-          1357
+          1367
         ],
         [
           "CWE-862",
-          1219
+          1245
         ],
         [
           "CWE-639",
-          909
+          928
         ],
         [
           "CWE-863",
-          838
+          854
         ],
         [
           "CWE-22",
-          743
+          751
         ]
       ]
     },
     {
       "name": "GitHub_M",
       "assigner_org_id": "a0819718-46f1-4df5-94e2-005712e83aaa",
-      "count": 14416,
+      "count": 14477,
       "rank": 2,
       "first_cve_date": "2026-01-01T15:11:46.028Z",
-      "last_cve_date": "2026-12-28T22:45:50.969Z",
+      "last_cve_date": "2026-12-29T23:05:26.344Z",
       "years_active": 8,
       "first_cve_year": 2019,
       "last_cve_year": 2026,
@@ -78,29 +78,29 @@
         "Open Source"
       ],
       "severity_distribution": {
-        "Medium": 5802,
-        "Low": 814,
-        "High": 6098,
-        "Critical": 1702
+        "Medium": 5833,
+        "Low": 822,
+        "High": 6116,
+        "Critical": 1706
       },
       "top_cwe_types": {
-        "CWE-79": 1225,
-        "CWE-22": 994,
+        "CWE-79": 1234,
+        "CWE-22": 995,
         "CWE-862": 896,
         "CWE-918": 838,
-        "CWE-863": 717
+        "CWE-863": 718
       },
-      "kev_count": 18,
+      "kev_count": 20,
       "epss_high_count": 15,
       "epss_elevated_count": 78,
       "top_cwes": [
         [
           "CWE-79",
-          1225
+          1234
         ],
         [
           "CWE-22",
-          994
+          995
         ],
         [
           "CWE-862",
@@ -112,17 +112,17 @@
         ],
         [
           "CWE-863",
-          717
+          718
         ]
       ]
     },
     {
       "name": "Linux",
       "assigner_org_id": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
-      "count": 11938,
+      "count": 12245,
       "rank": 3,
       "first_cve_date": "2026-01-05T09:32:25.534Z",
-      "last_cve_date": "2026-12-23T10:00:04.924Z",
+      "last_cve_date": "2026-12-29T16:05:03.965Z",
       "years_active": 3,
       "first_cve_year": 2024,
       "last_cve_year": 2026,
@@ -137,7 +137,7 @@
         "Medium": 4
       },
       "top_cwe_types": {
-        "CWE-416": 228,
+        "CWE-416": 229,
         "CWE-362": 163,
         "CWE-125": 157,
         "CWE-787": 73,
@@ -149,7 +149,7 @@
       "top_cwes": [
         [
           "CWE-416",
-          228
+          229
         ],
         [
           "CWE-362",
@@ -172,10 +172,10 @@
     {
       "name": "VulDB",
       "assigner_org_id": "1af790b2-7ee1-4545-860a-a788eba489b5",
-      "count": 8133,
+      "count": 8158,
       "rank": 4,
       "first_cve_date": "2026-01-01T09:02:10.684Z",
-      "last_cve_date": "2026-12-28T09:15:12.472Z",
+      "last_cve_date": "2026-12-30T00:30:09.717Z",
       "years_active": 5,
       "first_cve_year": 2022,
       "last_cve_year": 2026,
@@ -185,17 +185,17 @@
         "Security Researcher"
       ],
       "severity_distribution": {
-        "Medium": 4720,
-        "High": 2150,
-        "Critical": 1150,
+        "Medium": 4739,
+        "High": 2152,
+        "Critical": 1154,
         "Low": 113
       },
       "top_cwe_types": {
-        "CWE-74": 1970,
-        "CWE-89": 1458,
-        "CWE-119": 1129,
-        "CWE-77": 888,
-        "CWE-94": 837
+        "CWE-74": 1974,
+        "CWE-89": 1460,
+        "CWE-119": 1130,
+        "CWE-77": 889,
+        "CWE-94": 840
       },
       "kev_count": 2,
       "epss_high_count": 2,
@@ -203,33 +203,33 @@
       "top_cwes": [
         [
           "CWE-74",
-          1970
+          1974
         ],
         [
           "CWE-89",
-          1458
+          1460
         ],
         [
           "CWE-119",
-          1129
+          1130
         ],
         [
           "CWE-77",
-          888
+          889
         ],
         [
           "CWE-94",
-          837
+          840
         ]
       ]
     },
     {
       "name": "Patchstack",
       "assigner_org_id": "21595511-bba5-4825-b968-b78d1f9984a3",
-      "count": 7372,
+      "count": 7406,
       "rank": 5,
       "first_cve_date": "2026-01-05T10:18:16.966Z",
-      "last_cve_date": "2026-12-28T16:16:21.500Z",
+      "last_cve_date": "2026-12-29T17:27:33.500Z",
       "years_active": 6,
       "first_cve_year": 2021,
       "last_cve_year": 2026,
@@ -239,17 +239,17 @@
         "Security Researcher"
       ],
       "severity_distribution": {
-        "Medium": 3496,
-        "High": 3125,
+        "Medium": 3528,
+        "High": 3127,
         "Critical": 741,
         "Low": 10
       },
       "top_cwe_types": {
-        "CWE-79": 2229,
-        "CWE-862": 1832,
+        "CWE-79": 2243,
+        "CWE-862": 1841,
         "CWE-98": 553,
         "CWE-502": 487,
-        "CWE-89": 468
+        "CWE-89": 469
       },
       "kev_count": 0,
       "epss_high_count": 1,
@@ -257,11 +257,11 @@
       "top_cwes": [
         [
           "CWE-79",
-          2229
+          2243
         ],
         [
           "CWE-862",
-          1832
+          1841
         ],
         [
           "CWE-98",
@@ -273,14 +273,14 @@
         ],
         [
           "CWE-89",
-          468
+          469
         ]
       ]
     },
     {
       "name": "microsoft",
       "assigner_org_id": "f38d906d-7342-40ea-92c1-6c4a2c6478c8",
-      "count": 6896,
+      "count": 6897,
       "rank": 6,
       "first_cve_date": "2026-01-07T22:54:54.800Z",
       "last_cve_date": "2026-12-17T22:32:46.876Z",
@@ -294,9 +294,9 @@
       ],
       "severity_distribution": {
         "Medium": 1794,
-        "High": 4736,
-        "Critical": 335,
-        "Low": 31
+        "High": 4735,
+        "Critical": 336,
+        "Low": 32
       },
       "top_cwe_types": {
         "CWE-122": 1560,
@@ -496,10 +496,10 @@
     {
       "name": "mitre",
       "assigner_org_id": "8254265b-2729-46b6-b9e3-3dfca2d5bfca",
-      "count": 4075,
+      "count": 4077,
       "rank": 10,
       "first_cve_date": "2026-01-01T04:39:48.140Z",
-      "last_cve_date": "2026-12-28T23:15:04.855Z",
+      "last_cve_date": "2026-12-29T05:11:30.000Z",
       "years_active": 28,
       "first_cve_year": 1999,
       "last_cve_year": 2026,
@@ -510,12 +510,12 @@
       ],
       "severity_distribution": {
         "Medium": 1303,
-        "High": 1590,
+        "High": 1592,
         "Critical": 922,
         "Low": 258
       },
       "top_cwe_types": {
-        "CWE-79": 354,
+        "CWE-79": 355,
         "CWE-284": 296,
         "CWE-89": 282,
         "CWE-121": 199,
@@ -527,7 +527,7 @@
       "top_cwes": [
         [
           "CWE-79",
-          354
+          355
         ],
         [
           "CWE-284",
@@ -550,10 +550,10 @@
     {
       "name": "WPScan",
       "assigner_org_id": "1bfdd5d7-9bf6-4a53-96ea-42e2716d7a81",
-      "count": 2776,
+      "count": 2780,
       "rank": 11,
       "first_cve_date": "2026-01-01T06:00:03.091Z",
-      "last_cve_date": "2026-12-28T06:00:09.753Z",
+      "last_cve_date": "2026-12-29T06:00:09.013Z",
       "years_active": 6,
       "first_cve_year": 2021,
       "last_cve_year": 2026,
@@ -565,14 +565,14 @@
       "severity_distribution": {
         "High": 683,
         "Low": 328,
-        "Medium": 1570,
+        "Medium": 1574,
         "Critical": 195
       },
       "top_cwe_types": {
         "CWE-79": 529,
-        "CWE-862": 371,
+        "CWE-862": 372,
         "CWE-200": 340,
-        "CWE-639": 246,
+        "CWE-639": 248,
         "CWE-89": 171
       },
       "kev_count": 2,
@@ -585,7 +585,7 @@
         ],
         [
           "CWE-862",
-          371
+          372
         ],
         [
           "CWE-200",
@@ -593,7 +593,7 @@
         ],
         [
           "CWE-639",
-          246
+          248
         ],
         [
           "CWE-89",
@@ -671,9 +671,9 @@
         "Open Source"
       ],
       "severity_distribution": {
-        "Critical": 409,
-        "High": 884,
-        "Medium": 669,
+        "Critical": 433,
+        "High": 915,
+        "Medium": 692,
         "Low": 81
       },
       "top_cwe_types": {
@@ -712,10 +712,10 @@
     {
       "name": "redhat",
       "assigner_org_id": "53f830b8-0a3f-465b-8143-3b8a9948e749",
-      "count": 1978,
+      "count": 1987,
       "rank": 14,
       "first_cve_date": "2026-01-07T16:04:22.155Z",
-      "last_cve_date": "2026-12-25T01:35:42.359Z",
+      "last_cve_date": "2026-12-29T18:59:04.193Z",
       "years_active": 22,
       "first_cve_year": 2005,
       "last_cve_year": 2026,
@@ -725,10 +725,10 @@
         "Vendor"
       ],
       "severity_distribution": {
-        "High": 701,
-        "Medium": 1017,
+        "High": 702,
+        "Medium": 1027,
         "Low": 151,
-        "Critical": 108
+        "Critical": 106
       },
       "top_cwe_types": {
         "CWE-125": 138,
@@ -779,7 +779,7 @@
         "Vendor"
       ],
       "severity_distribution": {
-        "High": 563,
+        "High": 564,
         "Low": 69,
         "Medium": 789,
         "Critical": 125
@@ -982,10 +982,10 @@
     {
       "name": "Joomla",
       "assigner_org_id": "6ff30186-7fb7-4ad9-be33-533e7b05e586",
-      "count": 818,
+      "count": 845,
       "rank": 19,
       "first_cve_date": "2026-01-06T16:01:15.123Z",
-      "last_cve_date": "2026-12-28T16:10:09.433Z",
+      "last_cve_date": "2026-12-29T17:25:56.383Z",
       "years_active": 7,
       "first_cve_year": 2020,
       "last_cve_year": 2026,
@@ -995,17 +995,17 @@
         "Vendor"
       ],
       "severity_distribution": {
-        "High": 283,
-        "Medium": 376,
-        "Critical": 142,
+        "High": 288,
+        "Medium": 394,
+        "Critical": 146,
         "Low": 17
       },
       "top_cwe_types": {
-        "CWE-79": 157,
-        "CWE-862": 96,
-        "CWE-89": 84,
+        "CWE-79": 160,
+        "CWE-862": 105,
+        "CWE-89": 88,
         "CWE-284": 82,
-        "CWE-352": 69
+        "CWE-352": 70
       },
       "kev_count": 5,
       "epss_high_count": 5,
@@ -1013,15 +1013,15 @@
       "top_cwes": [
         [
           "CWE-79",
-          157
+          160
         ],
         [
           "CWE-862",
-          96
+          105
         ],
         [
           "CWE-89",
-          84
+          88
         ],
         [
           "CWE-284",
@@ -1029,7 +1029,61 @@
         ],
         [
           "CWE-352",
-          69
+          70
+        ]
+      ]
+    },
+    {
+      "name": "CPANSec",
+      "assigner_org_id": "9b29abf9-4ab0-4765-b253-1875cd9b441e",
+      "count": 789,
+      "rank": 20,
+      "first_cve_date": "2026-01-06T00:22:50.114Z",
+      "last_cve_date": "2026-12-30T00:34:43.201Z",
+      "years_active": 2,
+      "first_cve_year": 2025,
+      "last_cve_year": 2026,
+      "is_official": true,
+      "activity_status": "Active",
+      "cna_types": [
+        "Vendor"
+      ],
+      "severity_distribution": {
+        "Critical": 230,
+        "High": 297,
+        "Medium": 166,
+        "Low": 17
+      },
+      "top_cwe_types": {
+        "CWE-770": 47,
+        "CWE-407": 39,
+        "CWE-338": 35,
+        "CWE-125": 34,
+        "CWE-1333": 31
+      },
+      "kev_count": 0,
+      "epss_high_count": 0,
+      "epss_elevated_count": 1,
+      "top_cwes": [
+        [
+          "CWE-770",
+          47
+        ],
+        [
+          "CWE-407",
+          39
+        ],
+        [
+          "CWE-338",
+          35
+        ],
+        [
+          "CWE-125",
+          34
+        ],
+        [
+          "CWE-1333",
+          31
         ]
       ]
     },
@@ -1037,7 +1091,7 @@
       "name": "cisco",
       "assigner_org_id": "d1c1063e-7a18-46af-9102-31f8928bc633",
       "count": 755,
-      "rank": 20,
+      "rank": 21,
       "first_cve_date": "2026-01-07T16:23:43.283Z",
       "last_cve_date": "2026-12-16T16:31:11.903Z",
       "years_active": 20,
@@ -1088,66 +1142,12 @@
       ]
     },
     {
-      "name": "CPANSec",
-      "assigner_org_id": "9b29abf9-4ab0-4765-b253-1875cd9b441e",
-      "count": 712,
-      "rank": 21,
-      "first_cve_date": "2026-01-06T00:22:50.114Z",
-      "last_cve_date": "2026-12-28T21:56:18.089Z",
-      "years_active": 2,
-      "first_cve_year": 2025,
-      "last_cve_year": 2026,
-      "is_official": true,
-      "activity_status": "Active",
-      "cna_types": [
-        "Vendor"
-      ],
-      "severity_distribution": {
-        "Critical": 184,
-        "High": 258,
-        "Medium": 137,
-        "Low": 16
-      },
-      "top_cwe_types": {
-        "CWE-338": 35,
-        "CWE-770": 34,
-        "CWE-125": 33,
-        "CWE-407": 28,
-        "CWE-1333": 24
-      },
-      "kev_count": 0,
-      "epss_high_count": 0,
-      "epss_elevated_count": 1,
-      "top_cwes": [
-        [
-          "CWE-338",
-          35
-        ],
-        [
-          "CWE-770",
-          34
-        ],
-        [
-          "CWE-125",
-          33
-        ],
-        [
-          "CWE-407",
-          28
-        ],
-        [
-          "CWE-1333",
-          24
-        ]
-      ]
-    },
-    {
       "name": "GitLab",
       "assigner_org_id": "ceab7361-8a18-47b1-92ba-4d7d25f6715a",
-      "count": 628,
+      "count": 629,
       "rank": 22,
       "first_cve_date": "2026-01-09T10:03:51.554Z",
-      "last_cve_date": "2026-12-28T17:03:59.229Z",
+      "last_cve_date": "2026-12-29T13:33:30.090Z",
       "years_active": 7,
       "first_cve_year": 2020,
       "last_cve_year": 2026,
@@ -1157,7 +1157,7 @@
         "Open Source"
       ],
       "severity_distribution": {
-        "Medium": 395,
+        "Medium": 396,
         "High": 150,
         "Low": 65,
         "Critical": 18
@@ -1165,7 +1165,7 @@
       "top_cwe_types": {
         "CWE-863": 70,
         "CWE-862": 56,
-        "CWE-770": 41,
+        "CWE-770": 42,
         "CWE-79": 38,
         "CWE-122": 35
       },
@@ -1183,7 +1183,7 @@
         ],
         [
           "CWE-770",
-          41
+          42
         ],
         [
           "CWE-79",
@@ -1576,10 +1576,10 @@
     {
       "name": "CERT-PL",
       "assigner_org_id": "4bb8329e-dd38-46c1-aafb-9bf32bcb93c6",
-      "count": 443,
+      "count": 453,
       "rank": 30,
       "first_cve_date": "2026-01-07T13:00:46.715Z",
-      "last_cve_date": "2026-12-28T14:37:00.704Z",
+      "last_cve_date": "2026-12-29T13:05:26.272Z",
       "years_active": 4,
       "first_cve_year": 2023,
       "last_cve_year": 2026,
@@ -1589,15 +1589,15 @@
         "CERT"
       ],
       "severity_distribution": {
-        "Critical": 60,
-        "Medium": 225,
-        "High": 128,
+        "Critical": 62,
+        "Medium": 229,
+        "High": 132,
         "Low": 30
       },
       "top_cwe_types": {
-        "CWE-79": 61,
-        "CWE-89": 31,
-        "CWE-22": 27,
+        "CWE-79": 63,
+        "CWE-89": 32,
+        "CWE-22": 28,
         "CWE-78": 18,
         "CWE-306": 18
       },
@@ -1607,15 +1607,15 @@
       "top_cwes": [
         [
           "CWE-79",
-          61
+          63
         ],
         [
           "CWE-89",
-          31
+          32
         ],
         [
           "CWE-22",
-          27
+          28
         ],
         [
           "CWE-78",
@@ -1684,10 +1684,10 @@
     {
       "name": "TR-CERT",
       "assigner_org_id": "ca940d4e-fea4-4aa2-9a58-591a58b1ce21",
-      "count": 438,
+      "count": 441,
       "rank": 32,
       "first_cve_date": "2026-01-22T09:10:16.989Z",
-      "last_cve_date": "2026-12-28T12:36:08.540Z",
+      "last_cve_date": "2026-12-29T14:45:03.744Z",
       "years_active": 6,
       "first_cve_year": 2021,
       "last_cve_year": 2026,
@@ -1697,7 +1697,7 @@
         "CERT"
       ],
       "severity_distribution": {
-        "Medium": 154,
+        "Medium": 157,
         "High": 182,
         "Critical": 95,
         "Low": 7
@@ -2291,7 +2291,7 @@
         "Vendor"
       ],
       "severity_distribution": {
-        "High": 86,
+        "High": 89,
         "Medium": 230,
         "Critical": 2
       },
@@ -3242,10 +3242,172 @@
       ]
     },
     {
+      "name": "cisa-cg",
+      "assigner_org_id": "9119a7d8-5eab-497f-8521-727c672e3725",
+      "count": 216,
+      "rank": 61,
+      "first_cve_date": "2026-01-08T17:09:03.313Z",
+      "last_cve_date": "2026-12-29T21:10:44.273Z",
+      "years_active": 4,
+      "first_cve_year": 2023,
+      "last_cve_year": 2026,
+      "is_official": true,
+      "activity_status": "Active",
+      "cna_types": [
+        "CERT",
+        "Government"
+      ],
+      "severity_distribution": {
+        "Critical": 42,
+        "High": 93,
+        "Medium": 69,
+        "Low": 2
+      },
+      "top_cwe_types": {
+        "CWE-306": 22,
+        "CWE-79": 17,
+        "CWE-22": 14,
+        "CWE-78": 11,
+        "CWE-918": 10
+      },
+      "kev_count": 6,
+      "epss_high_count": 1,
+      "epss_elevated_count": 5,
+      "top_cwes": [
+        [
+          "CWE-306",
+          22
+        ],
+        [
+          "CWE-79",
+          17
+        ],
+        [
+          "CWE-22",
+          14
+        ],
+        [
+          "CWE-78",
+          11
+        ],
+        [
+          "CWE-918",
+          10
+        ]
+      ]
+    },
+    {
+      "name": "TPLink",
+      "assigner_org_id": "f23511db-6c3e-4e32-a477-6aa17d310630",
+      "count": 215,
+      "rank": 62,
+      "first_cve_date": "2026-01-07T01:04:26.594Z",
+      "last_cve_date": "2026-12-29T19:57:16.649Z",
+      "years_active": 2,
+      "first_cve_year": 2025,
+      "last_cve_year": 2026,
+      "is_official": true,
+      "activity_status": "Active",
+      "cna_types": [
+        "Vendor"
+      ],
+      "severity_distribution": {
+        "Medium": 74,
+        "High": 137,
+        "Low": 2,
+        "Critical": 2
+      },
+      "top_cwe_types": {
+        "CWE-78": 45,
+        "CWE-121": 17,
+        "CWE-20": 14,
+        "CWE-122": 13,
+        "CWE-321": 9
+      },
+      "kev_count": 0,
+      "epss_high_count": 0,
+      "epss_elevated_count": 1,
+      "top_cwes": [
+        [
+          "CWE-78",
+          45
+        ],
+        [
+          "CWE-121",
+          17
+        ],
+        [
+          "CWE-20",
+          14
+        ],
+        [
+          "CWE-122",
+          13
+        ],
+        [
+          "CWE-321",
+          9
+        ]
+      ]
+    },
+    {
+      "name": "twcert",
+      "assigner_org_id": "cded6c7f-6ce5-4948-8f87-aa7a3bbb6b0e",
+      "count": 212,
+      "rank": 63,
+      "first_cve_date": "2026-01-05T07:25:33.577Z",
+      "last_cve_date": "2026-12-29T08:57:47.198Z",
+      "years_active": 8,
+      "first_cve_year": 2019,
+      "last_cve_year": 2026,
+      "is_official": true,
+      "activity_status": "Active",
+      "cna_types": [
+        "CERT"
+      ],
+      "severity_distribution": {
+        "High": 110,
+        "Medium": 51,
+        "Critical": 51
+      },
+      "top_cwe_types": {
+        "CWE-89": 33,
+        "CWE-434": 18,
+        "CWE-306": 16,
+        "CWE-79": 15,
+        "CWE-78": 15
+      },
+      "kev_count": 0,
+      "epss_high_count": 0,
+      "epss_elevated_count": 0,
+      "top_cwes": [
+        [
+          "CWE-89",
+          33
+        ],
+        [
+          "CWE-434",
+          18
+        ],
+        [
+          "CWE-306",
+          16
+        ],
+        [
+          "CWE-79",
+          15
+        ],
+        [
+          "CWE-78",
+          15
+        ]
+      ]
+    },
+    {
       "name": "canonical",
       "assigner_org_id": "cc1ad9ee-3454-478d-9317-d3e869d708bc",
       "count": 209,
-      "rank": 61,
+      "rank": 64,
       "first_cve_date": "2026-01-28T15:01:46.364Z",
       "last_cve_date": "2026-12-18T15:22:02.017Z",
       "years_active": 20,
@@ -3296,117 +3458,10 @@
       ]
     },
     {
-      "name": "TPLink",
-      "assigner_org_id": "f23511db-6c3e-4e32-a477-6aa17d310630",
-      "count": 209,
-      "rank": 62,
-      "first_cve_date": "2026-01-07T01:04:26.594Z",
-      "last_cve_date": "2026-12-28T22:23:02.811Z",
-      "years_active": 2,
-      "first_cve_year": 2025,
-      "last_cve_year": 2026,
-      "is_official": true,
-      "activity_status": "Active",
-      "cna_types": [
-        "Vendor"
-      ],
-      "severity_distribution": {
-        "Medium": 72,
-        "High": 134,
-        "Low": 2,
-        "Critical": 1
-      },
-      "top_cwe_types": {
-        "CWE-78": 45,
-        "CWE-121": 17,
-        "CWE-20": 14,
-        "CWE-122": 13,
-        "CWE-321": 9
-      },
-      "kev_count": 0,
-      "epss_high_count": 0,
-      "epss_elevated_count": 1,
-      "top_cwes": [
-        [
-          "CWE-78",
-          45
-        ],
-        [
-          "CWE-121",
-          17
-        ],
-        [
-          "CWE-20",
-          14
-        ],
-        [
-          "CWE-122",
-          13
-        ],
-        [
-          "CWE-321",
-          9
-        ]
-      ]
-    },
-    {
-      "name": "twcert",
-      "assigner_org_id": "cded6c7f-6ce5-4948-8f87-aa7a3bbb6b0e",
-      "count": 209,
-      "rank": 63,
-      "first_cve_date": "2026-01-05T07:25:33.577Z",
-      "last_cve_date": "2026-12-23T07:47:23.770Z",
-      "years_active": 8,
-      "first_cve_year": 2019,
-      "last_cve_year": 2026,
-      "is_official": true,
-      "activity_status": "Active",
-      "cna_types": [
-        "CERT"
-      ],
-      "severity_distribution": {
-        "High": 108,
-        "Medium": 51,
-        "Critical": 50
-      },
-      "top_cwe_types": {
-        "CWE-89": 32,
-        "CWE-434": 18,
-        "CWE-306": 16,
-        "CWE-79": 15,
-        "CWE-78": 15
-      },
-      "kev_count": 0,
-      "epss_high_count": 0,
-      "epss_elevated_count": 0,
-      "top_cwes": [
-        [
-          "CWE-89",
-          32
-        ],
-        [
-          "CWE-434",
-          18
-        ],
-        [
-          "CWE-306",
-          16
-        ],
-        [
-          "CWE-79",
-          15
-        ],
-        [
-          "CWE-78",
-          15
-        ]
-      ]
-    },
-    {
       "name": "TuranSec",
       "assigner_org_id": "309f9ea4-e3e9-4c6c-b79d-e8eb01244f2c",
       "count": 208,
-      "rank": 64,
+      "rank": 65,
       "first_cve_date": "2026-03-10T11:07:07.393Z",
       "last_cve_date": "2026-12-04T02:32:32.642Z",
       "years_active": 1,
@@ -3452,61 +3507,6 @@
         [
           "CWE-79",
           14
-        ]
-      ]
-    },
-    {
-      "name": "cisa-cg",
-      "assigner_org_id": "9119a7d8-5eab-497f-8521-727c672e3725",
-      "count": 206,
-      "rank": 65,
-      "first_cve_date": "2026-01-08T17:09:03.313Z",
-      "last_cve_date": "2026-12-22T19:18:07.396Z",
-      "years_active": 4,
-      "first_cve_year": 2023,
-      "last_cve_year": 2026,
-      "is_official": true,
-      "activity_status": "Active",
-      "cna_types": [
-        "CERT",
-        "Government"
-      ],
-      "severity_distribution": {
-        "Critical": 40,
-        "High": 86,
-        "Medium": 68,
-        "Low": 2
-      },
-      "top_cwe_types": {
-        "CWE-306": 21,
-        "CWE-79": 17,
-        "CWE-22": 12,
-        "CWE-78": 11,
-        "CWE-918": 10
-      },
-      "kev_count": 6,
-      "epss_high_count": 1,
-      "epss_elevated_count": 5,
-      "top_cwes": [
-        [
-          "CWE-306",
-          21
-        ],
-        [
-          "CWE-79",
-          17
-        ],
-        [
-          "CWE-22",
-          12
-        ],
-        [
-          "CWE-78",
-          11
-        ],
-        [
-          "CWE-918",
-          10
         ]
       ]
     },
@@ -3941,10 +3941,64 @@
       ]
     },
     {
+      "name": "AISLE",
+      "assigner_org_id": "1a4f025a-074d-4105-b4e2-52bd8eabe2ea",
+      "count": 161,
+      "rank": 74,
+      "first_cve_date": "2026-11-27T12:14:58.894Z",
+      "last_cve_date": "2026-12-29T12:40:53.519Z",
+      "years_active": 1,
+      "first_cve_year": 2026,
+      "last_cve_year": 2026,
+      "is_official": true,
+      "activity_status": "Active",
+      "cna_types": [
+        "Vendor"
+      ],
+      "severity_distribution": {
+        "Medium": 84,
+        "High": 67,
+        "Low": 7,
+        "Critical": 3
+      },
+      "top_cwe_types": {
+        "CWE-787": 31,
+        "CWE-125": 26,
+        "CWE-476": 13,
+        "CWE-639": 8,
+        "CWE-121": 6
+      },
+      "kev_count": 0,
+      "epss_high_count": 0,
+      "epss_elevated_count": 0,
+      "top_cwes": [
+        [
+          "CWE-787",
+          31
+        ],
+        [
+          "CWE-125",
+          26
+        ],
+        [
+          "CWE-476",
+          13
+        ],
+        [
+          "CWE-639",
+          8
+        ],
+        [
+          "CWE-121",
+          6
+        ]
+      ]
+    },
+    {
       "name": "TYPO3",
       "assigner_org_id": "f4fb688c-4412-4426-b4b8-421ecf27b14a",
       "count": 156,
-      "rank": 74,
+      "rank": 75,
       "first_cve_date": "2026-01-13T11:53:02.274Z",
       "last_cve_date": "2026-12-15T10:45:47.994Z",
       "years_active": 2,
@@ -3998,7 +4052,7 @@
       "name": "Symfony",
       "assigner_org_id": "b5aa5c7f-767d-4597-9c64-3ac08b8711c6",
       "count": 155,
-      "rank": 75,
+      "rank": 76,
       "first_cve_date": "2026-11-24T08:24:08.037Z",
       "last_cve_date": "2026-12-21T08:21:22.355Z",
       "years_active": 1,
@@ -4052,7 +4106,7 @@
       "name": "DEVOLUTIONS",
       "assigner_org_id": "bfee16bd-18e6-446c-9a65-f5b2e3d89c23",
       "count": 154,
-      "rank": 76,
+      "rank": 77,
       "first_cve_date": "2026-01-07T17:00:21.027Z",
       "last_cve_date": "2026-12-21T16:03:01.555Z",
       "years_active": 6,
@@ -4103,56 +4157,56 @@
       ]
     },
     {
-      "name": "AISLE",
-      "assigner_org_id": "1a4f025a-074d-4105-b4e2-52bd8eabe2ea",
-      "count": 154,
-      "rank": 77,
-      "first_cve_date": "2026-11-27T12:14:58.894Z",
-      "last_cve_date": "2026-12-21T16:05:53.202Z",
-      "years_active": 1,
-      "first_cve_year": 2026,
+      "name": "rapid7",
+      "assigner_org_id": "9974b330-7714-4307-a722-5648477acda7",
+      "count": 153,
+      "rank": 78,
+      "first_cve_date": "2026-02-03T14:54:12.073Z",
+      "last_cve_date": "2026-12-29T04:24:08.409Z",
+      "years_active": 11,
+      "first_cve_year": 2016,
       "last_cve_year": 2026,
       "is_official": true,
       "activity_status": "Active",
       "cna_types": [
-        "Vendor"
+        "Security Researcher"
       ],
       "severity_distribution": {
-        "Medium": 79,
-        "High": 65,
-        "Low": 7,
-        "Critical": 3
+        "High": 64,
+        "Medium": 64,
+        "Critical": 20,
+        "Low": 5
       },
       "top_cwe_types": {
-        "CWE-787": 29,
-        "CWE-125": 23,
-        "CWE-476": 13,
-        "CWE-639": 8,
-        "CWE-121": 6
+        "CWE-863": 22,
+        "CWE-79": 18,
+        "CWE-78": 13,
+        "CWE-862": 7,
+        "CWE-22": 7
       },
       "kev_count": 0,
       "epss_high_count": 0,
-      "epss_elevated_count": 0,
+      "epss_elevated_count": 1,
       "top_cwes": [
         [
-          "CWE-787",
-          29
+          "CWE-863",
+          22
         ],
         [
-          "CWE-125",
-          23
+          "CWE-79",
+          18
         ],
         [
-          "CWE-476",
+          "CWE-78",
           13
         ],
         [
-          "CWE-639",
-          8
+          "CWE-862",
+          7
         ],
         [
-          "CWE-121",
-          6
+          "CWE-22",
+          7
         ]
       ]
     },
@@ -4160,7 +4214,7 @@
       "name": "NCSC.ch",
       "assigner_org_id": "455daabc-a392-441d-aa46-37d35189897c",
       "count": 153,
-      "rank": 78,
+      "rank": 79,
       "first_cve_date": "2026-01-22T09:24:14.634Z",
       "last_cve_date": "2026-12-21T16:55:33.941Z",
       "years_active": 6,
@@ -4206,60 +4260,6 @@
         ],
         [
           "CWE-73",
-          7
-        ]
-      ]
-    },
-    {
-      "name": "rapid7",
-      "assigner_org_id": "9974b330-7714-4307-a722-5648477acda7",
-      "count": 147,
-      "rank": 79,
-      "first_cve_date": "2026-02-03T14:54:12.073Z",
-      "last_cve_date": "2026-12-28T23:52:48.813Z",
-      "years_active": 11,
-      "first_cve_year": 2016,
-      "last_cve_year": 2026,
-      "is_official": true,
-      "activity_status": "Active",
-      "cna_types": [
-        "Security Researcher"
-      ],
-      "severity_distribution": {
-        "High": 64,
-        "Medium": 59,
-        "Critical": 19,
-        "Low": 5
-      },
-      "top_cwe_types": {
-        "CWE-863": 19,
-        "CWE-79": 17,
-        "CWE-78": 13,
-        "CWE-862": 7,
-        "CWE-22": 7
-      },
-      "kev_count": 0,
-      "epss_high_count": 0,
-      "epss_elevated_count": 1,
-      "top_cwes": [
-        [
-          "CWE-863",
-          19
-        ],
-        [
-          "CWE-79",
-          17
-        ],
-        [
-          "CWE-78",
-          13
-        ],
-        [
-          "CWE-862",
-          7
-        ],
-        [
-          "CWE-22",
           7
         ]
       ]
@@ -5128,10 +5128,10 @@
     {
       "name": "Fluid Attacks",
       "assigner_org_id": "84fe0718-d6bb-4716-a7e8-81a6d1daa869",
-      "count": 96,
+      "count": 97,
       "rank": 96,
       "first_cve_date": "2026-01-06T15:15:30.305Z",
-      "last_cve_date": "2026-12-23T17:34:34.494Z",
+      "last_cve_date": "2026-12-29T22:54:09.692Z",
       "years_active": 5,
       "first_cve_year": 2022,
       "last_cve_year": 2026,
@@ -5142,7 +5142,7 @@
       ],
       "severity_distribution": {
         "Medium": 41,
-        "High": 53,
+        "High": 54,
         "Critical": 2
       },
       "top_cwe_types": {
@@ -5499,10 +5499,64 @@
       ]
     },
     {
+      "name": "openssl",
+      "assigner_org_id": "3a12439a-ef3a-4c79-92e6-6081a721f1e5",
+      "count": 86,
+      "rank": 103,
+      "first_cve_date": "2026-01-27T15:59:41.681Z",
+      "last_cve_date": "2026-12-29T19:11:29.075Z",
+      "years_active": 10,
+      "first_cve_year": 2017,
+      "last_cve_year": 2026,
+      "is_official": true,
+      "activity_status": "Active",
+      "cna_types": [
+        "Vendor"
+      ],
+      "severity_distribution": {
+        "Medium": 29,
+        "Critical": 6,
+        "High": 42,
+        "Low": 6
+      },
+      "top_cwe_types": {
+        "CWE-476": 15,
+        "CWE-770": 11,
+        "CWE-787": 9,
+        "CWE-125": 7,
+        "CWE-325": 5
+      },
+      "kev_count": 0,
+      "epss_high_count": 1,
+      "epss_elevated_count": 1,
+      "top_cwes": [
+        [
+          "CWE-476",
+          15
+        ],
+        [
+          "CWE-770",
+          11
+        ],
+        [
+          "CWE-787",
+          9
+        ],
+        [
+          "CWE-125",
+          7
+        ],
+        [
+          "CWE-325",
+          5
+        ]
+      ]
+    },
+    {
       "name": "ASUS",
       "assigner_org_id": "54bf65a7-a193-42d2-b1ba-8e150d3c35e1",
       "count": 84,
-      "rank": 103,
+      "rank": 104,
       "first_cve_date": "2026-01-06T02:14:37.216Z",
       "last_cve_date": "2026-12-23T02:00:32.600Z",
       "years_active": 3,
@@ -5556,7 +5610,7 @@
       "name": "WSO2",
       "assigner_org_id": "ed10eef1-636d-4fbe-9993-6890dfa878f8",
       "count": 84,
-      "rank": 104,
+      "rank": 105,
       "first_cve_date": "2026-02-19T10:04:47.542Z",
       "last_cve_date": "2026-11-04T05:29:57.678Z",
       "years_active": 4,
@@ -5610,7 +5664,7 @@
       "name": "lenovo",
       "assigner_org_id": "da227ddf-6e25-4b41-b023-0f976dcaca4b",
       "count": 84,
-      "rank": 105,
+      "rank": 106,
       "first_cve_date": "2026-01-14T22:16:13.569Z",
       "last_cve_date": "2026-12-16T16:14:01.786Z",
       "years_active": 11,
@@ -5664,7 +5718,7 @@
       "name": "brocade",
       "assigner_org_id": "87b297d7-335e-4844-9551-11b97995a791",
       "count": 83,
-      "rank": 106,
+      "rank": 107,
       "first_cve_date": "2026-02-02T20:50:29.756Z",
       "last_cve_date": "2026-10-08T07:00:52.559Z",
       "years_active": 11,
@@ -5710,60 +5764,6 @@
         [
           "CWE-312",
           4
-        ]
-      ]
-    },
-    {
-      "name": "openssl",
-      "assigner_org_id": "3a12439a-ef3a-4c79-92e6-6081a721f1e5",
-      "count": 82,
-      "rank": 107,
-      "first_cve_date": "2026-01-27T15:59:41.681Z",
-      "last_cve_date": "2026-12-22T13:32:23.349Z",
-      "years_active": 10,
-      "first_cve_year": 2017,
-      "last_cve_year": 2026,
-      "is_official": true,
-      "activity_status": "Active",
-      "cna_types": [
-        "Vendor"
-      ],
-      "severity_distribution": {
-        "Medium": 28,
-        "Critical": 6,
-        "High": 42,
-        "Low": 6
-      },
-      "top_cwe_types": {
-        "CWE-476": 14,
-        "CWE-770": 11,
-        "CWE-787": 9,
-        "CWE-125": 7,
-        "CWE-325": 5
-      },
-      "kev_count": 0,
-      "epss_high_count": 1,
-      "epss_elevated_count": 1,
-      "top_cwes": [
-        [
-          "CWE-476",
-          14
-        ],
-        [
-          "CWE-770",
-          11
-        ],
-        [
-          "CWE-787",
-          9
-        ],
-        [
-          "CWE-125",
-          7
-        ],
-        [
-          "CWE-325",
-          5
         ]
       ]
     },
@@ -6521,10 +6521,64 @@
       ]
     },
     {
+      "name": "PSF",
+      "assigner_org_id": "28c92f92-d60d-412d-b760-e73465c3df22",
+      "count": 64,
+      "rank": 122,
+      "first_cve_date": "2026-01-20T21:09:11.229Z",
+      "last_cve_date": "2026-12-29T18:24:31.116Z",
+      "years_active": 4,
+      "first_cve_year": 2023,
+      "last_cve_year": 2026,
+      "is_official": true,
+      "activity_status": "Active",
+      "cna_types": [
+        "Vendor"
+      ],
+      "severity_distribution": {
+        "Low": 11,
+        "Medium": 38,
+        "High": 11,
+        "Critical": 4
+      },
+      "top_cwe_types": {
+        "CWE-22": 10,
+        "CWE-93": 5,
+        "CWE-59": 5,
+        "CWE-74": 4,
+        "CWE-20": 3
+      },
+      "kev_count": 0,
+      "epss_high_count": 0,
+      "epss_elevated_count": 0,
+      "top_cwes": [
+        [
+          "CWE-22",
+          10
+        ],
+        [
+          "CWE-93",
+          5
+        ],
+        [
+          "CWE-59",
+          5
+        ],
+        [
+          "CWE-74",
+          4
+        ],
+        [
+          "CWE-20",
+          3
+        ]
+      ]
+    },
+    {
       "name": "Checkmk",
       "assigner_org_id": "f7d6281c-4801-44ce-ace2-493291dedb0f",
       "count": 63,
-      "rank": 122,
+      "rank": 123,
       "first_cve_date": "2026-02-09T15:29:16.780Z",
       "last_cve_date": "2026-12-24T09:12:21.376Z",
       "years_active": 4,
@@ -6570,60 +6624,6 @@
         ],
         [
           "CWE-426",
-          3
-        ]
-      ]
-    },
-    {
-      "name": "PSF",
-      "assigner_org_id": "28c92f92-d60d-412d-b760-e73465c3df22",
-      "count": 63,
-      "rank": 123,
-      "first_cve_date": "2026-01-20T21:09:11.229Z",
-      "last_cve_date": "2026-12-11T14:47:39.899Z",
-      "years_active": 4,
-      "first_cve_year": 2023,
-      "last_cve_year": 2026,
-      "is_official": true,
-      "activity_status": "Active",
-      "cna_types": [
-        "Vendor"
-      ],
-      "severity_distribution": {
-        "Low": 11,
-        "Medium": 37,
-        "High": 11,
-        "Critical": 4
-      },
-      "top_cwe_types": {
-        "CWE-22": 10,
-        "CWE-93": 5,
-        "CWE-59": 5,
-        "CWE-74": 4,
-        "CWE-20": 3
-      },
-      "kev_count": 0,
-      "epss_high_count": 0,
-      "epss_elevated_count": 0,
-      "top_cwes": [
-        [
-          "CWE-22",
-          10
-        ],
-        [
-          "CWE-93",
-          5
-        ],
-        [
-          "CWE-59",
-          5
-        ],
-        [
-          "CWE-74",
-          4
-        ],
-        [
-          "CWE-20",
           3
         ]
       ]
@@ -6843,10 +6843,64 @@
       ]
     },
     {
+      "name": "zte",
+      "assigner_org_id": "6786b568-6808-4982-b61f-398b0d9679eb",
+      "count": 61,
+      "rank": 128,
+      "first_cve_date": "2026-01-09T02:24:58.971Z",
+      "last_cve_date": "2026-12-29T07:10:52.686Z",
+      "years_active": 10,
+      "first_cve_year": 2017,
+      "last_cve_year": 2026,
+      "is_official": true,
+      "activity_status": "Active",
+      "cna_types": [
+        "Vendor"
+      ],
+      "severity_distribution": {
+        "Medium": 37,
+        "Low": 15,
+        "High": 6,
+        "Critical": 3
+      },
+      "top_cwe_types": {
+        "CWE-269": 16,
+        "CWE-862": 8,
+        "CWE-89": 6,
+        "CWE-284": 5,
+        "CWE-200": 3
+      },
+      "kev_count": 0,
+      "epss_high_count": 0,
+      "epss_elevated_count": 0,
+      "top_cwes": [
+        [
+          "CWE-269",
+          16
+        ],
+        [
+          "CWE-862",
+          8
+        ],
+        [
+          "CWE-89",
+          6
+        ],
+        [
+          "CWE-284",
+          5
+        ],
+        [
+          "CWE-200",
+          3
+        ]
+      ]
+    },
+    {
       "name": "Rockwell",
       "assigner_org_id": "b73dd486-f505-4403-b634-40b078b177f0",
       "count": 60,
-      "rank": 128,
+      "rank": 129,
       "first_cve_date": "2026-01-20T13:18:32.484Z",
       "last_cve_date": "2026-10-13T14:12:58.682Z",
       "years_active": 5,
@@ -6899,7 +6953,7 @@
       "name": "php",
       "assigner_org_id": "dd77f84a-d19a-4638-8c3d-a322d820ed2b",
       "count": 59,
-      "rank": 129,
+      "rank": 130,
       "first_cve_date": "2026-05-10T03:27:00.607Z",
       "last_cve_date": "2026-12-17T14:18:36.530Z",
       "years_active": 8,
@@ -6953,7 +7007,7 @@
       "name": "Sonatype",
       "assigner_org_id": "103e4ec9-0a87-450b-af77-479448ddef11",
       "count": 59,
-      "rank": 130,
+      "rank": 131,
       "first_cve_date": "2026-01-14T22:05:17.135Z",
       "last_cve_date": "2026-12-24T16:39:11.634Z",
       "years_active": 3,
@@ -7003,10 +7057,63 @@
       ]
     },
     {
+      "name": "Qt",
+      "assigner_org_id": "a59d8014-47c4-4630-ab43-e1b13cbe58e3",
+      "count": 58,
+      "rank": 132,
+      "first_cve_date": "2026-04-30T12:39:40.067Z",
+      "last_cve_date": "2026-12-29T10:08:54.392Z",
+      "years_active": 2,
+      "first_cve_year": 2025,
+      "last_cve_year": 2026,
+      "is_official": true,
+      "activity_status": "Active",
+      "cna_types": [
+        "Vendor"
+      ],
+      "severity_distribution": {
+        "High": 9,
+        "Low": 26,
+        "Medium": 23
+      },
+      "top_cwe_types": {
+        "CWE-125": 12,
+        "CWE-674": 6,
+        "CWE-476": 6,
+        "CWE-787": 6,
+        "CWE-190": 5
+      },
+      "kev_count": 0,
+      "epss_high_count": 0,
+      "epss_elevated_count": 0,
+      "top_cwes": [
+        [
+          "CWE-125",
+          12
+        ],
+        [
+          "CWE-674",
+          6
+        ],
+        [
+          "CWE-476",
+          6
+        ],
+        [
+          "CWE-787",
+          6
+        ],
+        [
+          "CWE-190",
+          5
+        ]
+      ]
+    },
+    {
       "name": "Secur0",
       "assigner_org_id": "4daa8cea-433a-44bd-9456-53b127fc289a",
       "count": 57,
-      "rank": 131,
+      "rank": 133,
       "first_cve_date": "2026-06-24T10:45:17.553Z",
       "last_cve_date": "2026-12-26T10:50:55.484Z",
       "years_active": 1,
@@ -7060,7 +7167,7 @@
       "name": "CERT-In",
       "assigner_org_id": "66834db9-ab24-42b4-be80-296b2e40335c",
       "count": 57,
-      "rank": 132,
+      "rank": 134,
       "first_cve_date": "2026-01-09T11:02:50.926Z",
       "last_cve_date": "2026-12-25T06:42:35.333Z",
       "years_active": 5,
@@ -7114,7 +7221,7 @@
       "name": "Acer",
       "assigner_org_id": "8fc372e3-d9c5-46e4-9410-38469745c639",
       "count": 57,
-      "rank": 133,
+      "rank": 135,
       "first_cve_date": "2026-05-08T05:57:22.797Z",
       "last_cve_date": "2026-11-24T05:59:45.182Z",
       "years_active": 1,
@@ -7165,10 +7272,64 @@
       ]
     },
     {
+      "name": "Ubiquiti",
+      "assigner_org_id": "fe490ce8-0395-4072-90d8-2707e1bdf984",
+      "count": 56,
+      "rank": 136,
+      "first_cve_date": "2026-08-26T08:57:33.271Z",
+      "last_cve_date": "2026-12-29T17:14:23.375Z",
+      "years_active": 1,
+      "first_cve_year": 2026,
+      "last_cve_year": 2026,
+      "is_official": true,
+      "activity_status": "Active",
+      "cna_types": [
+        "Vendor"
+      ],
+      "severity_distribution": {
+        "High": 22,
+        "Medium": 6,
+        "Critical": 26,
+        "Low": 2
+      },
+      "top_cwe_types": {
+        "CWE-20": 13,
+        "CWE-284": 11,
+        "CWE-78": 4,
+        "CWE-787": 3,
+        "CWE-918": 2
+      },
+      "kev_count": 0,
+      "epss_high_count": 0,
+      "epss_elevated_count": 0,
+      "top_cwes": [
+        [
+          "CWE-20",
+          13
+        ],
+        [
+          "CWE-284",
+          11
+        ],
+        [
+          "CWE-78",
+          4
+        ],
+        [
+          "CWE-787",
+          3
+        ],
+        [
+          "CWE-918",
+          2
+        ]
+      ]
+    },
+    {
       "name": "imaginationtech",
       "assigner_org_id": "367425dc-4d06-4041-9650-c2dc6aaa27ce",
       "count": 55,
-      "rank": 134,
+      "rank": 137,
       "first_cve_date": "2026-01-13T16:27:40.857Z",
       "last_cve_date": "2026-12-23T04:01:25.209Z",
       "years_active": 3,
@@ -7219,12 +7380,12 @@
       ]
     },
     {
-      "name": "Ubiquiti",
-      "assigner_org_id": "fe490ce8-0395-4072-90d8-2707e1bdf984",
+      "name": "XWiki",
+      "assigner_org_id": "1f61831b-2240-4c56-a7ad-1df654a69a89",
       "count": 55,
-      "rank": 135,
-      "first_cve_date": "2026-08-26T08:57:33.271Z",
-      "last_cve_date": "2026-12-21T18:23:12.001Z",
+      "rank": 138,
+      "first_cve_date": "2026-12-08T09:00:29.634Z",
+      "last_cve_date": "2026-12-29T15:50:30.351Z",
       "years_active": 1,
       "first_cve_year": 2026,
       "last_cve_year": 2026,
@@ -7234,41 +7395,40 @@
         "Vendor"
       ],
       "severity_distribution": {
-        "High": 22,
         "Medium": 5,
-        "Critical": 26,
-        "Low": 2
+        "High": 38,
+        "Critical": 12
       },
       "top_cwe_types": {
-        "CWE-20": 13,
-        "CWE-284": 11,
-        "CWE-78": 4,
-        "CWE-787": 3,
-        "CWE-918": 2
+        "CWE-94": 15,
+        "CWE-95": 10,
+        "CWE-79": 9,
+        "CWE-157": 4,
+        "CWE-352": 3
       },
       "kev_count": 0,
       "epss_high_count": 0,
       "epss_elevated_count": 0,
       "top_cwes": [
         [
-          "CWE-20",
-          13
+          "CWE-94",
+          15
         ],
         [
-          "CWE-284",
-          11
+          "CWE-95",
+          10
         ],
         [
-          "CWE-78",
+          "CWE-79",
+          9
+        ],
+        [
+          "CWE-157",
           4
         ],
         [
-          "CWE-787",
+          "CWE-352",
           3
-        ],
-        [
-          "CWE-918",
-          2
         ]
       ]
     },
@@ -7276,7 +7436,7 @@
       "name": "Document Fdn.",
       "assigner_org_id": "4fe7d05b-1353-44cc-8b7a-1e416936dff2",
       "count": 54,
-      "rank": 136,
+      "rank": 139,
       "first_cve_date": "2026-05-07T07:16:18.851Z",
       "last_cve_date": "2026-12-18T12:58:57.617Z",
       "years_active": 8,
@@ -7329,7 +7489,7 @@
       "name": "Silabs",
       "assigner_org_id": "030b2754-1501-44a4-bef8-48be86a33bf4",
       "count": 54,
-      "rank": 137,
+      "rank": 140,
       "first_cve_date": "2026-01-05T17:07:32.807Z",
       "last_cve_date": "2026-12-03T20:44:15.919Z",
       "years_active": 5,
@@ -7383,7 +7543,7 @@
       "name": "GoogleCloud",
       "assigner_org_id": "f45cbf4e-4146-4068-b7e1-655ffc2c548c",
       "count": 54,
-      "rank": 138,
+      "rank": 141,
       "first_cve_date": "2026-02-06T21:44:42.763Z",
       "last_cve_date": "2026-12-23T09:05:39.945Z",
       "years_active": 2,
@@ -7436,7 +7596,7 @@
       "name": "sonicwall",
       "assigner_org_id": "44b2ff79-1416-4492-88bb-ed0da00c7315",
       "count": 53,
-      "rank": 139,
+      "rank": 142,
       "first_cve_date": "2026-02-24T14:52:10.841Z",
       "last_cve_date": "2026-12-17T19:25:39.995Z",
       "years_active": 9,
@@ -7490,7 +7650,7 @@
       "name": "jci",
       "assigner_org_id": "7281d04a-a537-43df-bfb4-fa4110af9d01",
       "count": 52,
-      "rank": 140,
+      "rank": 143,
       "first_cve_date": "2026-01-28T11:24:46.317Z",
       "last_cve_date": "2026-11-16T17:09:43.716Z",
       "years_active": 8,
@@ -7541,117 +7701,10 @@
       ]
     },
     {
-      "name": "zte",
-      "assigner_org_id": "6786b568-6808-4982-b61f-398b0d9679eb",
-      "count": 52,
-      "rank": 141,
-      "first_cve_date": "2026-01-09T02:24:58.971Z",
-      "last_cve_date": "2026-12-28T07:36:19.904Z",
-      "years_active": 10,
-      "first_cve_year": 2017,
-      "last_cve_year": 2026,
-      "is_official": true,
-      "activity_status": "Active",
-      "cna_types": [
-        "Vendor"
-      ],
-      "severity_distribution": {
-        "Medium": 31,
-        "Low": 12,
-        "High": 6,
-        "Critical": 3
-      },
-      "top_cwe_types": {
-        "CWE-269": 16,
-        "CWE-89": 6,
-        "CWE-200": 3,
-        "CWE-862": 3,
-        "CWE-79": 2
-      },
-      "kev_count": 0,
-      "epss_high_count": 0,
-      "epss_elevated_count": 0,
-      "top_cwes": [
-        [
-          "CWE-269",
-          16
-        ],
-        [
-          "CWE-89",
-          6
-        ],
-        [
-          "CWE-200",
-          3
-        ],
-        [
-          "CWE-862",
-          3
-        ],
-        [
-          "CWE-79",
-          2
-        ]
-      ]
-    },
-    {
-      "name": "Qt",
-      "assigner_org_id": "a59d8014-47c4-4630-ab43-e1b13cbe58e3",
-      "count": 52,
-      "rank": 142,
-      "first_cve_date": "2026-04-30T12:39:40.067Z",
-      "last_cve_date": "2026-12-28T11:54:59.138Z",
-      "years_active": 2,
-      "first_cve_year": 2025,
-      "last_cve_year": 2026,
-      "is_official": true,
-      "activity_status": "Active",
-      "cna_types": [
-        "Vendor"
-      ],
-      "severity_distribution": {
-        "High": 9,
-        "Low": 23,
-        "Medium": 20
-      },
-      "top_cwe_types": {
-        "CWE-125": 11,
-        "CWE-674": 6,
-        "CWE-190": 5,
-        "CWE-476": 5,
-        "CWE-770": 4
-      },
-      "kev_count": 0,
-      "epss_high_count": 0,
-      "epss_elevated_count": 0,
-      "top_cwes": [
-        [
-          "CWE-125",
-          11
-        ],
-        [
-          "CWE-674",
-          6
-        ],
-        [
-          "CWE-190",
-          5
-        ],
-        [
-          "CWE-476",
-          5
-        ],
-        [
-          "CWE-770",
-          4
-        ]
-      ]
-    },
-    {
       "name": "NETGEAR",
       "assigner_org_id": "a2826606-91e7-4eb6-899e-8484bd4575d5",
       "count": 52,
-      "rank": 143,
+      "rank": 144,
       "first_cve_date": "2026-01-13T16:00:25.831Z",
       "last_cve_date": "2026-12-08T16:15:16.642Z",
       "years_active": 10,
@@ -7704,7 +7757,7 @@
       "name": "GitHub_P",
       "assigner_org_id": "82327ea3-741d-41e4-88f8-2cf9e791e760",
       "count": 48,
-      "rank": 144,
+      "rank": 145,
       "first_cve_date": "2026-01-06T20:44:02.712Z",
       "last_cve_date": "2026-12-04T15:42:00.097Z",
       "years_active": 7,
@@ -7757,7 +7810,7 @@
       "name": "DSF",
       "assigner_org_id": "6a34fbeb-21d4-45e7-8e0a-62b95bc12c92",
       "count": 47,
-      "rank": 145,
+      "rank": 146,
       "first_cve_date": "2026-02-03T14:32:26.240Z",
       "last_cve_date": "2026-12-02T13:21:31.184Z",
       "years_active": 2,
@@ -7811,7 +7864,7 @@
       "name": "Okta",
       "assigner_org_id": "59b22baa-87b2-4371-8e4a-e080df12f74a",
       "count": 47,
-      "rank": 146,
+      "rank": 147,
       "first_cve_date": "2026-08-25T20:07:20.216Z",
       "last_cve_date": "2026-12-15T21:02:45.400Z",
       "years_active": 5,
@@ -7864,7 +7917,7 @@
       "name": "Unisoc",
       "assigner_org_id": "63f92e9c-2193-4c24-98a9-93640392c3d3",
       "count": 46,
-      "rank": 147,
+      "rank": 148,
       "first_cve_date": "2026-03-09T09:02:21.471Z",
       "last_cve_date": "2026-12-23T05:22:12.265Z",
       "years_active": 5,
@@ -7917,7 +7970,7 @@
       "name": "RTI",
       "assigner_org_id": "3f572a00-62e2-4423-959a-7ea25eff1638",
       "count": 46,
-      "rank": 148,
+      "rank": 149,
       "first_cve_date": "2026-04-01T00:52:39.353Z",
       "last_cve_date": "2026-12-15T16:11:47.853Z",
       "years_active": 3,
@@ -7970,7 +8023,7 @@
       "name": "ASUSTOR1",
       "assigner_org_id": "f35eaae9-79f2-4d0d-a5c7-7bea6ed6be77",
       "count": 45,
-      "rank": 149,
+      "rank": 150,
       "first_cve_date": "2026-02-03T02:19:41.915Z",
       "last_cve_date": "2026-11-24T09:34:55.338Z",
       "years_active": 5,
@@ -8017,59 +8070,6 @@
         [
           "CWE-121",
           6
-        ]
-      ]
-    },
-    {
-      "name": "XWiki",
-      "assigner_org_id": "1f61831b-2240-4c56-a7ad-1df654a69a89",
-      "count": 45,
-      "rank": 150,
-      "first_cve_date": "2026-12-08T09:00:29.634Z",
-      "last_cve_date": "2026-12-28T15:48:54.648Z",
-      "years_active": 1,
-      "first_cve_year": 2026,
-      "last_cve_year": 2026,
-      "is_official": true,
-      "activity_status": "Active",
-      "cna_types": [
-        "Vendor"
-      ],
-      "severity_distribution": {
-        "Medium": 4,
-        "High": 31,
-        "Critical": 10
-      },
-      "top_cwe_types": {
-        "CWE-94": 10,
-        "CWE-79": 9,
-        "CWE-95": 8,
-        "CWE-157": 4,
-        "CWE-352": 2
-      },
-      "kev_count": 0,
-      "epss_high_count": 0,
-      "epss_elevated_count": 0,
-      "top_cwes": [
-        [
-          "CWE-94",
-          10
-        ],
-        [
-          "CWE-79",
-          9
-        ],
-        [
-          "CWE-95",
-          8
-        ],
-        [
-          "CWE-157",
-          4
-        ],
-        [
-          "CWE-352",
-          2
         ]
       ]
     },
@@ -8716,10 +8716,64 @@
       ]
     },
     {
+      "name": "Meta",
+      "assigner_org_id": "4fc57720-52fe-4431-a0fb-3d2c8747b827",
+      "count": 39,
+      "rank": 163,
+      "first_cve_date": "2026-01-26T19:16:38.250Z",
+      "last_cve_date": "2026-12-29T11:21:04.192Z",
+      "years_active": 9,
+      "first_cve_year": 2018,
+      "last_cve_year": 2026,
+      "is_official": true,
+      "activity_status": "Active",
+      "cna_types": [
+        "Vendor"
+      ],
+      "severity_distribution": {
+        "High": 24,
+        "Critical": 5,
+        "Medium": 8,
+        "Low": 2
+      },
+      "top_cwe_types": {
+        "CWE-770": 11,
+        "CWE-416": 7,
+        "CWE-502": 5,
+        "CWE-923": 2,
+        "CWE-400": 2
+      },
+      "kev_count": 1,
+      "epss_high_count": 0,
+      "epss_elevated_count": 0,
+      "top_cwes": [
+        [
+          "CWE-770",
+          11
+        ],
+        [
+          "CWE-416",
+          7
+        ],
+        [
+          "CWE-502",
+          5
+        ],
+        [
+          "CWE-923",
+          2
+        ],
+        [
+          "CWE-400",
+          2
+        ]
+      ]
+    },
+    {
       "name": "NI",
       "assigner_org_id": "bca5b2e8-03a4-4781-b4ca-c6a078c0bfd4",
       "count": 39,
-      "rank": 163,
+      "rank": 164,
       "first_cve_date": "2026-03-13T14:31:25.652Z",
       "last_cve_date": "2026-12-16T16:07:17.176Z",
       "years_active": 4,
@@ -8772,7 +8826,7 @@
       "name": "Zyxel",
       "assigner_org_id": "96e50032-ad0d-4058-a115-4d2c13821f9f",
       "count": 38,
-      "rank": 164,
+      "rank": 165,
       "first_cve_date": "2026-02-05T01:55:12.291Z",
       "last_cve_date": "2026-12-15T02:18:32.147Z",
       "years_active": 6,
@@ -8825,7 +8879,7 @@
       "name": "Octopus",
       "assigner_org_id": "6f4f8c89-ef06-4bae-a2a5-6734ddf76272",
       "count": 38,
-      "rank": 165,
+      "rank": 166,
       "first_cve_date": "2026-02-25T12:22:18.328Z",
       "last_cve_date": "2026-12-18T07:36:08.836Z",
       "years_active": 6,
@@ -8878,7 +8932,7 @@
       "name": "Kong",
       "assigner_org_id": "02762ae7-200e-4b20-9b2b-a77d5b8fc4cb",
       "count": 38,
-      "rank": 166,
+      "rank": 167,
       "first_cve_date": "2026-06-11T13:47:01.309Z",
       "last_cve_date": "2026-12-16T15:32:09.512Z",
       "years_active": 2,
@@ -8932,7 +8986,7 @@
       "name": "Absolute",
       "assigner_org_id": "b6533044-ea05-4482-8458-7bddeca0d079",
       "count": 38,
-      "rank": 167,
+      "rank": 168,
       "first_cve_date": "2026-01-17T01:04:55.634Z",
       "last_cve_date": "2026-11-30T19:49:25.296Z",
       "years_active": 6,
@@ -8986,7 +9040,7 @@
       "name": "atlassian",
       "assigner_org_id": "f08a6ab8-ed46-4c22-8884-d911ccfe3c66",
       "count": 37,
-      "rank": 168,
+      "rank": 169,
       "first_cve_date": "2026-01-28T00:30:00.557Z",
       "last_cve_date": "2026-12-09T18:00:00.653Z",
       "years_active": 10,
@@ -9038,7 +9092,7 @@
       "name": "Nokia",
       "assigner_org_id": "b48c3b8f-639e-4c16-8725-497bc411dad0",
       "count": 36,
-      "rank": 169,
+      "rank": 170,
       "first_cve_date": "2026-01-07T07:24:46.149Z",
       "last_cve_date": "2026-12-28T10:10:22.449Z",
       "years_active": 3,
@@ -9050,9 +9104,9 @@
         "Vendor"
       ],
       "severity_distribution": {
-        "High": 14,
+        "High": 16,
         "Medium": 14,
-        "Critical": 4
+        "Critical": 5
       },
       "top_cwe_types": {
         "CWE-284": 6,
@@ -9091,7 +9145,7 @@
       "name": "glibc",
       "assigner_org_id": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
       "count": 36,
-      "rank": 170,
+      "rank": 171,
       "first_cve_date": "2026-01-14T21:01:11.037Z",
       "last_cve_date": "2026-12-11T21:52:56.928Z",
       "years_active": 3,
@@ -9145,7 +9199,7 @@
       "name": "OpenVPN",
       "assigner_org_id": "36a55730-e66d-4d39-8ca6-3c3b3017965e",
       "count": 36,
-      "rank": 171,
+      "rank": 172,
       "first_cve_date": "2026-01-30T18:06:07.499Z",
       "last_cve_date": "2026-12-14T14:12:00.702Z",
       "years_active": 7,
@@ -9199,7 +9253,7 @@
       "name": "Mandiant",
       "assigner_org_id": "027e81ed-0dd4-4685-ab4d-884aec5bb484",
       "count": 36,
-      "rank": 172,
+      "rank": 173,
       "first_cve_date": "2026-01-28T17:09:49.715Z",
       "last_cve_date": "2026-12-16T19:30:00.509Z",
       "years_active": 4,
@@ -9252,7 +9306,7 @@
       "name": "SICK AG",
       "assigner_org_id": "a6863dd2-93fc-443d-bef1-79f0b5020988",
       "count": 36,
-      "rank": 173,
+      "rank": 174,
       "first_cve_date": "2026-01-15T12:59:51.574Z",
       "last_cve_date": "2026-12-01T11:52:52.966Z",
       "years_active": 7,
@@ -9306,7 +9360,7 @@
       "name": "EDB",
       "assigner_org_id": "20be33e2-bf35-4d13-8fad-18bd2f3e3659",
       "count": 36,
-      "rank": 174,
+      "rank": 175,
       "first_cve_date": "2026-01-16T16:29:42.134Z",
       "last_cve_date": "2026-12-18T15:19:03.229Z",
       "years_active": 3,
@@ -9360,7 +9414,7 @@
       "name": "3DS",
       "assigner_org_id": "f5a594e6-46a7-4e60-8a08-0a786e70e433",
       "count": 35,
-      "rank": 175,
+      "rank": 176,
       "first_cve_date": "2026-01-26T13:25:04.586Z",
       "last_cve_date": "2026-12-14T10:26:59.154Z",
       "years_active": 4,
@@ -9412,7 +9466,7 @@
       "name": "harborist",
       "assigner_org_id": "7ffcee3d-2c14-4c3e-b844-86c6a321a158",
       "count": 34,
-      "rank": 176,
+      "rank": 177,
       "first_cve_date": "2026-02-12T04:39:42.914Z",
       "last_cve_date": "2026-12-12T07:20:39.318Z",
       "years_active": 2,
@@ -9466,7 +9520,7 @@
       "name": "snyk",
       "assigner_org_id": "bae035ff-b466-4ff4-94d0-fc9efd9e1730",
       "count": 33,
-      "rank": 177,
+      "rank": 178,
       "first_cve_date": "2026-01-16T05:00:06.808Z",
       "last_cve_date": "2026-09-10T09:54:01.912Z",
       "years_active": 9,
@@ -9519,7 +9573,7 @@
       "name": "Deltaww",
       "assigner_org_id": "759f5e80-c8e1-4224-bead-956d7b33c98b",
       "count": 33,
-      "rank": 178,
+      "rank": 179,
       "first_cve_date": "2026-01-16T02:03:22.030Z",
       "last_cve_date": "2026-11-10T02:59:53.843Z",
       "years_active": 2,
@@ -9572,7 +9626,7 @@
       "name": "Esri",
       "assigner_org_id": "cedc17bb-4939-4f40-a1f4-30ae8af1094e",
       "count": 32,
-      "rank": 179,
+      "rank": 180,
       "first_cve_date": "2026-01-26T17:24:12.411Z",
       "last_cve_date": "2026-10-26T18:08:38.927Z",
       "years_active": 6,
@@ -9626,7 +9680,7 @@
       "name": "Axis",
       "assigner_org_id": "f2daf9a0-02c2-4b83-a01d-63b3b304b807",
       "count": 31,
-      "rank": 180,
+      "rank": 181,
       "first_cve_date": "2026-02-10T05:32:19.555Z",
       "last_cve_date": "2026-11-10T05:50:57.601Z",
       "years_active": 6,
@@ -9680,7 +9734,7 @@
       "name": "HeroDevs",
       "assigner_org_id": "36c7be3b-2937-45df-85ea-ca7133ea542c",
       "count": 31,
-      "rank": 181,
+      "rank": 182,
       "first_cve_date": "2026-01-08T21:05:14.800Z",
       "last_cve_date": "2026-12-21T18:54:26.101Z",
       "years_active": 3,
@@ -9727,60 +9781,6 @@
         [
           "CWE-789",
           3
-        ]
-      ]
-    },
-    {
-      "name": "Meta",
-      "assigner_org_id": "4fc57720-52fe-4431-a0fb-3d2c8747b827",
-      "count": 30,
-      "rank": 182,
-      "first_cve_date": "2026-01-26T19:16:38.250Z",
-      "last_cve_date": "2026-12-05T01:30:51.366Z",
-      "years_active": 9,
-      "first_cve_year": 2018,
-      "last_cve_year": 2026,
-      "is_official": true,
-      "activity_status": "Active",
-      "cna_types": [
-        "Vendor"
-      ],
-      "severity_distribution": {
-        "High": 18,
-        "Critical": 4,
-        "Low": 2,
-        "Medium": 6
-      },
-      "top_cwe_types": {
-        "CWE-770": 7,
-        "CWE-416": 6,
-        "CWE-502": 5,
-        "CWE-923": 2,
-        "CWE-400": 2
-      },
-      "kev_count": 1,
-      "epss_high_count": 0,
-      "epss_elevated_count": 0,
-      "top_cwes": [
-        [
-          "CWE-770",
-          7
-        ],
-        [
-          "CWE-416",
-          6
-        ],
-        [
-          "CWE-502",
-          5
-        ],
-        [
-          "CWE-923",
-          2
-        ],
-        [
-          "CWE-400",
-          2
         ]
       ]
     },
@@ -10160,10 +10160,64 @@
       ]
     },
     {
+      "name": "Pydantic",
+      "assigner_org_id": "7cec5f2f-3032-4006-8740-31f605ffab5f",
+      "count": 26,
+      "rank": 190,
+      "first_cve_date": "2026-11-19T14:16:31.556Z",
+      "last_cve_date": "2026-12-29T09:23:24.412Z",
+      "years_active": 1,
+      "first_cve_year": 2026,
+      "last_cve_year": 2026,
+      "is_official": true,
+      "activity_status": "Active",
+      "cna_types": [
+        "Vendor"
+      ],
+      "severity_distribution": {
+        "Medium": 20,
+        "Low": 2,
+        "Critical": 2,
+        "High": 2
+      },
+      "top_cwe_types": {
+        "CWE-918": 5,
+        "CWE-407": 4,
+        "CWE-770": 3,
+        "CWE-20": 3,
+        "CWE-134": 2
+      },
+      "kev_count": 0,
+      "epss_high_count": 0,
+      "epss_elevated_count": 0,
+      "top_cwes": [
+        [
+          "CWE-918",
+          5
+        ],
+        [
+          "CWE-407",
+          4
+        ],
+        [
+          "CWE-770",
+          3
+        ],
+        [
+          "CWE-20",
+          3
+        ],
+        [
+          "CWE-134",
+          2
+        ]
+      ]
+    },
+    {
       "name": "Zabbix",
       "assigner_org_id": "72de3e22-0555-4a0d-ae81-9249e0f0a1e8",
       "count": 26,
-      "rank": 190,
+      "rank": 191,
       "first_cve_date": "2026-03-06T08:24:15.428Z",
       "last_cve_date": "2026-10-05T10:29:43.438Z",
       "years_active": 5,
@@ -10216,7 +10270,7 @@
       "name": "Hitachi Energy",
       "assigner_org_id": "e383dce4-0c27-4495-91c4-0db157728d17",
       "count": 25,
-      "rank": 191,
+      "rank": 192,
       "first_cve_date": "2026-01-28T09:02:21.430Z",
       "last_cve_date": "2026-12-15T11:39:07.601Z",
       "years_active": 6,
@@ -10269,7 +10323,7 @@
       "name": "Arm",
       "assigner_org_id": "56a131ea-b967-4a0d-a41e-5f3549952846",
       "count": 25,
-      "rank": 192,
+      "rank": 193,
       "first_cve_date": "2026-01-14T10:58:44.342Z",
       "last_cve_date": "2026-12-08T16:59:38.183Z",
       "years_active": 4,
@@ -10323,7 +10377,7 @@
       "name": "Zoom",
       "assigner_org_id": "99b9af0d-a833-4a5d-9e2f-8b1324f35351",
       "count": 25,
-      "rank": 193,
+      "rank": 194,
       "first_cve_date": "2026-01-20T13:57:44.803Z",
       "last_cve_date": "2026-11-10T15:35:24.732Z",
       "years_active": 6,
@@ -10377,7 +10431,7 @@
       "name": "ERIC",
       "assigner_org_id": "85b1779b-6ecd-4f52-bcc5-73eac4659dcf",
       "count": 24,
-      "rank": 194,
+      "rank": 195,
       "first_cve_date": "2026-03-25T12:54:46.406Z",
       "last_cve_date": "2026-12-10T13:04:30.357Z",
       "years_active": 3,
@@ -10431,7 +10485,7 @@
       "name": "GEN",
       "assigner_org_id": "dbd8429d-f261-4b1e-94cc-ae3132817e2e",
       "count": 24,
-      "rank": 195,
+      "rank": 196,
       "first_cve_date": "2026-06-12T21:59:52.538Z",
       "last_cve_date": "2026-11-06T16:01:42.131Z",
       "years_active": 5,
@@ -10483,7 +10537,7 @@
       "name": "checkpoint",
       "assigner_org_id": "897c38be-0345-43cd-b6cf-fe179e0c4f45",
       "count": 24,
-      "rank": 196,
+      "rank": 197,
       "first_cve_date": "2026-01-14T14:30:48.630Z",
       "last_cve_date": "2026-12-15T14:06:56.221Z",
       "years_active": 10,
@@ -10537,7 +10591,7 @@
       "name": "AHA",
       "assigner_org_id": "26969f82-7e87-44d8-9cb5-f6fb926ddd43",
       "count": 24,
-      "rank": 197,
+      "rank": 198,
       "first_cve_date": "2026-02-27T04:28:46.955Z",
       "last_cve_date": "2026-12-07T12:37:17.097Z",
       "years_active": 4,
@@ -10583,60 +10637,6 @@
         [
           "CWE-353",
           1
-        ]
-      ]
-    },
-    {
-      "name": "Pydantic",
-      "assigner_org_id": "7cec5f2f-3032-4006-8740-31f605ffab5f",
-      "count": 24,
-      "rank": 198,
-      "first_cve_date": "2026-11-19T14:16:31.556Z",
-      "last_cve_date": "2026-12-24T16:16:30.030Z",
-      "years_active": 1,
-      "first_cve_year": 2026,
-      "last_cve_year": 2026,
-      "is_official": true,
-      "activity_status": "Active",
-      "cna_types": [
-        "Vendor"
-      ],
-      "severity_distribution": {
-        "Medium": 18,
-        "Low": 2,
-        "Critical": 2,
-        "High": 2
-      },
-      "top_cwe_types": {
-        "CWE-918": 5,
-        "CWE-407": 3,
-        "CWE-20": 3,
-        "CWE-770": 2,
-        "CWE-134": 2
-      },
-      "kev_count": 0,
-      "epss_high_count": 0,
-      "epss_elevated_count": 0,
-      "top_cwes": [
-        [
-          "CWE-918",
-          5
-        ],
-        [
-          "CWE-407",
-          3
-        ],
-        [
-          "CWE-20",
-          3
-        ],
-        [
-          "CWE-770",
-          2
-        ],
-        [
-          "CWE-134",
-          2
         ]
       ]
     },
@@ -13359,10 +13359,63 @@
       ]
     },
     {
+      "name": "Kaspersky",
+      "assigner_org_id": "e45d732a-8f6b-4b6b-be76-7420f6a2b988",
+      "count": 13,
+      "rank": 250,
+      "first_cve_date": "2026-05-15T07:30:29.287Z",
+      "last_cve_date": "2026-12-29T16:42:01.877Z",
+      "years_active": 10,
+      "first_cve_year": 2017,
+      "last_cve_year": 2026,
+      "is_official": true,
+      "activity_status": "Active",
+      "cna_types": [
+        "Vendor"
+      ],
+      "severity_distribution": {
+        "High": 5,
+        "Critical": 5,
+        "Medium": 3
+      },
+      "top_cwe_types": {
+        "CWE-276": 3,
+        "CWE-306": 2,
+        "CWE-367": 1,
+        "CWE-305": 1,
+        "CWE-676": 1
+      },
+      "kev_count": 3,
+      "epss_high_count": 0,
+      "epss_elevated_count": 2,
+      "top_cwes": [
+        [
+          "CWE-276",
+          3
+        ],
+        [
+          "CWE-306",
+          2
+        ],
+        [
+          "CWE-367",
+          1
+        ],
+        [
+          "CWE-305",
+          1
+        ],
+        [
+          "CWE-676",
+          1
+        ]
+      ]
+    },
+    {
       "name": "Supermicro",
       "assigner_org_id": "def9a96e-e099-41a9-bfac-30fd4f82c411",
       "count": 13,
-      "rank": 250,
+      "rank": 251,
       "first_cve_date": "2026-01-16T08:36:33.739Z",
       "last_cve_date": "2026-10-27T08:15:32.294Z",
       "years_active": 2,
@@ -13416,7 +13469,7 @@
       "name": "SRA",
       "assigner_org_id": "57dba5dd-1a03-47f6-8b36-e84e47d335d8",
       "count": 13,
-      "rank": 251,
+      "rank": 252,
       "first_cve_date": "2026-01-20T21:36:00.681Z",
       "last_cve_date": "2026-12-22T14:16:52.891Z",
       "years_active": 3,
@@ -13469,7 +13522,7 @@
       "name": "AMI",
       "assigner_org_id": "7e9044f1-7f56-4c38-8864-c0c7302263d6",
       "count": 13,
-      "rank": 252,
+      "rank": 253,
       "first_cve_date": "2026-09-08T14:02:30.089Z",
       "last_cve_date": "2026-12-08T15:45:58.259Z",
       "years_active": 4,
@@ -13521,7 +13574,7 @@
       "name": "ZUSO ART",
       "assigner_org_id": "256c161b-b921-402b-8c3b-c6c9c14d5d88",
       "count": 13,
-      "rank": 253,
+      "rank": 254,
       "first_cve_date": "2026-01-30T03:48:28.100Z",
       "last_cve_date": "2026-09-29T08:46:47.104Z",
       "years_active": 5,
@@ -13573,7 +13626,7 @@
       "name": "Hackrate",
       "assigner_org_id": "7004884b-51e2-48e8-b4a2-5ca29e80453e",
       "count": 13,
-      "rank": 254,
+      "rank": 255,
       "first_cve_date": "2026-02-11T14:49:44.991Z",
       "last_cve_date": "2026-12-10T21:44:04.630Z",
       "years_active": 1,
@@ -13626,7 +13679,7 @@
       "name": "OpenNMS",
       "assigner_org_id": "70b007e9-5235-4ee5-90b5-a71a81beeda0",
       "count": 13,
-      "rank": 255,
+      "rank": 256,
       "first_cve_date": "2026-08-13T04:47:25.584Z",
       "last_cve_date": "2026-12-10T19:26:07.880Z",
       "years_active": 4,
@@ -13679,7 +13732,7 @@
       "name": "Zscaler",
       "assigner_org_id": "73c6f63b-efac-410d-a0a9-569700f85a04",
       "count": 13,
-      "rank": 256,
+      "rank": 257,
       "first_cve_date": "2026-02-23T16:12:52.917Z",
       "last_cve_date": "2026-09-28T12:54:52.446Z",
       "years_active": 6,
@@ -13732,7 +13785,7 @@
       "name": "NEC",
       "assigner_org_id": "f2760a35-e0d8-4637-ac4c-cc1a2de3e282",
       "count": 13,
-      "rank": 257,
+      "rank": 258,
       "first_cve_date": "2026-03-27T11:46:26.310Z",
       "last_cve_date": "2026-12-25T05:29:37.180Z",
       "years_active": 6,
@@ -13785,7 +13838,7 @@
       "name": "BLSOPS",
       "assigner_org_id": "27b6da8a-f51d-48d9-9eef-9b7f3405d20d",
       "count": 13,
-      "rank": 258,
+      "rank": 259,
       "first_cve_date": "2026-02-06T16:22:28.282Z",
       "last_cve_date": "2026-12-17T17:00:01.365Z",
       "years_active": 4,
@@ -13839,7 +13892,7 @@
       "name": "FSI",
       "assigner_org_id": "09832df1-09c1-45b4-8a85-16c601d30feb",
       "count": 13,
-      "rank": 259,
+      "rank": 260,
       "first_cve_date": "2026-05-21T08:07:48.088Z",
       "last_cve_date": "2026-12-28T04:28:16.425Z",
       "years_active": 2,
@@ -13892,7 +13945,7 @@
       "name": "Eaton",
       "assigner_org_id": "63703b7d-23e2-41ef-94b3-a3c6333f7759",
       "count": 13,
-      "rank": 260,
+      "rank": 261,
       "first_cve_date": "2026-02-09T05:39:22.834Z",
       "last_cve_date": "2026-10-27T11:32:04.448Z",
       "years_active": 7,
@@ -13944,7 +13997,7 @@
       "name": "Insyde",
       "assigner_org_id": "8338d8cb-57f7-4252-abc0-96fd13e98d21",
       "count": 12,
-      "rank": 261,
+      "rank": 262,
       "first_cve_date": "2026-01-14T01:13:33.407Z",
       "last_cve_date": "2026-09-09T03:59:11.348Z",
       "years_active": 2,
@@ -13997,7 +14050,7 @@
       "name": "flexera",
       "assigner_org_id": "44d08088-2bea-4760-83a6-1e9be26b15ab",
       "count": 12,
-      "rank": 262,
+      "rank": 263,
       "first_cve_date": "2026-06-19T12:59:51.822Z",
       "last_cve_date": "2026-12-18T02:29:29.499Z",
       "years_active": 21,
@@ -14050,7 +14103,7 @@
       "name": "Delinea",
       "assigner_org_id": "1443cd92-d354-46d2-9290-d812316ca43a",
       "count": 12,
-      "rank": 263,
+      "rank": 264,
       "first_cve_date": "2026-01-27T19:46:04.677Z",
       "last_cve_date": "2026-10-30T19:47:31.936Z",
       "years_active": 3,
@@ -14103,7 +14156,7 @@
       "name": "Citrix",
       "assigner_org_id": "e437aed5-38e0-4fa3-a98b-cb73e7acaec6",
       "count": 12,
-      "rank": 264,
+      "rank": 265,
       "first_cve_date": "2026-07-14T12:49:17.998Z",
       "last_cve_date": "2026-12-10T15:02:34.316Z",
       "years_active": 5,
@@ -14155,7 +14208,7 @@
       "name": "Vim",
       "assigner_org_id": "1ac3178b-115c-4b7b-8719-4d2aa83a04a2",
       "count": 12,
-      "rank": 265,
+      "rank": 266,
       "first_cve_date": "2026-12-17T21:17:40.532Z",
       "last_cve_date": "2026-12-27T22:46:05.805Z",
       "years_active": 1,
@@ -14199,59 +14252,6 @@
         ],
         [
           "CWE-822",
-          1
-        ]
-      ]
-    },
-    {
-      "name": "Kaspersky",
-      "assigner_org_id": "e45d732a-8f6b-4b6b-be76-7420f6a2b988",
-      "count": 11,
-      "rank": 266,
-      "first_cve_date": "2026-05-15T07:30:29.287Z",
-      "last_cve_date": "2026-11-11T14:00:01.991Z",
-      "years_active": 10,
-      "first_cve_year": 2017,
-      "last_cve_year": 2026,
-      "is_official": true,
-      "activity_status": "Active",
-      "cna_types": [
-        "Vendor"
-      ],
-      "severity_distribution": {
-        "High": 4,
-        "Critical": 5,
-        "Medium": 2
-      },
-      "top_cwe_types": {
-        "CWE-306": 2,
-        "CWE-367": 1,
-        "CWE-305": 1,
-        "CWE-676": 1,
-        "CWE-340": 1
-      },
-      "kev_count": 3,
-      "epss_high_count": 0,
-      "epss_elevated_count": 2,
-      "top_cwes": [
-        [
-          "CWE-306",
-          2
-        ],
-        [
-          "CWE-367",
-          1
-        ],
-        [
-          "CWE-305",
-          1
-        ],
-        [
-          "CWE-676",
-          1
-        ],
-        [
-          "CWE-340",
           1
         ]
       ]
@@ -21855,6 +21855,42 @@
       "top_cwes": [
         [
           "CWE-306",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Wiz",
+      "assigner_org_id": "9947ef80-c5d5-474a-bbab-97341a59000e",
+      "count": 1,
+      "rank": 443,
+      "first_cve_date": "2026-12-29T08:59:21.259Z",
+      "last_cve_date": "2026-12-29T08:59:21.259Z",
+      "years_active": 3,
+      "first_cve_year": 2024,
+      "last_cve_year": 2026,
+      "is_official": true,
+      "activity_status": "Active",
+      "cna_types": [
+        "Vendor"
+      ],
+      "severity_distribution": {
+        "High": 1
+      },
+      "top_cwe_types": {
+        "CWE-122": 1,
+        "CWE-787": 1
+      },
+      "kev_count": 0,
+      "epss_high_count": 0,
+      "epss_elevated_count": 0,
+      "top_cwes": [
+        [
+          "CWE-122",
+          1
+        ],
+        [
+          "CWE-787",
           1
         ]
       ]

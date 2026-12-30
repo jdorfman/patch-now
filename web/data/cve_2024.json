@@ -710,7 +710,7 @@
       }
     },
     "epss_summary": {
-      "epss_gt_0_1": 956,
+      "epss_gt_0_1": 957,
       "epss_gt_0_5": 342,
       "epss_gt_0_9": 89
     }
@@ -891,11 +891,11 @@
     "vulnerability_status": [
       {
         "status": "Analyzed",
-        "count": 17615
+        "count": 17614
       },
       {
         "status": "Modified",
-        "count": 14571
+        "count": 14572
       },
       {
         "status": "Deferred",
@@ -987,7 +987,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-12-29T00:56:27.884503",
+    "processed_at": "2026-12-30T00:46:44.033551",
     "data_source": "data/cache/nvd.json"
   }
 }

@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-29T01:03:59.118508Z",
-  "catalog_version": "2026.12.28",
-  "total_kev_cves": 1870,
+  "generated_at": "2026-12-30T00:54:36.477851Z",
+  "catalog_version": "2026.12.29",
+  "total_kev_cves": 1874,
   "statistics": {
-    "added_last_30_days": 62,
-    "added_last_90_days": 141,
+    "added_last_30_days": 66,
+    "added_last_90_days": 144,
     "ransomware_associated": 366
   },
   "by_year_added": {
@@ -13,7 +13,7 @@
     "2023": 187,
     "2024": 186,
     "2025": 245,
-    "2026": 386
+    "2026": 390
   },
   "by_year_cve": {
     "2002": 1,
@@ -33,13 +33,13 @@
     "2017": 86,
     "2018": 89,
     "2019": 119,
-    "2020": 146,
+    "2020": 147,
     "2021": 216,
     "2022": 135,
     "2023": 169,
     "2024": 170,
     "2025": 197,
-    "2026": 279
+    "2026": 282
   },
   "by_year_published": {
     "2002": 1,
@@ -59,13 +59,13 @@
     "2017": 89,
     "2018": 76,
     "2019": 129,
-    "2020": 146,
+    "2020": 147,
     "2021": 215,
     "2022": 134,
     "2023": 169,
     "2024": 165,
     "2025": 206,
-    "2026": 289
+    "2026": 291
   },
   "timeline": {
     "2021-11": 291,
@@ -129,7 +129,7 @@
     "2026-09": 43,
     "2026-10": 36,
     "2026-11": 44,
-    "2026-12": 60
+    "2026-12": 64
   },
   "top_vendors": [
     [
@@ -298,7 +298,7 @@
   "top_cwes": [
     [
       "CWE-78",
-      123
+      124
     ],
     [
       "CWE-20",
@@ -322,7 +322,7 @@
     ],
     [
       "CWE-94",
-      76
+      78
     ],
     [
       "CWE-502",
@@ -378,6 +378,38 @@
     ]
   ],
   "recent_additions": [
+    {
+      "cve_id": "CVE-2026-161211",
+      "vendor": "Validator",
+      "product": "Nu.Validator",
+      "date_added": "2026-12-29",
+      "due_date": "2027-01-01",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-52728",
+      "vendor": "pluginsGLPI",
+      "product": "GenericObject",
+      "date_added": "2026-12-29",
+      "due_date": "2027-01-01",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2020-15175",
+      "vendor": "GLPI Project / Teclib",
+      "product": "GLPI",
+      "date_added": "2026-12-29",
+      "due_date": "2027-01-01",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-149358",
+      "vendor": "CAREL",
+      "product": "boss Supervisors",
+      "date_added": "2026-12-29",
+      "due_date": "2027-01-01",
+      "ransomware": "Unknown"
+    },
     {
       "cve_id": "CVE-2026-152654",
       "vendor": "SonicWall",
@@ -504,38 +536,6 @@
       "product": "MiCollab",
       "date_added": "2026-12-18",
       "due_date": "2026-12-21",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-155117",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "date_added": "2026-12-18",
-      "due_date": "2026-12-21",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-155111",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "date_added": "2026-12-18",
-      "due_date": "2026-12-21",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-155112",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "date_added": "2026-12-18",
-      "due_date": "2026-12-21",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-151754",
-      "vendor": "Barracuda Networks",
-      "product": "Email Security Gateway (ESG)",
-      "date_added": "2026-12-17",
-      "due_date": "2026-12-20",
       "ransomware": "Unknown"
     }
   ]

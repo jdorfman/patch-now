@@ -721,7 +721,7 @@
       }
     },
     "epss_summary": {
-      "epss_gt_0_1": 867,
+      "epss_gt_0_1": 869,
       "epss_gt_0_5": 205,
       "epss_gt_0_9": 66
     }
@@ -902,7 +902,7 @@
     "vulnerability_status": [
       {
         "status": "Analyzed",
-        "count": 23517
+        "count": 23516
       },
       {
         "status": "Deferred",
@@ -910,7 +910,7 @@
       },
       {
         "status": "Modified",
-        "count": 6673
+        "count": 6674
       },
       {
         "status": "Undergoing Analysis",
@@ -929,7 +929,7 @@
       },
       {
         "tag": "Patch",
-        "count": 25960
+        "count": 25961
       },
       {
         "tag": "Exploit",
@@ -973,7 +973,7 @@
       },
       {
         "tag": "US Government Resource",
-        "count": 433
+        "count": 434
       },
       {
         "tag": "Not Applicable",
@@ -1002,7 +1002,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-12-29T00:56:28.818153",
+    "processed_at": "2026-12-30T00:46:44.945013",
     "data_source": "data/cache/nvd.json"
   }
 }
