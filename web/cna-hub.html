@@ -114,7 +114,7 @@ and how well their names line up with the official registry.</p>
 <script>
 CVE.page(async () => {
   const { fmt, chart, el } = CVE;
-  const YR = 2026;
+  const YR = 2027;
   const d = await CVE.json('cna_analysis.json');
   const list = d.cna_list || [];
   const total = list.reduce((s, c) => s + c.count, 0);

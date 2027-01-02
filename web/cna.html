@@ -72,7 +72,7 @@
   <h1>CVEs by publisher</h1>
   <span class="note">CVE Numbering Authorities</span>
   <span style="margin-left:auto"><span class="seg" id="scope">
-    <button data-scope="year" class="on">2026</button>
+    <button data-scope="year" class="on">2027</button>
     <button data-scope="all">All time</button>
   </span></span>
 </div>
@@ -128,7 +128,7 @@ names line up with the official registry.</p>
 <script>
 CVE.page(async () => {
   const { fmt, chart, el, table } = CVE;
-  const YR = 2026;
+  const YR = 2027;
   const d = await CVE.json('cna_analysis.json');
   const list = d.cna_list || [];
   let scope = 'year';

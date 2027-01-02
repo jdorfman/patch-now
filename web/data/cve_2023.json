@@ -453,8 +453,8 @@
       "score_distribution": {
         "8.5": 86,
         "6.5": 41,
-        "7.5": 32,
         "8.7": 5,
+        "7.5": 32,
         "7.4": 5,
         "5.3": 35,
         "7.1": 22,
@@ -645,7 +645,7 @@
       }
     },
     "epss_summary": {
-      "epss_gt_0_1": 975,
+      "epss_gt_0_1": 976,
       "epss_gt_0_5": 395,
       "epss_gt_0_9": 93
     }
@@ -914,7 +914,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-12-30T00:46:43.174448",
+    "processed_at": "2027-01-02T06:34:21.208201",
     "data_source": "data/cache/nvd.json"
   }
 }

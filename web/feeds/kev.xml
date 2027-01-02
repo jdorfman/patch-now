@@ -3,10 +3,91 @@
   <id>tag:patch-now.justindorfman.com,2026:feeds/kev</id>
   <title>Patch Now!: new KEV additions</title>
   <subtitle>Each CVE CISA adds to its Known Exploited Vulnerabilities list, with its due date and fix.</subtitle>
-  <updated>2026-12-29T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <link rel="self" href="https://patch-now.justindorfman.com/feeds/kev.xml"/>
   <link rel="alternate" href="https://patch-now.justindorfman.com/"/>
   <author><name>Patch Now!</name></author>
+  <entry>
+    <id>tag:patch-now.justindorfman.com,2026-12-31:kev/CVE-2026-160777</id>
+    <title>usehalo halopsa: CVE-2026-160777 added to KEV, due Jan 3</title>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-160777"/>
+    <category term="usehalo"/>
+    <link rel="related" title="Fix" href="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"/>
+    <content type="html">&lt;p&gt;CVSS 9.3, EPSS 8.5% (higher than 95.4% of CVEs), Auth Bypass via Alternate Path.&lt;/p&gt;&lt;p&gt;HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability in the /api/Tickets endpoint, where setting the S…&lt;/p&gt;&lt;p&gt;&lt;a href="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-160777"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:patch-now.justindorfman.com,2026-12-30:kev/CVE-2026-149566</id>
+    <title>VMware vcenter server: CVE-2026-149566 added to KEV, due Jan 2</title>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-149566"/>
+    <category term="VMware"/>
+    <link rel="related" title="Fix" href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"/>
+    <content type="html">&lt;p&gt;CVSS 7.2, EPSS 4.5% (higher than 92.1% of CVEs), OS Command Injection.&lt;/p&gt;&lt;p&gt;VMware vCenter contains an authenticated command-injection vulnerability in the sendmail workflow. A malicious actor with network access to vCenter and adminis…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-149566"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:patch-now.justindorfman.com,2026-12-30:kev/CVE-2026-160619</id>
+    <title>PaperCut papercut mf: CVE-2026-160619 added to KEV, due Jan 2</title>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-160619"/>
+    <category term="PaperCut"/>
+    <link rel="related" title="Fix" href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"/>
+    <content type="html">&lt;p&gt;CVSS 9.2, EPSS 3.9% (higher than 90.9% of CVEs), Unsafe Deserialization.&lt;/p&gt;&lt;p&gt;Under some circumstances, a PaperCut MF device integration will deserialize untrusted data. This allows an unauthenticated attacker with network access and the…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-160619"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:patch-now.justindorfman.com,2026-12-30:kev/CVE-2026-13403</id>
+    <title>Trellix endpoint security hx server: CVE-2026-13403 added to KEV, due Jan 2</title>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-13403"/>
+    <category term="Trellix"/>
+    <link rel="related" title="Fix" href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/"/>
+    <content type="html">&lt;p&gt;CVSS 10.0, EPSS 3.2% (higher than 88.8% of CVEs), Server-Side Request Forgery (SSRF).&lt;/p&gt;&lt;p&gt;An unauthenticated user executes arbitrary commands on the Trellix HX Console 10.0.5, it exposes a PDF generation endpoint and that can be accessed without aut…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-13403"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:patch-now.justindorfman.com,2026-12-30:kev/CVE-2026-94182</id>
+    <title>PaperCut papercut mf: CVE-2026-94182 added to KEV, due Jan 2</title>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-94182"/>
+    <category term="PaperCut"/>
+    <link rel="related" title="Fix" href="https://www.papercut.com/kb/Main/security-bulletin-dec-2026/"/>
+    <content type="html">&lt;p&gt;CVSS 9.3, EPSS 1.7% (higher than 78.6% of CVEs), CWE-1390.&lt;/p&gt;&lt;p&gt;A weak authentication vulnerability exists in PaperCut NG/MF’s XML-RPC system. Under some circumstances an attacker can obtain a valid token which may then be…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.papercut.com/kb/Main/security-bulletin-dec-2026/"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-94182"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:patch-now.justindorfman.com,2026-12-30:kev/CVE-2026-107105</id>
+    <title>Trellix endpoint security hx server: CVE-2026-107105 added to KEV, due Jan 2</title>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-107105"/>
+    <category term="Trellix"/>
+    <link rel="related" title="Fix" href="https://www.trellix.com/trust/information-security/security-advisory/"/>
+    <content type="html">&lt;p&gt;CVSS 9.2, EPSS 1.4% (higher than 74.2% of CVEs), Auth Bypass via Alternate Path.&lt;/p&gt;&lt;p&gt;An unauthenticated remote attacker with access to an HX Console 10.0.5, may send specially-crafted data to the HX console which bypasses all authorization cont…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.trellix.com/trust/information-security/security-advisory/"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-107105"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:patch-now.justindorfman.com,2026-12-30:kev/CVE-2026-107101</id>
+    <title>Trellix endpoint security hx server: CVE-2026-107101 added to KEV, due Jan 2</title>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-107101"/>
+    <category term="Trellix"/>
+    <link rel="related" title="Fix" href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/"/>
+    <content type="html">&lt;p&gt;CVSS 9.2, EPSS 1.3% (higher than 73.2% of CVEs), Auth Bypass by Spoofing.&lt;/p&gt;&lt;p&gt;An authentication bypass via host header injection vulnerability, exists in HX version 10.0.5. It leads to the attacker gaining the protected information.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-107101"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:patch-now.justindorfman.com,2026-12-30:kev/CVE-2026-160618</id>
+    <title>PaperCut papercut mf: CVE-2026-160618 added to KEV, due Jan 13</title>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-160618"/>
+    <category term="PaperCut"/>
+    <link rel="related" title="Fix" href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"/>
+    <content type="html">&lt;p&gt;CVSS 5.9, EPSS 1.0% (higher than 65.5% of CVEs), External Control of File Name or Path.&lt;/p&gt;&lt;p&gt;PaperCut MF does not adequately validate the destination folder supplied with scan jobs submitted through an external API. On servers with a scan-to-folder act…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-160618"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:patch-now.justindorfman.com,2026-12-30:kev/CVE-2026-160616</id>
+    <title>PaperCut papercut mf: CVE-2026-160616 added to KEV, due Jan 13</title>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-160616"/>
+    <category term="PaperCut"/>
+    <link rel="related" title="Fix" href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"/>
+    <content type="html">&lt;p&gt;CVSS 7.1, EPSS 1.0% (higher than 64.3% of CVEs), CWE-1220.&lt;/p&gt;&lt;p&gt;An external API in PaperCut MF/NG doesn’t enforce all permission checks. This can allow an authenticated, non-privileged attacker with network access to the AP…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-160616"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-29:kev/CVE-2020-15175</id>
     <title>GLPI glpi: CVE-2020-15175 added to KEV, due Jan 1</title>
@@ -14,7 +95,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2020-15175"/>
     <category term="GLPI"/>
     <link rel="related" title="Fix" href="https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp"/>
-    <content type="html">&lt;p&gt;CVSS 7.4, EPSS 69.9% (higher than 99.4% of CVEs), CWE-552.&lt;/p&gt;&lt;p&gt;In GLPI before version 9.5.2, the `​pluginimage.send.php​` endpoint allows a user to specify an image from a plugin. The parameters can be maliciously crafted…&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2020-15175"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 7.4, EPSS 69.8% (higher than 99.4% of CVEs), CWE-552.&lt;/p&gt;&lt;p&gt;In GLPI before version 9.5.2, the `​pluginimage.send.php​` endpoint allows a user to specify an image from a plugin. The parameters can be maliciously crafted…&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2020-15175"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-29:kev/CVE-2026-161211</id>
@@ -23,7 +104,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-161211"/>
     <category term="validator"/>
     <link rel="related" title="Fix" href="https://github.com/validator/validator/releases/tag/26.12.22"/>
-    <content type="html">&lt;p&gt;CVSS 9.8, EPSS 3.0% (higher than 88.0% of CVEs), External Control of File Name or Path.&lt;/p&gt;&lt;p&gt;The Nu Html Checker (vnu) checks HTML, CSS, and SVG documents for conformance. Prior to 26.12.22, web-service deployments using nu.validator.servlet.Main, vnu.war, or the Docker image accepted untrusted schema locations through the schema and preset request parameters. The checker fetched and compiled the referenced schemas. When processing Schematron schemas with bundled Saxon 9.1, an unauthenticated remote attacker could execute commands with the checker service account’s privileges or disclose local files readable by that account. The nu.validator:validator Maven artifact with its declared Saxon-HE dependency blocks command execution through Java extensions but remains affected by local-file disclosure. Standalone command-line use is not affected when only a trusted operator selects schemas, but services that pass untrusted schema locations to the command-line checker or SimpleDocumentValidator are affected. This issue is fixed in version 26.12.22.&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/validator/validator/releases/tag/26.12.22"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-161211"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading npm package &lt;code&gt;vnu-jar&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-161211"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.8, EPSS 6.3% (higher than 94.0% of CVEs), External Control of File Name or Path.&lt;/p&gt;&lt;p&gt;The Nu Html Checker (vnu) checks HTML, CSS, and SVG documents for conformance. Prior to 26.12.22, web-service deployments using nu.validator.servlet.Main, vnu.war, or the Docker image accepted untrusted schema locations through the schema and preset request parameters. The checker fetched and compiled the referenced schemas. When processing Schematron schemas with bundled Saxon 9.1, an unauthenticated remote attacker could execute commands with the checker service account’s privileges or disclose local files readable by that account. The nu.validator:validator Maven artifact with its declared Saxon-HE dependency blocks command execution through Java extensions but remains affected by local-file disclosure. Standalone command-line use is not affected when only a trusted operator selects schemas, but services that pass untrusted schema locations to the command-line checker or SimpleDocumentValidator are affected. This issue is fixed in version 26.12.22.&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/validator/validator/releases/tag/26.12.22"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-161211"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading npm package &lt;code&gt;vnu-jar&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-161211"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-29:kev/CVE-2026-52728</id>
@@ -32,7 +113,16 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-52728"/>
     <category term="GLPI"/>
     <link rel="related" title="Fix" href="https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5"/>
-    <content type="html">&lt;p&gt;CVSS 8.9, EPSS 0.7% (higher than 54.2% of CVEs), OS Command Injection.&lt;/p&gt;&lt;p&gt;GenericObject is a plugin for GLPI that lets users define and manage custom asset types. In versions 2.12.0 through 2.14.14, the GLPI GenericObject plugin inco…&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-52728"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 8.9, EPSS 2.1% (higher than 83.0% of CVEs), OS Command Injection.&lt;/p&gt;&lt;p&gt;GenericObject is a plugin for GLPI that lets users define and manage custom asset types. In versions 2.12.0 through 2.14.14, the GLPI GenericObject plugin inco…&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-52728"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:patch-now.justindorfman.com,2026-12-29:kev/CVE-2026-149358</id>
+    <title>CAREL Industries S.p.A. boss: CVE-2026-149358 added to KEV, due Jan 1</title>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-149358"/>
+    <category term="CAREL Industries S.p.A."/>
+    <link rel="related" title="Fix" href="https://cmslr.carel.com/documents/d/global/202673_security_advisory"/>
+    <content type="html">&lt;p&gt;CVSS 9.3, CWE-1391.&lt;/p&gt;&lt;p&gt;CAREL boss, boss one and boss micro before Service Pack 1.15.0, and CAREL boss mini before Service Pack 1.15.0 hotfix 20260501, contain a built-in privileged s…&lt;/p&gt;&lt;p&gt;&lt;a href="https://cmslr.carel.com/documents/d/global/202673_security_advisory"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-149358"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-28:kev/CVE-2026-139968</id>
@@ -41,7 +131,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-139968"/>
     <category term="Six Apart"/>
     <link rel="related" title="Fix" href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"/>
-    <content type="html">&lt;p&gt;CVSS 9.3, EPSS 8.8% (higher than 95.5% of CVEs), Code Injection.&lt;/p&gt;&lt;p&gt;Movable Type contains a code injection vulnerability, which may allow a remote unauthenticated attacker to execute arbitrary Perl code.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-139968"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.3, EPSS 10.9% (higher than 96.1% of CVEs), Code Injection.&lt;/p&gt;&lt;p&gt;Movable Type contains a code injection vulnerability, which may allow a remote unauthenticated attacker to execute arbitrary Perl code.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-139968"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-28:kev/CVE-2026-152654</id>
@@ -50,7 +140,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-152654"/>
     <category term="SonicWall"/>
     <link rel="related" title="Fix" href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"/>
-    <content type="html">&lt;p&gt;CVSS 9.8, EPSS 2.7% (higher than 86.6% of CVEs), Auth Bypass via Alternate Path.&lt;/p&gt;&lt;p&gt;The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, u…&lt;/p&gt;&lt;p&gt;&lt;a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-152654"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.8, EPSS 7.4% (higher than 94.8% of CVEs), Auth Bypass via Alternate Path.&lt;/p&gt;&lt;p&gt;The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, u…&lt;/p&gt;&lt;p&gt;&lt;a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-152654"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-28:kev/CVE-2026-155261</id>
@@ -59,7 +149,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-155261"/>
     <category term="Rocket Software"/>
     <link rel="related" title="Fix" href="https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712"/>
-    <content type="html">&lt;p&gt;CVSS 6.9, EPSS 1.4% (higher than 74.1% of CVEs), CWE-441.&lt;/p&gt;&lt;p&gt;Rocket Terminal Emulator Web Edition (RTE Web) and Rocket Web Deployment Manager (WDM) allow a remote, unauthenticated attacker to proxy WebSocket TCP connecti…&lt;/p&gt;&lt;p&gt;&lt;a href="https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-155261"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 6.9, EPSS 1.6% (higher than 77.4% of CVEs), CWE-441.&lt;/p&gt;&lt;p&gt;Rocket Terminal Emulator Web Edition (RTE Web) and Rocket Web Deployment Manager (WDM) allow a remote, unauthenticated attacker to proxy WebSocket TCP connecti…&lt;/p&gt;&lt;p&gt;&lt;a href="https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-155261"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-23:kev/CVE-2026-125615</id>
@@ -86,7 +176,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-156442"/>
     <category term="Quantum"/>
     <link rel="related" title="Fix" href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv"/>
-    <content type="html">&lt;p&gt;CVSS 7.7, EPSS 2.2% (higher than 83.4% of CVEs), SQL Injection.&lt;/p&gt;&lt;p&gt;Quantum CatDV Server before 10.8.1 allows authenticated users to degrade confidentiality and integrity via the network, as exploited in the wild in December 20…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-156442"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 7.7, EPSS 2.2% (higher than 83.5% of CVEs), SQL Injection.&lt;/p&gt;&lt;p&gt;Quantum CatDV Server before 10.8.1 allows authenticated users to degrade confidentiality and integrity via the network, as exploited in the wild in December 20…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-156442"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-23:kev/CVE-2026-144980</id>
@@ -95,7 +185,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-144980"/>
     <category term="Six Apart"/>
     <link rel="related" title="Fix" href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"/>
-    <content type="html">&lt;p&gt;CVSS 8.7, EPSS 1.3% (higher than 72.1% of CVEs), CWE-203.&lt;/p&gt;&lt;p&gt;Movable Type contains an observable discrepancy vulnerability, which may allow a remote unauthenticated attacker to obtain sensitive information.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-144980"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 8.7, EPSS 1.3% (higher than 72.2% of CVEs), CWE-203.&lt;/p&gt;&lt;p&gt;Movable Type contains an observable discrepancy vulnerability, which may allow a remote unauthenticated attacker to obtain sensitive information.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-144980"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-22:kev/CVE-2026-138442</id>
@@ -104,7 +194,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-138442"/>
     <category term="ServiceNow"/>
     <link rel="related" title="Fix" href="https://support.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB3241765"/>
-    <content type="html">&lt;p&gt;CVSS 9.3, EPSS 3.3% (higher than 89.3% of CVEs), CWE-470.&lt;/p&gt;&lt;p&gt;ServiceNow has remediated a sandbox escape security issue that was identified in the ServiceNow AI Platform. This issue could enable an unauthenticated user to…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.servicenow.com/kb?id=kb_article_view&amp;amp;sysparm_article=KB3241765"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-138442"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.3, EPSS 3.3% (higher than 89.4% of CVEs), CWE-470.&lt;/p&gt;&lt;p&gt;ServiceNow has remediated a sandbox escape security issue that was identified in the ServiceNow AI Platform. This issue could enable an unauthenticated user to…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.servicenow.com/kb?id=kb_article_view&amp;amp;sysparm_article=KB3241765"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-138442"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-22:kev/CVE-2026-145459</id>
@@ -113,7 +203,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-145459"/>
     <category term="Apple"/>
     <link rel="related" title="Fix" href="https://support.apple.com/en-us/150281"/>
-    <content type="html">&lt;p&gt;CVSS 7.0, EPSS 1.8% (higher than 80.2% of CVEs), SQL Injection.&lt;/p&gt;&lt;p&gt;The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Process…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.apple.com/en-us/150281"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-145459"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 7.0, EPSS 1.8% (higher than 80.3% of CVEs), SQL Injection.&lt;/p&gt;&lt;p&gt;The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Process…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.apple.com/en-us/150281"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-145459"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-18:kev/CVE-2026-146859</id>
@@ -131,7 +221,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-146888"/>
     <category term="Mitel"/>
     <link rel="related" title="Fix" href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"/>
-    <content type="html">&lt;p&gt;CVSS 9.0, EPSS 3.8% (higher than 90.7% of CVEs), OS Command Injection.&lt;/p&gt;&lt;p&gt;A command injection vulnerability in the Audio, Web, and Video (AWV) conferencing component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthent…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-146888"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.0, EPSS 3.8% (higher than 90.8% of CVEs), OS Command Injection.&lt;/p&gt;&lt;p&gt;A command injection vulnerability in the Audio, Web, and Video (AWV) conferencing component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthent…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-146888"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-18:kev/CVE-2026-155112</id>
@@ -140,7 +230,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-155112"/>
     <category term="Mitel"/>
     <link rel="related" title="Fix" href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"/>
-    <content type="html">&lt;p&gt;CVSS 8.8, EPSS 3.1% (higher than 88.6% of CVEs), OS Command Injection.&lt;/p&gt;&lt;p&gt;A command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authentica…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-155112"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 8.8, EPSS 3.1% (higher than 88.7% of CVEs), OS Command Injection.&lt;/p&gt;&lt;p&gt;A command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authentica…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-155112"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-18:kev/CVE-2026-146868</id>
@@ -158,7 +248,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-155111"/>
     <category term="Mitel"/>
     <link rel="related" title="Fix" href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"/>
-    <content type="html">&lt;p&gt;CVSS 8.1, EPSS 1.7% (higher than 79.1% of CVEs), CWE-1188.&lt;/p&gt;&lt;p&gt;A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-155111"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 8.1, EPSS 1.7% (higher than 79.2% of CVEs), CWE-1188.&lt;/p&gt;&lt;p&gt;A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-155111"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-18:kev/CVE-2026-146857</id>
@@ -176,7 +266,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-146879"/>
     <category term="Mitel"/>
     <link rel="related" title="Fix" href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"/>
-    <content type="html">&lt;p&gt;CVSS 6.5, EPSS 1.4% (higher than 73.7% of CVEs), Hard-coded Credentials.&lt;/p&gt;&lt;p&gt;A use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow a…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-146879"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 6.5, EPSS 1.4% (higher than 73.8% of CVEs), Hard-coded Credentials.&lt;/p&gt;&lt;p&gt;A use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow a…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-146879"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-18:kev/CVE-2026-155117</id>
@@ -203,7 +293,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-152070"/>
     <category term="Acronis"/>
     <link rel="related" title="Fix" href="https://security-advisory.acronis.com/advisories/SEC-12765"/>
-    <content type="html">&lt;p&gt;CVSS 8.8, EPSS 0.9% (higher than 62.1% of CVEs), Incorrect Authorization.&lt;/p&gt;&lt;p&gt;Local privilege escalation due to improper authorization in system log collection. The following products are affected: Acronis Backup plugin for cPanel &amp;amp; WHM…&lt;/p&gt;&lt;p&gt;&lt;a href="https://security-advisory.acronis.com/advisories/SEC-12765"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-152070"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 8.8, EPSS 0.9% (higher than 62.2% of CVEs), Incorrect Authorization.&lt;/p&gt;&lt;p&gt;Local privilege escalation due to improper authorization in system log collection. The following products are affected: Acronis Backup plugin for cPanel &amp;amp; WHM…&lt;/p&gt;&lt;p&gt;&lt;a href="https://security-advisory.acronis.com/advisories/SEC-12765"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-152070"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-17:kev/CVE-2026-154269</id>
@@ -230,7 +320,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-133146"/>
     <category term="Ping Identity"/>
     <link rel="related" title="Fix" href="https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"/>
-    <content type="html">&lt;p&gt;CVSS 9.5, EPSS 2.9% (higher than 87.6% of CVEs), CWE-184.&lt;/p&gt;&lt;p&gt;An improper validation vulnerability exists within default, unhardened self-hosted platform deployments of PingAM (including deployments where PingIDM is confi…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-133146"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.5, EPSS 2.9% (higher than 87.7% of CVEs), CWE-184.&lt;/p&gt;&lt;p&gt;An improper validation vulnerability exists within default, unhardened self-hosted platform deployments of PingAM (including deployments where PingIDM is confi…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-133146"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2022-0342</id>
@@ -356,7 +446,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-58073"/>
     <category term="Veeam"/>
     <link rel="related" title="Fix" href="https://www.veeam.com/kb4893"/>
-    <content type="html">&lt;p&gt;CVSS 9.5, EPSS 1.6% (higher than 77.7% of CVEs), Auth Bypass via Alternate Path.&lt;/p&gt;&lt;p&gt;A vulnerability in Veeam Service Provider Console allowing an unauthenticated attacker to impersonate a managed agent andobtain that agent's credentials.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.veeam.com/kb4893"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-58073"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.5, EPSS 1.6% (higher than 77.8% of CVEs), Auth Bypass via Alternate Path.&lt;/p&gt;&lt;p&gt;A vulnerability in Veeam Service Provider Console allowing an unauthenticated attacker to impersonate a managed agent andobtain that agent's credentials.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.veeam.com/kb4893"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-58073"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2025-46337</id>
@@ -365,7 +455,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2025-46337"/>
     <category term="adodb project"/>
     <link rel="related" title="Fix" href="https://github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545"/>
-    <content type="html">&lt;p&gt;CVSS 10.0, EPSS 1.6% (higher than 77.3% of CVEs), SQL Injection.&lt;/p&gt;&lt;p&gt;ADOdb is a PHP database class library that provides abstractions for performing queries and managing databases. Prior to version 5.22.9, improper escaping of a query parameter may allow an attacker to execute arbitrary SQL statements when the code using ADOdb connects to a PostgreSQL database and calls pg_insert_id() with user-supplied data. This issue has been patched in version 5.22.9.&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-46337"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Composer package &lt;code&gt;adodb/adodb-php&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-46337"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 10.0, EPSS 1.6% (higher than 77.4% of CVEs), SQL Injection.&lt;/p&gt;&lt;p&gt;ADOdb is a PHP database class library that provides abstractions for performing queries and managing databases. Prior to version 5.22.9, improper escaping of a query parameter may allow an attacker to execute arbitrary SQL statements when the code using ADOdb connects to a PostgreSQL database and calls pg_insert_id() with user-supplied data. This issue has been patched in version 5.22.9.&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545"&gt;Patch&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-46337"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Composer package &lt;code&gt;adodb/adodb-php&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-46337"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2026-58072</id>
@@ -383,7 +473,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-120017"/>
     <category term="SAP"/>
     <link rel="related" title="Fix" href="https://me.sap.com/notes/3849308"/>
-    <content type="html">&lt;p&gt;CVSS 10.0, EPSS 1.3% (higher than 71.9% of CVEs), Improper Signature Verification.&lt;/p&gt;&lt;p&gt;SAP NetWeaver AS ABAP and ABAP Platform does not perform sufficient verification of incoming authentication assertions under certain configurations. An unauthe…&lt;/p&gt;&lt;p&gt;&lt;a href="https://me.sap.com/notes/3849308"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-120017"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 10.0, EPSS 1.3% (higher than 72.0% of CVEs), Improper Signature Verification.&lt;/p&gt;&lt;p&gt;SAP NetWeaver AS ABAP and ABAP Platform does not perform sufficient verification of incoming authentication assertions under certain configurations. An unauthe…&lt;/p&gt;&lt;p&gt;&lt;a href="https://me.sap.com/notes/3849308"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-120017"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2026-41225</id>
@@ -392,7 +482,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-41225"/>
     <category term="F5"/>
     <link rel="related" title="Fix" href="https://my.f5.com/manage/s/article/K000160916"/>
-    <content type="html">&lt;p&gt;CVSS 8.6, EPSS 0.9% (higher than 60.4% of CVEs), CWE-648.&lt;/p&gt;&lt;p&gt;A vulnerability exists in iControl REST where a highly privileged, authenticated attacker with at least the Manager role can create configuration objects that…&lt;/p&gt;&lt;p&gt;&lt;a href="https://my.f5.com/manage/s/article/K000160916"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-41225"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 8.6, EPSS 0.9% (higher than 61.0% of CVEs), CWE-648.&lt;/p&gt;&lt;p&gt;A vulnerability exists in iControl REST where a highly privileged, authenticated attacker with at least the Manager role can create configuration objects that…&lt;/p&gt;&lt;p&gt;&lt;a href="https://my.f5.com/manage/s/article/K000160916"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-41225"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2025-4123</id>
@@ -410,7 +500,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2025-54249"/>
     <category term="Adobe"/>
     <link rel="related" title="Fix" href="https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html"/>
-    <content type="html">&lt;p&gt;CVSS 6.5, EPSS 28.9% (higher than 98.2% of CVEs), Server-Side Request Forgery (SSRF).&lt;/p&gt;&lt;p&gt;Adobe Experience Manager versions 6.5.23.0 and earlier are affected by a Server-Side Request Forgery (SSRF) vulnerability that could result in a Security featu…&lt;/p&gt;&lt;p&gt;&lt;a href="https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-54249"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 6.5, EPSS 28.9% (higher than 98.3% of CVEs), Server-Side Request Forgery (SSRF).&lt;/p&gt;&lt;p&gt;Adobe Experience Manager versions 6.5.23.0 and earlier are affected by a Server-Side Request Forgery (SSRF) vulnerability that could result in a Security featu…&lt;/p&gt;&lt;p&gt;&lt;a href="https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-54249"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-16:kev/CVE-2024-25608</id>
@@ -428,7 +518,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2024-3157"/>
     <category term="Google"/>
     <link rel="related" title="Fix" href="https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html"/>
-    <content type="html">&lt;p&gt;CVSS 9.6, EPSS 1.9% (higher than 80.8% of CVEs), Out-of-bounds Write.&lt;/p&gt;&lt;p&gt;Out of bounds memory access in Compositing in Google Chrome prior to 123.0.6312.122 allowed a remote attacker who had compromised the GPU process to potentiall…&lt;/p&gt;&lt;p&gt;&lt;a href="https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2024-3157"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.6, EPSS 1.9% (higher than 80.9% of CVEs), Out-of-bounds Write.&lt;/p&gt;&lt;p&gt;Out of bounds memory access in Compositing in Google Chrome prior to 123.0.6312.122 allowed a remote attacker who had compromised the GPU process to potentiall…&lt;/p&gt;&lt;p&gt;&lt;a href="https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2024-3157"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-15:kev/CVE-2026-123903</id>
@@ -482,7 +572,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-147577"/>
     <category term="Fortinet"/>
     <link rel="related" title="Fix" href="https://www.fortiguard.com/psirt/FG-IR-26-290"/>
-    <content type="html">&lt;p&gt;CVSS 9.8, EPSS 12.4% (higher than 96.4% of CVEs), Improper Authentication.&lt;/p&gt;&lt;p&gt;An improper authentication vulnerability in Fortinet FortiAnalyzer 8.0.1 through 8.0.2, FortiAnalyzer 7.6.8, FortiAnalyzer Cloud 8.0.1 through 8.0.2, FortiAnal…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.fortiguard.com/psirt/FG-IR-26-290"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-147577"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.8, EPSS 12.4% (higher than 96.5% of CVEs), Improper Authentication.&lt;/p&gt;&lt;p&gt;An improper authentication vulnerability in Fortinet FortiAnalyzer 8.0.1 through 8.0.2, FortiAnalyzer 7.6.8, FortiAnalyzer Cloud 8.0.1 through 8.0.2, FortiAnal…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.fortiguard.com/psirt/FG-IR-26-290"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-147577"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-10:kev/CVE-2026-0342</id>
@@ -491,7 +581,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-0342"/>
     <category term="Palo Alto Networks"/>
     <link rel="related" title="Fix" href="https://security.paloaltonetworks.com/CVE-2026-0342"/>
-    <content type="html">&lt;p&gt;CVSS 8.3, EPSS 5.1% (higher than 92.8% of CVEs), Improper Signature Verification.&lt;/p&gt;&lt;p&gt;An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS® software allows an unauthenticated user to cause a denial…&lt;/p&gt;&lt;p&gt;&lt;a href="https://security.paloaltonetworks.com/CVE-2026-0342"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-0342"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 8.3, EPSS 5.1% (higher than 92.9% of CVEs), Improper Signature Verification.&lt;/p&gt;&lt;p&gt;An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS® software allows an unauthenticated user to cause a denial…&lt;/p&gt;&lt;p&gt;&lt;a href="https://security.paloaltonetworks.com/CVE-2026-0342"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-0342"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-09:kev/CVE-2026-142748</id>
@@ -518,7 +608,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-131530"/>
     <category term="Cisco"/>
     <link rel="related" title="Fix" href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"/>
-    <content type="html">&lt;p&gt;CVSS 6.5, EPSS 11.9% (higher than 96.3% of CVEs), Eval Injection.&lt;/p&gt;&lt;p&gt;A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbi…&lt;/p&gt;&lt;p&gt;&lt;a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-131530"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 6.5, EPSS 11.9% (higher than 96.4% of CVEs), Eval Injection.&lt;/p&gt;&lt;p&gt;A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbi…&lt;/p&gt;&lt;p&gt;&lt;a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-131530"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-09:kev/CVE-2026-52910</id>
@@ -536,7 +626,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-144435"/>
     <category term="F5"/>
     <link rel="related" title="Fix" href="https://my.f5.com/manage/s/article/K000163962"/>
-    <content type="html">&lt;p&gt;CVSS 8.5, EPSS 5.1% (higher than 92.8% of CVEs), Server-Side Request Forgery (SSRF).&lt;/p&gt;&lt;p&gt;Description: An authenticated attacker with high-level administrative access to the AI Guardrails and Red Team web interface may be able to send HTTP requests…&lt;/p&gt;&lt;p&gt;&lt;a href="https://my.f5.com/manage/s/article/K000163962"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-144435"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 8.5, EPSS 5.1% (higher than 92.9% of CVEs), Server-Side Request Forgery (SSRF).&lt;/p&gt;&lt;p&gt;Description: An authenticated attacker with high-level administrative access to the AI Guardrails and Red Team web interface may be able to send HTTP requests…&lt;/p&gt;&lt;p&gt;&lt;a href="https://my.f5.com/manage/s/article/K000163962"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-144435"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-12-09:kev/CVE-2026-23871</id>
@@ -581,7 +671,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-61500"/>
     <category term="rejetto"/>
     <link rel="related" title="Fix" href="https://github.com/rejetto/hfs/releases/tag/v3.2.1"/>
-    <content type="html">&lt;p&gt;CVSS 9.3, EPSS 64.3% (higher than 99.3% of CVEs), CWE-338.&lt;/p&gt;&lt;p&gt;Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from the non-cryptographic Math.random() generator and discloses outputs of the same generator to unauthenticated clients during login. A remote attacker can collect a small number of login responses, reconstruct the generator's state, recover the signing key, and forge a valid administrator session cookie, leading to full administrative access and remote code execution via the server_code configuration feature.&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/rejetto/hfs/releases/tag/v3.2.1"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-61500"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading npm package &lt;code&gt;hfs&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-61500"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.3, EPSS 66.3% (higher than 99.3% of CVEs), CWE-338.&lt;/p&gt;&lt;p&gt;Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from the non-cryptographic Math.random() generator and discloses outputs of the same generator to unauthenticated clients during login. A remote attacker can collect a small number of login responses, reconstruct the generator's state, recover the signing key, and forge a valid administrator session cookie, leading to full administrative access and remote code execution via the server_code configuration feature.&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/rejetto/hfs/releases/tag/v3.2.1"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-61500"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading npm package &lt;code&gt;hfs&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-61500"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-11-30:kev/CVE-2026-125160</id>
@@ -590,7 +680,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-125160"/>
     <category term="TYPO3"/>
     <link rel="related" title="Fix" href="https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"/>
-    <content type="html">&lt;p&gt;CVSS 6.3, EPSS 0.9% (higher than 61.9% of CVEs), CWE-209.&lt;/p&gt;&lt;p&gt;Files uploaded through FileUpload or ImageUpload elements are stored in an unguessable sub-folder that remains the same for the whole form session. If storing an uploaded file failed, for example because of a file name exceeding the file system's length limit, the raw error message was shown to the frontend user disclosing the storage path including the unguessable folder name and the server's temporary upload directory. With this information, attackers could determine the public URL of files they upload through the form. If a form allows uploading files that browsers can execute, such as HTML documents, this could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder. This vulnerability is known to be actively exploited.&lt;/p&gt;&lt;p&gt;&lt;a href="https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-125160"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Composer package &lt;code&gt;typo3/cms-form&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-125160"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 6.3, EPSS 0.9% (higher than 62.0% of CVEs), CWE-209.&lt;/p&gt;&lt;p&gt;Files uploaded through FileUpload or ImageUpload elements are stored in an unguessable sub-folder that remains the same for the whole form session. If storing an uploaded file failed, for example because of a file name exceeding the file system's length limit, the raw error message was shown to the frontend user disclosing the storage path including the unguessable folder name and the server's temporary upload directory. With this information, attackers could determine the public URL of files they upload through the form. If a form allows uploading files that browsers can execute, such as HTML documents, this could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder. This vulnerability is known to be actively exploited.&lt;/p&gt;&lt;p&gt;&lt;a href="https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-125160"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Composer package &lt;code&gt;typo3/cms-form&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-125160"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-11-27:kev/CVE-2026-120705</id>
@@ -644,7 +734,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2023-25914"/>
     <category term="Danfoss"/>
     <link rel="related" title="Fix" href="https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2023-08-01"/>
-    <content type="html">&lt;p&gt;CVSS 8.8, EPSS 22.7% (higher than 97.8% of CVEs), Path Traversal.&lt;/p&gt;&lt;p&gt;Due to improper restriction, authenticated attackers could retrieve and read system files of the underlying server through the XML interface. The information t…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2023-08-01"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2023-25914"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 8.8, EPSS 22.7% (higher than 97.9% of CVEs), Path Traversal.&lt;/p&gt;&lt;p&gt;Due to improper restriction, authenticated attackers could retrieve and read system files of the underlying server through the XML interface. The information t…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2023-08-01"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2023-25914"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-11-25:kev/CVE-2026-133323</id>
@@ -680,7 +770,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-133324"/>
     <category term="Mitel"/>
     <link rel="related" title="Fix" href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"/>
-    <content type="html">&lt;p&gt;CVSS 5.3, EPSS 1.1% (higher than 67.5% of CVEs), CWE-636.&lt;/p&gt;&lt;p&gt;A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-133324"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 5.3, EPSS 1.1% (higher than 67.6% of CVEs), CWE-636.&lt;/p&gt;&lt;p&gt;A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-133324"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-11-25:kev/CVE-2026-133275</id>
@@ -689,7 +779,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-133275"/>
     <category term="Mitel"/>
     <link rel="related" title="Fix" href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"/>
-    <content type="html">&lt;p&gt;CVSS 5.3, EPSS 1.0% (higher than 65.3% of CVEs), Unrestricted Upload of File.&lt;/p&gt;&lt;p&gt;A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-133275"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 5.3, EPSS 1.0% (higher than 65.4% of CVEs), Unrestricted Upload of File.&lt;/p&gt;&lt;p&gt;A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-133275"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-11-25:kev/CVE-2025-41450</id>
@@ -716,7 +806,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-132165"/>
     <category term="Drupal"/>
     <link rel="related" title="Fix" href="https://www.drupal.org/sa-core-2026-017"/>
-    <content type="html">&lt;p&gt;CVSS 9.8, EPSS 93.9% (higher than 99.9% of CVEs), Missing Authentication.&lt;/p&gt;&lt;p&gt;Missing Authentication for Critical Function vulnerability in Drupal Drupal core allows Exploiting Incorrectly Configured Access Control Security Levels. This issue affects Drupal core versions: from 0.0.0 to 10.6.22, from 11.0.0 to 11.3.22, from 11.4.0 to 11.4.13.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.drupal.org/sa-core-2026-017"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-132165"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Composer package &lt;code&gt;drupal/core&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-132165"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.8, EPSS 94.2% (higher than 99.9% of CVEs), Missing Authentication.&lt;/p&gt;&lt;p&gt;Missing Authentication for Critical Function vulnerability in Drupal Drupal core allows Exploiting Incorrectly Configured Access Control Security Levels. This issue affects Drupal core versions: from 0.0.0 to 10.6.22, from 11.0.0 to 11.3.22, from 11.4.0 to 11.4.13.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.drupal.org/sa-core-2026-017"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-132165"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading Composer package &lt;code&gt;drupal/core&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-132165"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-11-24:kev/CVE-2026-131914</id>
@@ -734,7 +824,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-132224"/>
     <category term="Optimizely"/>
     <link rel="related" title="Fix" href="https://pages.optimizely.com/rs/947-RKE-048/images/Security%20Incident%20Report%20-%20Optimizely%20Web%20Experimentation%20-%20Nov%2017%202026.pdf"/>
-    <content type="html">&lt;p&gt;CVSS 7.1, EPSS 1.2% (higher than 70.3% of CVEs), CWE-642.&lt;/p&gt;&lt;p&gt;Optimizely Web Experimentation before 2026-11-17 mishandles the account signup flow, leading to presence of attacker-controlled code in the projectJS (aka Proj…&lt;/p&gt;&lt;p&gt;&lt;a href="https://pages.optimizely.com/rs/947-RKE-048/images/Security%20Incident%20Report%20-%20Optimizely%20Web%20Experimentation%20-%20Nov%2017%202026.pdf"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-132224"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 7.1, EPSS 1.2% (higher than 70.4% of CVEs), CWE-642.&lt;/p&gt;&lt;p&gt;Optimizely Web Experimentation before 2026-11-17 mishandles the account signup flow, leading to presence of attacker-controlled code in the projectJS (aka Proj…&lt;/p&gt;&lt;p&gt;&lt;a href="https://pages.optimizely.com/rs/947-RKE-048/images/Security%20Incident%20Report%20-%20Optimizely%20Web%20Experimentation%20-%20Nov%2017%202026.pdf"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-132224"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-11-23:kev/CVE-2026-133968</id>
@@ -788,7 +878,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2025-42884"/>
     <category term="SAP"/>
     <link rel="related" title="Fix" href="https://support.sap.com/en/my-support/knowledge-base/security-notes-news/bulletin-2025.html"/>
-    <content type="html">&lt;p&gt;CVSS 6.5, EPSS 1.4% (higher than 73.8% of CVEs), CWE-943.&lt;/p&gt;&lt;p&gt;SAP NetWeaver Enterprise Portal allows an unauthenticated attacker to inject JNDI environment properties or pass a URL used during JNDI lookup operations, enab…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.sap.com/en/my-support/knowledge-base/security-notes-news/bulletin-2025.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-42884"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 6.5, EPSS 1.4% (higher than 73.9% of CVEs), CWE-943.&lt;/p&gt;&lt;p&gt;SAP NetWeaver Enterprise Portal allows an unauthenticated attacker to inject JNDI environment properties or pass a URL used during JNDI lookup operations, enab…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.sap.com/en/my-support/knowledge-base/security-notes-news/bulletin-2025.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2025-42884"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-11-18:kev/CVE-2024-10441</id>
@@ -797,7 +887,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2024-10441"/>
     <category term="Synology"/>
     <link rel="related" title="Fix" href="https://www.synology.com/zh-tw/security/advisory/Synology_SA_24_20"/>
-    <content type="html">&lt;p&gt;CVSS 9.8, EPSS 3.3% (higher than 89.1% of CVEs), CWE-116, known ransomware use.&lt;/p&gt;&lt;p&gt;Improper encoding or escaping of output vulnerability in the system plugin daemon in Synology BeeStation OS (BSM) before 1.1-65374 and Synology DiskStation Man…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.synology.com/zh-tw/security/advisory/Synology_SA_24_20"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2024-10441"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.8, EPSS 3.3% (higher than 89.2% of CVEs), CWE-116, known ransomware use.&lt;/p&gt;&lt;p&gt;Improper encoding or escaping of output vulnerability in the system plugin daemon in Synology BeeStation OS (BSM) before 1.1-65374 and Synology DiskStation Man…&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.synology.com/zh-tw/security/advisory/Synology_SA_24_20"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2024-10441"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-11-18:kev/CVE-2026-90436</id>
@@ -806,7 +896,7 @@
     <link href="https://patch-now.justindorfman.com/?q=CVE-2026-90436"/>
     <category term="Apache Software Foundation"/>
     <link rel="related" title="Fix" href="https://lists.apache.org/thread/8slf0j9gz35z56t0glt5h0ncwlbn4bdz"/>
-    <content type="html">&lt;p&gt;CVSS 9.8, EPSS 99.5% (higher than 99.9% of CVEs), CWE-470.&lt;/p&gt;&lt;p&gt;** UNSUPPORTED WHEN ASSIGNED ** Deserialization of an inbound SOAP fault in Apache Axis 1.x allows unauthenticated remote class instantiation. When a SOAP &amp;lt;Fau…&lt;/p&gt;&lt;p&gt;&lt;a href="https://lists.apache.org/thread/8slf0j9gz35z56t0glt5h0ncwlbn4bdz"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-90436"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;CVSS 9.8, EPSS 99.7% (higher than 100.0% of CVEs), CWE-470.&lt;/p&gt;&lt;p&gt;** UNSUPPORTED WHEN ASSIGNED ** Deserialization of an inbound SOAP fault in Apache Axis 1.x allows unauthenticated remote class instantiation. When a SOAP &amp;lt;Fau…&lt;/p&gt;&lt;p&gt;&lt;a href="https://lists.apache.org/thread/8slf0j9gz35z56t0glt5h0ncwlbn4bdz"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-90436"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:patch-now.justindorfman.com,2026-11-18:kev/CVE-2026-90817</id>
@@ -816,95 +906,5 @@
     <category term="vanderbilt"/>
     <link rel="related" title="Fix" href="https://projectredcap.org/resources/community"/>
     <content type="html">&lt;p&gt;CVSS 9.8, EPSS 52.5% (higher than 99.0% of CVEs), External Control of File Name or Path.&lt;/p&gt;&lt;p&gt;An unauthenticated Remote Code Execution vulnerability was found in the survey passthrough routing and Data Import processing logic, in which a malicious user…&lt;/p&gt;&lt;p&gt;&lt;a href="https://projectredcap.org/resources/community"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-90817"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:patch-now.justindorfman.com,2026-11-18:kev/CVE-2026-40217</id>
-    <title>LiteLLM litellm: CVE-2026-40217 added to KEV, due Dec 2</title>
-    <updated>2026-11-18T00:00:00Z</updated>
-    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-40217"/>
-    <category term="LiteLLM"/>
-    <link rel="related" title="Fix" href="https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p"/>
-    <content type="html">&lt;p&gt;CVSS 8.8, EPSS 97.0% (higher than 99.9% of CVEs), CWE-420.&lt;/p&gt;&lt;p&gt;LiteLLM through 2026-04-08 allows remote attackers to execute arbitrary code via bytecode rewriting at the /guardrails/test_custom_code URI.&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-40217"&gt;Open in Patch Now&lt;/a&gt;&lt;br&gt;Upgrading PyPI package &lt;code&gt;litellm&lt;/code&gt; fixes it: &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-40217"&gt;copy the prompt&lt;/a&gt; into &lt;a href="https://sourcegraph.com/agentic-batch-changes?utm_source=patch-now&amp;utm_medium=feed"&gt;Agentic Batch Changes&lt;/a&gt; to fix it in every repo.&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:patch-now.justindorfman.com,2026-11-17:kev/CVE-2026-115731</id>
-    <title>Puppet puppet: CVE-2026-115731 added to KEV, due Dec 1</title>
-    <updated>2026-11-17T00:00:00Z</updated>
-    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-115731"/>
-    <category term="Puppet"/>
-    <link rel="related" title="Fix" href="https://portal.perforce.com/s/cve/a91Qi000003IaHpIAK/report-deserialization-code-execution"/>
-    <content type="html">&lt;p&gt;CVSS 9.4, EPSS 12.3% (higher than 96.4% of CVEs), Code Injection.&lt;/p&gt;&lt;p&gt;Deserialization of untrusted data in the report-processing code of Puppet, as used by Puppet Server, in the affected releases, allows a client that holds any C…&lt;/p&gt;&lt;p&gt;&lt;a href="https://portal.perforce.com/s/cve/a91Qi000003IaHpIAK/report-deserialization-code-execution"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-115731"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:patch-now.justindorfman.com,2026-11-13:kev/CVE-2026-114713</id>
-    <title>UnrealIRCd unrealircd: CVE-2026-114713 added to KEV, due Nov 16</title>
-    <updated>2026-11-13T00:00:00Z</updated>
-    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-114713"/>
-    <category term="UnrealIRCd"/>
-    <link rel="related" title="Fix" href="https://forums.unrealircd.org/viewtopic.php?t=9487"/>
-    <content type="html">&lt;p&gt;CVSS 8.6, EPSS 10.6% (higher than 96.0% of CVEs), CWE-140.&lt;/p&gt;&lt;p&gt;The labeled-response module in UnrealIRCd 6.0.0 before 6.2.7.1 does not escape the IRCv3 "label" message tag when echoing it into replies, which allows any use…&lt;/p&gt;&lt;p&gt;&lt;a href="https://forums.unrealircd.org/viewtopic.php?t=9487"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-114713"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:patch-now.justindorfman.com,2026-11-13:kev/CVE-2026-123039</id>
-    <title>Check Point gaia os: CVE-2026-123039 added to KEV, due Nov 16</title>
-    <updated>2026-11-13T00:00:00Z</updated>
-    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-123039"/>
-    <category term="Check Point"/>
-    <link rel="related" title="Fix" href="https://support.checkpoint.com/results/sk/sk1000362"/>
-    <content type="html">&lt;p&gt;CVSS 7.8, EPSS 3.3% (higher than 89.1% of CVEs), CWE-732.&lt;/p&gt;&lt;p&gt;The Gaia OS DynamicCLI daemon runs as root and listens on a world-writable local socket (/tmp/dynamic_socket) without authenticating connecting processes. An a…&lt;/p&gt;&lt;p&gt;&lt;a href="https://support.checkpoint.com/results/sk/sk1000362"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-123039"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:patch-now.justindorfman.com,2026-11-10:kev/CVE-2026-116606</id>
-    <title>Barracuda Networks email security gateway 300 firmware: CVE-2026-116606 added to KEV, due Nov 13</title>
-    <updated>2026-11-10T00:00:00Z</updated>
-    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-116606"/>
-    <category term="Barracuda Networks"/>
-    <link rel="related" title="Fix" href="https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection"/>
-    <content type="html">&lt;p&gt;CVSS 9.3, EPSS 73.4% (higher than 99.5% of CVEs), Auth Bypass via Alternate Path.&lt;/p&gt;&lt;p&gt;An authentication bypass in Barracuda Email Security Gateway versions earlier than 9.4.0.030 allows an unauthenticated remote attacker to invoke a configuratio…&lt;/p&gt;&lt;p&gt;&lt;a href="https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-116606"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:patch-now.justindorfman.com,2026-11-10:kev/CVE-2026-111560</id>
-    <title>Barracuda Networks email security gateway 300 firmware: CVE-2026-111560 added to KEV, due Nov 13</title>
-    <updated>2026-11-10T00:00:00Z</updated>
-    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-111560"/>
-    <category term="Barracuda Networks"/>
-    <link rel="related" title="Fix" href="https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection"/>
-    <content type="html">&lt;p&gt;CVSS 8.6, EPSS 66.3% (higher than 99.3% of CVEs), OS Command Injection.&lt;/p&gt;&lt;p&gt;Improper neutralization of shell metacharacters in the timezone configuration field in certain Barracuda appliance products using common Barracuda code allows…&lt;/p&gt;&lt;p&gt;&lt;a href="https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-111560"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:patch-now.justindorfman.com,2026-11-10:kev/CVE-2026-124194</id>
-    <title>Microsoft 365 apps: CVE-2026-124194 added to KEV, due Nov 24</title>
-    <updated>2026-11-10T00:00:00Z</updated>
-    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-124194"/>
-    <category term="Microsoft"/>
-    <link rel="related" title="Fix" href="https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-124194"/>
-    <content type="html">&lt;p&gt;CVSS 6.5, EPSS 27.8% (higher than 98.2% of CVEs), CWE-356.&lt;/p&gt;&lt;p&gt;Product ui does not warn user of unsafe actions in Microsoft Office Outlook allows an unauthorized attacker to perform spoofing over a network.&lt;/p&gt;&lt;p&gt;&lt;a href="https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-124194"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-124194"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:patch-now.justindorfman.com,2026-11-10:kev/CVE-2026-125350</id>
-    <title>Google chrome: CVE-2026-125350 added to KEV, due Nov 24</title>
-    <updated>2026-11-10T00:00:00Z</updated>
-    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-125350"/>
-    <category term="Google"/>
-    <link rel="related" title="Fix" href="https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html"/>
-    <content type="html">&lt;p&gt;CVSS 8.8, EPSS 6.2% (higher than 93.9% of CVEs), Use After Free.&lt;/p&gt;&lt;p&gt;Use after free in XML in Google Chrome prior to 157.0.8103.50 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (…&lt;/p&gt;&lt;p&gt;&lt;a href="https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-125350"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:patch-now.justindorfman.com,2026-11-10:kev/CVE-2026-20320</id>
-    <title>Cisco broadworks application delivery platform: CVE-2026-20320 added to KEV, due Nov 24</title>
-    <updated>2026-11-10T00:00:00Z</updated>
-    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-20320"/>
-    <category term="Cisco"/>
-    <link rel="related" title="Fix" href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-bworks-xxe-uwUd7CEt"/>
-    <content type="html">&lt;p&gt;CVSS 7.5, EPSS 2.1% (higher than 82.5% of CVEs), CWE-611.&lt;/p&gt;&lt;p&gt;A vulnerability in the Open Client Interface (OCI) XML Parser of Cisco BroadWorks could allow an unauthenticated, remote attacker to read sensitive configurati…&lt;/p&gt;&lt;p&gt;&lt;a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-bworks-xxe-uwUd7CEt"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-20320"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>tag:patch-now.justindorfman.com,2026-11-10:kev/CVE-2026-111793</id>
-    <title>openwave webtop media transcoder: CVE-2026-111793 added to KEV, due Nov 24</title>
-    <updated>2026-11-10T00:00:00Z</updated>
-    <link href="https://patch-now.justindorfman.com/?q=CVE-2026-111793"/>
-    <category term="openwave"/>
-    <link rel="related" title="Fix" href="https://github.com/GISOpenwave/security-advisories-public/blob/main/CAN-2026-2032674.md"/>
-    <content type="html">&lt;p&gt;CVSS 4.3, EPSS 1.4% (higher than 73.7% of CVEs), CWE-669.&lt;/p&gt;&lt;p&gt;Openwave Webtop Media Transcoder does not enforce administrator-defined file type restrictions to restrict the file-types to be converted. This may allow an au…&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/GISOpenwave/security-advisories-public/blob/main/CAN-2026-2032674.md"&gt;Advisory&lt;/a&gt; · &lt;a href="https://patch-now.justindorfman.com/?q=CVE-2026-111793"&gt;Open in Patch Now&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
 </feed>

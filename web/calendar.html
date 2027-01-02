@@ -109,7 +109,7 @@ publisher can land on one day, so daily counts swing far more than yearly ones.<
 <script>
 CVE.page(async (S) => {
   const { fmt, chart, el } = CVE;
-  const YR = 2026;
+  const YR = 2027;
   const cal = await CVE.json('calendar_analysis.json');
   const all = (cal.daily_data || []).slice().sort((a, b) => a.date.localeCompare(b.date));
   const yearsAvail = [...new Set(all.map(d => d.date.slice(0, 4)))].sort().reverse().slice(0, 6);

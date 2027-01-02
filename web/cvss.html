@@ -109,7 +109,7 @@ to more than the number of CVEs. Each version is counted separately below.</p>
 <script>
 CVE.page(async () => {
   const { fmt, chart, el } = CVE;
-  const YR = 2026;
+  const YR = 2027;
   const d = await CVE.json('cvss_analysis.json');
   const versions = Object.keys(d.total_by_version || {});
   let ver = versions.includes('v3.1') ? 'v3.1' : versions[versions.length - 1];

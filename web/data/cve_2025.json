@@ -664,7 +664,6 @@
         "6.1": 35,
         "6.0": 82,
         "6.2": 17,
-        "9.9": 18,
         "6.7": 24,
         "7.0": 121,
         "6.3": 164,
@@ -697,6 +696,7 @@
         "1.7": 11,
         "5.0": 4,
         "0.0": 9,
+        "9.9": 18,
         "4.9": 7,
         "6.5": 5,
         "1.2": 11,
@@ -721,7 +721,7 @@
       }
     },
     "epss_summary": {
-      "epss_gt_0_1": 869,
+      "epss_gt_0_1": 871,
       "epss_gt_0_5": 205,
       "epss_gt_0_9": 66
     }
@@ -902,7 +902,7 @@
     "vulnerability_status": [
       {
         "status": "Analyzed",
-        "count": 23516
+        "count": 23517
       },
       {
         "status": "Deferred",
@@ -910,7 +910,7 @@
       },
       {
         "status": "Modified",
-        "count": 6674
+        "count": 6673
       },
       {
         "status": "Undergoing Analysis",
@@ -929,7 +929,7 @@
       },
       {
         "tag": "Patch",
-        "count": 25961
+        "count": 25963
       },
       {
         "tag": "Exploit",
@@ -1002,7 +1002,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-12-30T00:46:44.945013",
+    "processed_at": "2027-01-02T06:34:22.454052",
     "data_source": "data/cache/nvd.json"
   }
 }

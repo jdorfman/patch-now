@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Year-over-year change &middot; Patch Now!</title>
 
-<meta name="description" content="How CVE publication counts changed from one year to the next, 1999 to 2026.">
+<meta name="description" content="How CVE publication counts changed from one year to the next, 1999 to 2027.">
 <link rel="canonical" href="https://patch-now.justindorfman.com/growth">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0f1116">
@@ -14,7 +14,7 @@
 
 <meta property="og:site_name" content="Patch Now!">
 <meta property="og:title" content="Year-over-year change &middot; Patch Now!">
-<meta property="og:description" content="How CVE publication counts changed from one year to the next, 1999 to 2026.">
+<meta property="og:description" content="How CVE publication counts changed from one year to the next, 1999 to 2027.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://patch-now.justindorfman.com/growth">
 <meta property="og:image" content="https://patch-now.justindorfman.com/static/images/og-image.png?v=2">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@jdorfman">
 <meta name="twitter:title" content="Year-over-year change &middot; Patch Now!">
-<meta name="twitter:description" content="How CVE publication counts changed from one year to the next, 1999 to 2026.">
+<meta name="twitter:description" content="How CVE publication counts changed from one year to the next, 1999 to 2027.">
 <meta name="twitter:image" content="https://patch-now.justindorfman.com/static/images/og-image.png?v=2">
 <meta name="twitter:image:alt" content="Patch Now! logo: a lightning bolt with a band-aid.">
 
@@ -70,10 +70,10 @@
 
 <div class="ph">
   <h1>Year-over-year change</h1>
-  <span class="note">1999&ndash;2026</span>
+  <span class="note">1999&ndash;2027</span>
 </div>
 <p class="lede">The same counts as <a href="years.html" style="color:var(--accent)">Years</a>,
-expressed as change. 2026 is partial, so it is shown against both the same point
+expressed as change. 2027 is partial, so it is shown against both the same point
 last year and last year's completed total &mdash; those answer different questions.</p>
 
 <div class="grid" id="tiles"></div>
@@ -113,7 +113,7 @@ last year and last year's completed total &mdash; those answer different questio
 <script>
 CVE.page(async (S) => {
   const { fmt, chart, el, table } = CVE;
-  const YR = 2026;
+  const YR = 2027;
   const g = await CVE.json('growth_analysis.json');
   const data = g.growth_data || [];
   const cur = data.find(d => d.is_ytd) || data[data.length - 1] || {};
