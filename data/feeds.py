@@ -2,7 +2,7 @@
 
 Written from the files write_critical_cves() leaves in web/data/critical/, so the feeds list
 exactly the rows the table shows. Entry IDs and dates come from the data, not the build time,
-so an hourly rebuild with no new data changes nothing a feed reader sees.
+so a rebuild with no new data changes nothing a feed reader sees.
 """
 
 import json
@@ -193,7 +193,7 @@ def write_feeds(web_dir: Path, today: date | None = None) -> None:
     with open(critical / "kev.json", "w", encoding="utf-8") as f:
         json.dump(kev_rows, f, separators=(",", ":"), ensure_ascii=False)
 
-    # Digests cover finished days in the window: today's list grows with each hourly build.
+    # Digests cover finished UTC days in the window: today's list can still grow with a later build.
     listed = {day: rows for day, rows in days.items() if since <= day < today_iso}
     feeds = web_dir / "feeds"
     feeds.mkdir(exist_ok=True)

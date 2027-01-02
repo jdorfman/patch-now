@@ -11,7 +11,7 @@ Patch Now! shows which critical CVEs came out today and which ones an upgrade ca
 
 ## How it's built and served
 
-`build.py` downloads the data, runs the analysis in `data/`, and renders `templates/` into a static site in `web/`. The "Build and Deploy" workflow rebuilds it hourly and on every push to `main`, then deploys it to the `patch-now` Cloudflare Worker (`wrangler.jsonc`). The Worker serves `web/` as static files. Its code in `worker/` runs only for the paths listed in `run_worker_first`, the Markdown views, `/api/*`, and `/mcp`, and reads the same JSON files the pages use. [AGENTS.md](AGENTS.md) has the build, test, and preview commands.
+`build.py` downloads the data, runs the analysis in `data/`, and renders `templates/` into a static site in `web/`. The "Build and Deploy" workflow rebuilds it daily at 00:25 UTC and on every push to `main`, then deploys it to the `patch-now` Cloudflare Worker (`wrangler.jsonc`). The Worker serves `web/` as static files. Its code in `worker/` runs only for the paths listed in `run_worker_first`, the Markdown views, `/api/*`, and `/mcp`, and reads the same JSON files the pages use. [AGENTS.md](AGENTS.md) has the build, test, and preview commands.
 
 ## 📄 License
 

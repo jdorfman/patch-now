@@ -1,6 +1,6 @@
 # Patch Now!
 
-> Exploited and critical CVEs, ranked by risk. Every CVE published in the last 12 months with CVSS 9.0 or higher, plus every CVE that CISA added to its Known Exploited Vulnerabilities (KEV) list in that window, with exploited ones first. Rebuilt every hour from NVD, CISA KEV, and FIRST EPSS.
+> Exploited and critical CVEs, ranked by risk. Every CVE published in the last 12 months with CVSS 9.0 or higher, plus every CVE that CISA added to its Known Exploited Vulnerabilities (KEV) list in that window, with exploited ones first. Rebuilt daily at 00:25 UTC from NVD, CISA KEV, and FIRST EPSS.
 
 Covers {{ first_month }} to {{ last_month }}: {{ "{:,}".format(total) }} CVEs with a fix, {{ "{:,}".format(exploited) }} of them exploited, {{ "{:,}".format(prompts) }} fixable with an Agentic Batch Changes prompt. Descriptions are NVD's official text. Every page below is Markdown. The homepage also answers `Accept: text/markdown` and `?format=md`, and its permalinks work with either: `?month=YYYY-MM`, `?all=1`, and `?q=CVE-ID`.
 

@@ -98,7 +98,9 @@ class TestBreakdownsSumToTotals:
     @pytest.mark.parametrize("grouping", ["by_year_added", "by_year_published", "timeline"])
     def test_kev_groupings_sum_to_catalog_total(self, d, grouping):
         k = d["kev_analysis"]
-        assert sum(k[grouping].values()) == k["total_kev_cves"], (
+        # Only the publication year needs NVD, which lags CVEs CISA lists before they are published.
+        unplaced = k.get("not_in_nvd", 0) if grouping == "by_year_published" else 0
+        assert sum(k[grouping].values()) + unplaced == k["total_kev_cves"], (
             f"KEV {grouping} does not account for every catalog entry"
         )
 
@@ -120,7 +122,8 @@ class TestCrossPageAgreement:
     """The same quantity must not differ depending on which page you open."""
 
     def test_kev_total_agrees_across_sources(self, d):
-        assert d["kev_analysis"]["total_kev_cves"] == d["cvss_analysis"]["kev_global_count"]
+        k = d["kev_analysis"]
+        assert k["total_kev_cves"] == d["cvss_analysis"]["kev_global_count"] + k.get("not_in_nvd", 0)
 
     def test_scoring_comparison_matches_its_sources(self, d):
         sysd = d["scoring_comparison"]["systems"]
@@ -196,3 +199,17 @@ class TestKnownSourceDisagreement:
             f"({site_total:,}) by {gap:+,}, beyond the tolerated drift. "
             "See docs/COUNTING.md and source_reconciliation.json."
         )
+
+
+def test_kev_entry_missing_from_nvd_still_balances(tmp_path, monkeypatch):
+    """CISA can list a CVE before it is published (CVE-2026-149358, Dec 29), so NVD has no year for it."""
+    from data.scoring_analysis import ScoringAnalyzer
+
+    analyzer = ScoringAnalyzer(base_dir=tmp_path, cache_dir=tmp_path, output_dir=tmp_path)
+    kev = {"vulnerabilities": [{"cveID": "CVE-2026-1", "dateAdded": "2026-12-29"}, {"cveID": "CVE-2026-2"}]}
+    monkeypatch.setattr(analyzer, "load_kev_data", lambda: kev)
+    monkeypatch.setattr(analyzer, "load_nvd_publication_dates", lambda: {"CVE-2026-2": "2025"})
+    k = analyzer.generate_kev_analysis()
+    assert k is not None
+    assert k["by_year_published"] == {"2025": 1}
+    assert sum(k["by_year_published"].values()) + k["not_in_nvd"] == k["total_kev_cves"] == 2

@@ -22,4 +22,4 @@ Run the tests and lint yourself before pushing.
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds hourly and on every push to `main`, then runs `wrangler deploy`, which serves `web/` from the `patch-now` Cloudflare Worker at https://patch-now.justindorfman.com (see `wrangler.jsonc`). The first build of each UTC day also commits "Refresh data through YYYY-MM-DD". The deploy needs the `CLOUDFLARE_API_TOKEN` repository secret. A push reaches the live site when its run finishes, about 10 minutes later; follow it with `gh run list -R jdorfman/patch-now`.
+`.github/workflows/deploy.yml` builds daily at 00:25 UTC, on every push to `main`, and by hand,, then runs `wrangler deploy`, which serves `web/` from the `patch-now` Cloudflare Worker at https://patch-now.justindorfman.com (see `wrangler.jsonc`). The first build of each UTC day also commits "Refresh data through YYYY-MM-DD". The deploy needs the `CLOUDFLARE_API_TOKEN` repository secret. A push reaches the live site when its run finishes, about 10 minutes later; follow it with `gh run list -R jdorfman/patch-now`.

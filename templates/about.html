@@ -10,9 +10,11 @@ first, using CISA's KEV catalog, FIRST's EPSS scores and CVSS.</p>
 
 <h2>Freshness</h2>
 <div class="note-box" id="fresh-box">
-  Each build pulls the newest records from an upstream mirror of the NVD and CVE Program data,
-  so the site is only as fresh as its last build, and never fresher than that feed. Both
-  timestamps are shown below and in the header.
+  The site rebuilds once a day at 00:25 UTC, after CISA's KEV catalog and FIRST's EPSS scores
+  usually update, so a new KEV addition can take up to a day to appear. Each build pulls the
+  newest records from an upstream mirror of the NVD and CVE Program data, so the site is only
+  as fresh as its last build, and never fresher than that feed. Both timestamps are shown below
+  and in the header.
 </div>
 <div class="grid g3" style="margin-top:12px" id="fresh-tiles"></div>
 

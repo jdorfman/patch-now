@@ -108,11 +108,11 @@ class CVEDataDownloader:
         self.cache_file: Path = self.cache_dir / "nvd.json"
         self.cache_info_file: Path = self.cache_dir / "cache_info.json"
         # Must stay below the build interval or runs re-use the cache and fetch
-        # nothing. Build is hourly, so this expires comfortably inside the hour.
+        # nothing. The build runs daily, so this has expired by the next run.
         self.cache_duration: timedelta = timedelta(minutes=50)
         self.download_retry_delays: tuple[float, ...] = NVD_RETRY_DELAYS
         # EPSS republishes once a day and KEV a few times a week; re-fetching
-        # either every hour is wasted traffic against FIRST and CISA.
+        # either on every local rebuild is wasted traffic against FIRST and CISA.
         self.epss_cache_duration: timedelta = timedelta(hours=6)
         self.kev_cache_duration: timedelta = timedelta(hours=6)
 

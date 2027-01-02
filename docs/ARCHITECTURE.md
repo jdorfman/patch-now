@@ -139,6 +139,7 @@ def main():
 - The `patch-now` Cloudflare Worker (`wrangler.jsonc`) serves `web/` as static files
 - `worker/` runs only for the paths in `run_worker_first`: the Markdown views for agents, the `/api/v1` JSON API, and the `/mcp` MCP server, all read from the same JSON files
 - No database, and no server code for the HTML pages
+- The "Build and Deploy" workflow rebuilds and deploys once a day at 00:25 UTC, on every push to `main`, and by hand; the Worker keeps each rendered answer in the edge cache until the next deploy or UTC day
 
 ### 2. Dual Data Sources
 - **NVD**: Official vulnerability details, CVSS scores

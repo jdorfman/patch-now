@@ -2,7 +2,7 @@
 // except the paths wrangler.jsonc lists in run_worker_first: the homepage, so it can answer
 // agents that ask for Markdown, the Markdown pages, the JSON API under /api/v1, and the MCP
 // server at /mcp. Pages and API answers are rendered here on request and kept in Cloudflare's
-// edge cache until the next deploy.
+// edge cache until the next deploy or the next UTC day.
 
 import '../web/static/js/prompt.js';
 import { addMonths, loadBlogPosts, loadCve, loadMeta, loadMonth } from './data.js';
@@ -63,14 +63,15 @@ async function render(path, env, origin) {
   return markdown('# Not found\n\nSee [llms.txt](/llms.txt) for every Markdown page.\n', 404);
 }
 
-// One cache entry per address and deploy: the hourly deploy brings new data and a new version ID.
+// One cache entry per address, deploy, and UTC day: each deploy brings new data and a new version ID,
+// and the day keeps "N days overdue" and "due today" right between the daily deploys.
 async function cached(origin, path, env, ctx, make) {
-  const v = `v=${env.CF_VERSION_METADATA?.id || 'dev'}`;
+  const v = `v=${env.CF_VERSION_METADATA?.id || 'dev'}&d=${new Date().toISOString().slice(0, 10)}`;
   const key = new Request(`${origin}${path}${path.includes('?') ? '&' : '?'}${v}`);
   let res = await caches.default.match(key);
   if (res) {
-    // The zone's Browser Cache TTL rewrites Cache-Control on cache hits to 4 hours, longer than
-    // the hourly data, so put back the value the response was rendered with.
+    // The zone's Browser Cache TTL rewrites Cache-Control on cache hits to 4 hours, which would
+    // outlive a deploy by hours, so put back the value the response was rendered with.
     res = new Response(res.body, res);
     res.headers.set('Cache-Control', res.headers.get('X-Cache-Control'));
     res.headers.delete('X-Cache-Control');

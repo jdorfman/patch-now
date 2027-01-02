@@ -74,9 +74,11 @@ first, using CISA's KEV catalog, FIRST's EPSS scores and CVSS.</p>
 
 <h2>Freshness</h2>
 <div class="note-box" id="fresh-box">
-  Each build pulls the newest records from an upstream mirror of the NVD and CVE Program data,
-  so the site is only as fresh as its last build, and never fresher than that feed. Both
-  timestamps are shown below and in the header.
+  The site rebuilds once a day at 00:25 UTC, after CISA's KEV catalog and FIRST's EPSS scores
+  usually update, so a new KEV addition can take up to a day to appear. Each build pulls the
+  newest records from an upstream mirror of the NVD and CVE Program data, so the site is only
+  as fresh as its last build, and never fresher than that feed. Both timestamps are shown below
+  and in the header.
 </div>
 <div class="grid g3" style="margin-top:12px" id="fresh-tiles"></div>
 
@@ -116,7 +118,7 @@ first, using CISA's KEV catalog, FIRST's EPSS scores and CVSS.</p>
   runs. CVE.ICU is Copyright 2025 RogoLabs and used here under the
   <a href="https://www.apache.org/licenses/LICENSE-2.0" style="color:var(--accent)" rel="noopener">Apache License 2.0</a>.
   RogoLabs and CVE.ICU do not build or endorse this site.</p>
-  <p style="margin-top:9px">CVE records: Copyright &copy; 1999&ndash;2026, The MITRE Corporation.
+  <p style="margin-top:9px">CVE records: Copyright &copy; 1999&ndash;2027, The MITRE Corporation.
   CVE&reg; is a registered trademark of The MITRE Corporation. Used under the
   <a href="https://www.cve.org/Legal/TermsOfUse" style="color:var(--accent)" rel="noopener">CVE Terms of Use</a>:
   &ldquo;MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free,

@@ -1303,7 +1303,7 @@ class CVESiteBuilder:
             {"template": "agents.html", "output": "agents.html", "title": "Agents"},
         ]
 
-        # Cache-buster for static assets. The site rebuilds hourly, so without this
+        # Cache-buster for static assets. The site rebuilds daily, so without this
         # a browser keeps serving the previous CSS/JS against the new markup.
         asset_version = self._static_asset_version()
 

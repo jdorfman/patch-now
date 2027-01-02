@@ -332,6 +332,8 @@ class ScoringAnalyzer:
         by_product = defaultdict(int)
         by_cwe = defaultdict(int)
         ransomware_count = 0
+        # CISA sometimes lists a CVE before it is published, so NVD has no year for it yet.
+        not_in_nvd = 0
 
         recent_30_days = []
         recent_90_days = []
@@ -357,6 +359,8 @@ class ScoringAnalyzer:
             # Actual publication year from NVD
             if cve_id in nvd_pub_dates:
                 by_year_published[nvd_pub_dates[cve_id]] += 1
+            else:
+                not_in_nvd += 1
 
             # Year added to KEV
             if date_added:
@@ -413,6 +417,7 @@ class ScoringAnalyzer:
             "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
             "catalog_version": kev_data.get("catalogVersion", ""),
             "total_kev_cves": len(vulnerabilities),
+            "not_in_nvd": not_in_nvd,
             "statistics": {
                 "added_last_30_days": len(recent_30_days),
                 "added_last_90_days": len(recent_90_days),

@@ -3,7 +3,7 @@
 OSV's own record for a CVE lists only Git commits, but its aliases point to advisories
 that name a registry package and its fixed versions: GitHub (GHSA), Go (GO), PyPI
 (PYSEC), RustSec, Drupal, and the Erlang Ecosystem Foundation (EEF). Lookups are
-cached in data/cache/osv.json, which the daily data commit keeps, so an hourly build
+cached in data/cache/osv.json, which the daily data commit keeps, so each build
 asks only about new CVEs and rechecks each old one about once a week.
 """
 

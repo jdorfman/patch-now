@@ -293,7 +293,7 @@ CVE.page(async (S) => {
     const t = Number(m.slice(0, 4)) * 12 + Number(m.slice(5)) - 1 + n;
     return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, '0')}`;
   };
-  // The current UTC month as of the last hourly build, the window's 12th, which may have no CVEs yet.
+  // The current UTC month as of the last daily build, the window's 12th, which may have no CVEs yet.
   const NOW = addMonths(first, 11), PREV = addMonths(NOW, -1);
   const ENOUGH = 3;  // with fewer fixable CVEs than this, the current month shows the previous one below
 

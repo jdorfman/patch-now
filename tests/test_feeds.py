@@ -85,6 +85,6 @@ def test_feeds_list_window_kev_additions_and_finished_days(tmp_path: Path) -> No
     assert content.index("CVE-2026-0002") < content.index("CVE-2026-0003")
     assert "CVE-2026-0004" not in content and "1 without a fix yet" in content
 
-    # An hourly rebuild later the same day changes nothing a reader sees.
+    # A rebuild later the same day changes nothing a reader sees.
     write_feeds(tmp_path, today=date(2026, 12, 23))
     assert first == {p: (tmp_path / "feeds" / p).read_text() for p in ("kev.xml", "cves.xml")}
